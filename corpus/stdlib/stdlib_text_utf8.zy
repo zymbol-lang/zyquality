@@ -1,0 +1,42 @@
+// Test: std/text's utf8 and from_utf8 — a text and the bytes UTF-8 writes it
+// with, both ways, in memory (C-2). A byte is a Char from 0x00 to 0xFF (D-22),
+// so the bytes are a text too, one character each.
+<# std/text => tx
+<# std/io => io
+
+// A text to its bytes: one for ASCII, two for ÿ, three for こ, four for 🌕
+@ t:["A", "ÿ", "こ", "🌕"] {
+    b = tx::utf8(t)
+    >> t " " b$# ":"
+    @ c:b { >> " " 0x|c| }
+    >> ¶
+}
+>> tx::utf8('é')$# " " tx::utf8("")$# ¶
+
+// And back, for every script alike
+@ t:["こんにちは", "Привет", "Ωμέγα", "مرحبا", "नमस्ते"] {
+    >> (tx::from_utf8(tx::utf8(t)) == t) " " tx::utf8(t)$# " " t$# ¶
+}
+
+// The bytes are the file's: io::write then io::read_bytes gives the same
+io::write("zq_text_utf8.txt", "luna 🌕")
+>> (io::read_bytes("zq_text_utf8.txt") == tx::utf8("luna 🌕")) ¶
+io::delete("zq_text_utf8.txt")
+
+// Bytes that are not UTF-8 are a soft ##IO, as io::read gives for the file
+r = tx::from_utf8("ab" |0x80|)
+>> r#? " " r ¶
+>> tx::from_utf8("" |0xE3| |0x81|) ¶
+
+// The Latin-1 fallback: when they are not UTF-8, the bytes are already the
+// Latin-1 text, because each byte is the character of its own code
+leer(b) {
+    t = tx::from_utf8(b)
+    ? t$! { <~ b }
+    <~ t
+}
+>> leer("caf" |0xE9|) " " leer(tx::utf8("café")) ¶
+
+// A Char past 0xFF is no byte
+!? { _x = tx::from_utf8("a🌕") } :! ##Range { >> _err ¶ }
+!? { _y = tx::utf8(65) } :! ##Type { >> _err ¶ }

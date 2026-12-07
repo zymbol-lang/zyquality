@@ -24,7 +24,7 @@ m::pon_navegador(13)
 m::pon_hondo("buenas")
 >> m::lee("idioma", "es") ¶
 
->> "--- una edición que no es \$~ vuelve a su sitio ---" ¶
+>> "--- una edición que no es $~ vuelve a su sitio ---" ¶
 m::añade(3)
 >> m::todo() ¶
 

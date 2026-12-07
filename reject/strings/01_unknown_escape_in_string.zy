@@ -1,0 +1,6 @@
+// @reject: a String takes the escapes a Char takes — \n \t \r \0 \\ \' \" \{ \}
+// @reject: — and any other is an error before the program runs (D-30). It used
+// @reject: to keep the letter and drop the backslash without a word, so this
+// @reject: reached grep as ^s*// and missed every comment with indentation.
+r = <\ "grep -c '^\s*//' f.zy" \>
+>> r ¶

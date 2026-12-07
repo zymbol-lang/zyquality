@@ -200,15 +200,26 @@ def emitted(verbose: bool = True) -> set[str]:
               f"en dos motores — {len(jobs)} ejecuciones…", flush=True)
 
     seen: set[str] = set()
+
+    def see(text: str) -> None:
+        # The definitions are string LITERALS, normalised as source; what a
+        # program prints is the text they denote. For most messages the two
+        # normalise alike, but not for one whose text is made of escapes —
+        # D-30's help, `the escapes are \n \t … a backslash is written \\`,
+        # is `\\n \\t …` in the source and could never be seen provoked. So
+        # the line is also added written back as a literal would write it.
+        seen.add(E.norm(text))
+        seen.add(E.norm(text.replace('\\', '\\\\').replace('"', '\\"')))
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for text in pool.map(_run, jobs):
             last = None          # the diagnostic on the line before, if any
             for line in text.splitlines():
                 if m := DIAG.match(line):
                     last = m.group(1).strip()
-                    seen.add(E.norm(last))
+                    see(last)
                 elif m := HELP.match(line):
-                    seen.add(E.norm(m.group(1).strip()))
+                    see(m.group(1).strip())
                     # A runtime message can carry its guidance inside the one
                     # string — `"…\nhelp: …"` — and the CLI prints it on two
                     # lines. Matched line by line, no such message could ever be
@@ -217,7 +228,7 @@ def emitted(verbose: bool = True) -> set[str]:
                     # (found 2026-11-22, with GLB-152's). The template joins its
                     # `\n` with a space, so the two lines are joined the same way.
                     if last is not None:
-                        seen.add(E.norm(f"{last} help: {m.group(1).strip()}"))
+                        see(f"{last} help: {m.group(1).strip()}")
                     last = None
                 else:
                     last = None

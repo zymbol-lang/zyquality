@@ -255,6 +255,21 @@ why       = "a write that rebuilds the text copies all of it for every byte"
 engines   = ["zytw", "zyvm", "zyjs", "zyjsvm"]
 
 [[case]]
+id        = "growth/text-utf8"
+kind      = "growth-ratio"
+template  = "casos/text_utf8.zy.in"
+n         = 100000
+factor    = 4
+max_ratio = 6.0
+what      = "a text to its UTF-8 bytes and back is linear in its length"
+# C-2, decided by the author 2026-12-07. The browser builds the text of bytes
+# in pieces of 8 192 (String.fromCharCode.apply) and validates by hand to
+# count the bytes that were UTF-8; either done a byte at a time into a growing
+# string is where a quadratic would come from.
+why       = "a conversion that rebuilds its answer for each byte copies all of it each time"
+engines   = ["zytw", "zyvm", "zyjs", "zyjsvm"]
+
+[[case]]
 id        = "growth/concat-in-function"
 kind      = "growth-ratio"
 template  = "casos/concat_funcion.zy.in"
