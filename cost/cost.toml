@@ -615,3 +615,39 @@ what      = "a call costs what the function needs at once, not every temporary i
 # it (interpreter/crates/zymbol-compiler, `FunctionCtx::poison_temps`).
 why       = "a frame sized by every temporary of the body is prepared and torn down in full on each call"
 engines   = ["zytw", "zyvm", "zyjs"]
+
+[[case]]
+id        = "growth/array-edit-near-the-end"
+kind      = "growth-ratio"
+template  = "casos/array_mid_edit.zy.in"
+n         = 20000
+factor    = 4
+max_ratio = 6.0
+what      = "inserting and removing a run near the end of an array with one owner is linear in the edits"
+# BUG-ZYE-014 (ZyEdit), fixed 2026-12-07. Each edit moves one or two places,
+# so in place the whole program is linear; an engine that holds the array twice
+# while it edits copies all of it on every `$+[i]` and every `$-[a..b]` /
+# `$-[a:n]`, and the program goes quadratic. Before the fix the tree-walker
+# copied the n values (`copied`) and the VM built a new array (`bytes`, its
+# `copied` stayed 0): `$-[i]` and `[i]$~` were already in place and these
+# three were not.
+why       = "an edit that copies its receiver costs the array's length, not the places it moves"
+engines   = ["zytw", "zyvm", "zyjs", "zyjsvm"]
+
+[[case]]
+id        = "growth/tuple-buffer-swap"
+kind      = "growth-ratio"
+template  = "casos/tuple_buffer_swap.zy.in"
+n         = 4000
+factor    = 4
+max_ratio = 6.0
+what      = "taking a buffer's lines out of its tuple through a function, editing one and putting it back is linear in the swaps"
+# BUG-ZYE-011 (ZyEdit), fixed 2026-12-07. `take(bufs<~, 1)` hands the tuple
+# out and leaves a blank in its slot; one line is edited; the tuple goes back.
+# In the VM the file variable `bufs` had a slot because `take`'s parameter has
+# the same name, and the write through `<~` reached its register and not that
+# slot: the slot held the old array, the old array the old tuple, and the first
+# edit of the lines copied all of them — n lines, n times. A literal built in a
+# temporary (`[(big, 1)]`) held the same tuple alive the same way, once.
+why       = "a stale second owner of the collection makes the first edit after each swap copy it whole"
+engines   = ["zytw", "zyvm", "zyjs", "zyjsvm"]

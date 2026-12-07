@@ -1,0 +1,6 @@
+lines = []
+@ _i:1..«N» { lines$++ "the quick brown fox" "the quick brown fox" "the quick brown fox" }
+@ _i:1..«N» { lines$+[lines$# - 1] "Z" }
+@ _i:1..«N» { lines$-[lines$# - 1..lines$# - 1] }
+@ _i:1..«N» { lines$-[lines$# - 2:1] }
+>> lines$# ¶
