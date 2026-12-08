@@ -221,9 +221,6 @@ rust	rust-only	✓ § already formatted
 rust	rust-only	✓ § is formatted
 rust	rust-only	✗ input is not formatted
 rust	rust-only	✗ § is not formatted
-rust	shared	##! requires a numeric value, got §
-rust	shared	### requires a numeric value, got §
-rust	shared	##. requires a numeric value, got §
 rust	shared	$+[i] index must be an integer, got §
 rust	shared	$-[..] end must be an integer, got §
 rust	shared	$-[..] start must be an integer, got §
@@ -434,5 +431,4 @@ zyjs	shared	unknown nav spec kind: §
 zyjs	shared	unknown operator: §
 zyjs	shared	unused variable '§' = help: consider removing this variable or prefixing with '_' if intentionally unused
 zyjs	shared	§ not supported on §
-zyjs	shared	§ requires a numeric value, got §
 zyjs	shared	§: status code §

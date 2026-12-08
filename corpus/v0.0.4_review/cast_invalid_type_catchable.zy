@@ -3,9 +3,12 @@
 //   WT: "##_(##. requires a numeric value, got String(...))"
 //   VM: "type error: expected Int or Float, got String"
 // Test catches without inspecting _err to pass both modes.
+// Since D-34 (v0.0.12) a cast of a text known to be one is refused before it
+// runs; `id` hides the type, so the refusal is reached, and caught, at run time.
+id(v) { <~ v }
 
 !? {
-    x = ##."hello"
+    x = ##.id("hello")
     >> x ¶
 } :! {
     >> "caught invalid cast" ¶

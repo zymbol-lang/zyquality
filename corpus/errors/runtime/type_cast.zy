@@ -1,2 +1,8 @@
-x = ##."hello"
+// `##.` refused at run time for a String, with the way to read a text as a
+// number on the next line (GAP-ZYE-008, D-34 of v0.0.12). `id` hides the
+// operand's type from the analysers: since D-34 they refuse a cast of a known
+// String before it runs (`errors/semantic/cast_on_text.zy`).
+id(v) { <~ v }
+texto = id("hello")
+x = ##.texto
 >> x ¶

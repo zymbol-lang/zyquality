@@ -2,8 +2,10 @@
 ##Type(arithmetic requires numeric operands: Int, Bool)
 ##Type(arithmetic requires numeric operands: Array, Int)
 ##Type(arithmetic requires numeric operands: Char, Int)
-##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c")
-##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c")
+##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c"
+help: to read a text as a number, write #|text|)
+##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c"
+help: to read a text as a number, write #|text|)
 ##Type(arithmetic requires numeric operands: Unit, Int)
 ##Type(arithmetic requires numeric operands: Bool, Int)
 ##Type(arithmetic requires numeric operands: String, Int)

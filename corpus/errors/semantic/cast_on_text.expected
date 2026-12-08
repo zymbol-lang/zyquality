@@ -1,0 +1,6 @@
+error: '###' requires a numeric value, got String
+  --> errors/semantic/cast_on_text.zy:4:5
+   4 |
+   4 | x = ###"42"
+     |     ^^^^^^^
+  = help: to read a text as a number, write #|text|
