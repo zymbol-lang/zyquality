@@ -1,0 +1,4 @@
+// D-31: `..` binds tighter than a comparison, so `1 < 2..3` compares 1 with a
+// range, and a range is not a value (D4). The browser engines used to leave the
+// `..` for the `?` statement and say "expected '{' to start block".
+? 1 < 2..3 { >> "never" ¶ }
