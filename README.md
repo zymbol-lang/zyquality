@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.2.0-informational?style=flat-square"/>
-  <img src="https://img.shields.io/badge/language-OCaml-e88b00?style=flat-square"/>
+  <img src="https://img.shields.io/badge/version-v0.3.0-informational?style=flat-square"/>
+  <img src="https://img.shields.io/badge/language-Python-3776ab?style=flat-square"/>
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square"/>
   <img src="https://img.shields.io/badge/corpus-661%20files-brightgreen?style=flat-square"/>
   <img src="https://img.shields.io/badge/goldens-659-brightgreen?style=flat-square"/>
@@ -59,7 +59,6 @@ Everything now lives here, and every repository's test script is a wrapper over
 ## Quick start
 
 ```bash
-make
 ./zyq suite                          # the whole gate, one verdict
 ./zyq engines                        # what is installed, what is not
 ./zyq suites                         # the script suites and what each needs
@@ -71,11 +70,26 @@ make
 ./zyq show corpus/path/to/case.zy    # what each engine said about one file
 ```
 
-No dune, no opam switch, no external libraries — `ocamlopt` and `unix`, the
-approach inherited from [zyml](https://github.com/zymbol-lang/zyml) (archived;
-the build style outlived the engine). No `python3` either, which is the point: the typed golden
-wildcards used to be Python regexes that silently degraded to a plain glob when
-it was missing.
+Python 3.8 or newer and its standard library — no build step, no package to
+install, nothing to compile on a slow machine before it can test anything.
+
+`zyq` was a compiled OCaml binary until 2026-12-15. The language was inherited
+from [zyml](https://github.com/zymbol-lang/zyml), the OCaml engine; when zyml was
+retired and OCaml was discontinued in the project (2026-10-11, `engines.toml`),
+the runner was the last thing still asking for `ocaml-nox`, and on a Raspberry Pi
+it was one more toolchain to install before a single test could run. It was
+ported module for module (`zyqlib/` keeps the OCaml layout) and checked against
+the binary before the binary was removed: identical output and exit status on
+every subcommand, over the whole corpus, including `--json`, `--strict` and
+`--regen`.
+
+Its pattern language is still its own. `zyqlib/rx.py` parses the subset the
+configs are written in and only then hands the result to Python's `re`, because
+the two look alike and are not: `\d` is a literal `d` here, a class matches one
+byte, and `a|ab` against `ab` does not match. The typed golden wildcards used to
+be Python regexes in a shell script that silently degraded to a plain glob when
+`python3` was missing; now `python3` missing means `zyq` does not start, which is
+loud.
 
 ## What is in here
 
