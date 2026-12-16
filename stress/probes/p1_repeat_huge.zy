@@ -1,0 +1,4 @@
+// one request far beyond any memory: refused before anything is allocated
+!? { s = "x" $* 100000000000
+     >> "len " s$# ¶ } :! { >> "caught: " _err ¶ }
+>> "after" ¶

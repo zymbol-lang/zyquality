@@ -1,0 +1,8 @@
+// ten million levels of nesting, then let go of them (GLB-154)
+a = [1]
+i = 0
+@ 10000000 { a = [a]
+             i = i + 1 }
+>> "built " i ¶
+a = []
+>> "released" ¶

@@ -1,0 +1,6 @@
+// an array grown one element at a time: the engine's buffer doubles underneath
+arr = []
+i = 0
+!? { @ { arr = arr$+ i
+          i = i + 1 } } :! { >> "caught at " i ": " _err ¶ }
+>> "after" ¶

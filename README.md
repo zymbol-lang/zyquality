@@ -111,6 +111,7 @@ loud.
 | `cost/` | auto-free and complexity, asserted as ratios against their own control |
 | `lsp/` | the corpus through the language server, against `zymbol check` |
 | `coverage/` | which code no test executes — a list to read, outside the gate on purpose |
+| `stress/` | the memory guard (D-35) against a machine's last byte, uncapped beside a watchdog — never in the gate, refused without `ZYQ_STRESS=yes` |
 | `platform/` | the native Windows runner — no bash, no coreutils, no WSL |
 | `notes/` | historical measurement records |
 

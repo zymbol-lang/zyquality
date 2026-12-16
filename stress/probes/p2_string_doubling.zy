@@ -1,0 +1,6 @@
+// a text that doubles: each step is one request as large as everything before it
+s = "abcdefgh"
+n = 0
+!? { @ { s = s $* 2
+          n = n + 1 } } :! { >> "caught at doubling " n ": " _err ¶ }
+>> "after" ¶

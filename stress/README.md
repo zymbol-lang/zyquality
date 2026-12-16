@@ -1,0 +1,106 @@
+# stress/ — the memory guard against a machine's last byte
+
+The probes here grow without end. They are run **uncapped**: no cgroup, no
+`ulimit`, nothing between them and every byte of RAM and swap but the guard of
+D-35 (`zymbol-design/MEMORY_LIMITS.md`). That is the question they ask: does
+the guard stop a program before the machine stops? Before D-35 the answer was
+no. On a Raspberry Pi, `arr = arr$+ i` in `@ { }` **rebooted it** within two
+minutes.
+
+So this is **not a suite**. It is not in `suites.toml`, and `zyq suite` never
+runs it. A gate that brought the machine running it to the edge of its memory
+would be a gate nobody could run on the machine they work on.
+
+## The rules
+
+- **It refuses to start without `ZYQ_STRESS=yes`.** Run it on a test machine
+  (the Raspberry Pi), or on a workstation only when its owner has asked for it.
+  The x86 runs of 2026-12-16 were at the author's request.
+- **A watchdog runs beside every probe** (`watchdog.sh`). It kills the probes
+  if the system falls under 150 MiB available for 3 s or under 512 MiB of free
+  swap. It is the safety net, not the test: **a line in its log means the
+  guard failed that run**, and the machine survived to say so.
+- **The binary is copied as `zyoom`.** The watchdog kills that name exactly
+  (`pkill -x`), never by pattern: a `pkill -f zymbol` would take the editor's
+  language server with it, and the shell that ran it.
+- **Every wait has a bound.** A probe is stopped after `PT` seconds (300), and
+  every loop that waits for a process gives up. One that did not hung a
+  session once.
+- **Run one group at a time.** Each takes a few minutes, and a machine under
+  this kind of pressure is slow to answer anything else.
+
+## Use
+
+```bash
+ZYQ_STRESS=yes stress/run.sh defaults            # one group
+ZYQ_STRESS=yes stress/run.sh reserve0 idle       # several, in order
+ZYQ_STRESS=yes stress/run.sh all                 # every group, 20–40 minutes
+```
+
+`ZYMBOL_BIN` picks the binary (default: `../interpreter/target/release/zymbol`).
+`ZYQ_STRESS_OUT` picks where the logs go (default: a new directory under `$TMPDIR`).
+`PT` sets the seconds a probe may run. Linux only: it reads `/proc`.
+
+Each run prints one line per probe:
+
+```
+r0_p7   rc=[0] caught=1/1  60s oom_kills=0 min_avail=  906MiB min_swapfree= 9674MiB swap_pushed=  974MiB
+    caught at block 842: ##Memory(out of memory: the next step, 32 MiB more, would leave the system 0 B, …)
+```
+
+The fields:
+
+- **`rc`** — each copy's exit status. 0 means it caught `##Memory`; 1 is the
+  guard's hard stop (`error: out of memory: … — stopped`); 124 means `PT` ran
+  out first; 137 means something killed it (the watchdog or the kernel).
+- **`caught`** — how many copies printed their `:!` line.
+- **`oom_kills`** — how many processes the kernel's OOM killer killed during the
+  run. Anything but 0 is a failure, whoever it killed.
+- **`min_avail`** and **`min_swapfree`** — the lowest available RAM and free
+  swap the system saw.
+- **`swap_pushed`** — how much swap filled up during the run. It counts every
+  program's pages: the kernel writes out the coldest pages of the whole
+  machine.
+
+The last two lines give the watchdog's verdict and the boot id. If the boot id
+changed between runs, the machine restarted.
+
+## The groups
+
+| Group | What it asks |
+|---|---|
+| `defaults` | p1–p8 in the VM with the defaults: a reserve of max(256 MiB, 10 % of the RAM), the swap not counted |
+| `engines` | p3, p5, p7 in the tree-walker, which grows slower and is read less often |
+| `deep` | ten million levels of nesting, built and let go (GLB-154); harmless, a check of the scripts themselves |
+| `swap` | the swap on disk counted as available (`ZYMBOL_MEMORY_SWAP=true`) |
+| `reserve0` | no reserve at all: where only the swap the system pays (M-1) stops a program; the tree-walker; reserve 0 with the swap counted |
+| `max` | `--max-memory` larger than the machine: the system's wall must still win |
+| `concurrent` | 8 and 16 programs growing at once; 8 with no reserve |
+| `idle` | a program holding 6 GiB, idle, beside one growing with no reserve: it shows **whose** pages the kernel writes out, which is why the guard reads the system's swap and not the program's own |
+| `doubling` | 8 programs doubling at the same moment, the known limit (MEMORY_LIMITS.md § 4) |
+
+## What it found
+
+On a Raspberry Pi (8 GiB, 2 GiB of zram) on 2026-12-15, and on a 15 GiB
+workstation with 16 GiB of swap on disk on 2026-12-16. On both:
+
+- **zram is not swap.** It is compressed RAM. Counting it let the Pi fall to
+  31 MiB.
+- **A cgroup is the program's own wall.** The reserve's floor used to leave
+  nothing inside `MemoryMax=256M`.
+- **The kernel keeps `MemAvailable` up by writing pages to disk.** With the
+  swap not counted and the reserve at 0, a program took 6 GiB of swap, and the
+  watchdog had to stop it.
+
+The fix for the last one is to take out the swap the system pays (M-1).
+
+The workstation after the fix:
+
+| Group | Result |
+|---|---|
+| defaults, engines, deep, max, concurrent | every copy caught; the watchdog never fired |
+| reserve0 | a caught `##Memory` or a clean stop (status 1), with 0.8–2.2 GiB pushed into the swap where before it was all of it |
+| idle | the grower stopped; the kernel had written out the idle program's pages (4.8 GiB in one run) or the desktop's, never the grower's |
+| doubling | all 8 caught, but together they took the system to 417–667 MiB available and 3.7–4.8 GiB of swap: each foresees only its own next step |
+
+The kernel killed nothing, and neither machine was ever restarted.

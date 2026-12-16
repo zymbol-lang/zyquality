@@ -1,0 +1,6 @@
+// linear growth of text in blocks of 16 MB, fast
+lista = []
+k = 0
+!? { @ { lista = lista$+ ("x" $* 16000000)
+          k = k + 1 } } :! { >> "caught at block " k ": " _err ¶ }
+>> "after" ¶

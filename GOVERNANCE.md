@@ -92,6 +92,7 @@ zyquality/
     addressing/         the bracket rule crossed with every action
     lsp/                the language server against `zymbol check`
     coverage/           what no test executes (outside the gate, on purpose)
+    stress/             the memory guard against the machine's last byte (never in the gate)
     docs/               GUIDE.md example verification
     project/            the real programs written in Zymbol
         apps.toml       where each application's suites live

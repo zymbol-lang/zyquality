@@ -1,0 +1,7 @@
+// incompressible growth: zram cannot squeeze random numbers
+<# std/random => azar
+arr = []
+i = 0
+!? { @ { arr = arr$+ azar::entero(0, 9007199254740991)
+          i = i + 1 } } :! { >> "caught at " i ": " _err ¶ }
+>> "after" ¶
