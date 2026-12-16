@@ -360,6 +360,8 @@ rust	shared	no shell found — `<\ \>` and `</ />` run their commands through on
 rust	shared	numeral mode switch
 rust	shared	only exported items can be imported
 rust	shared	only one '*rest' is allowed in a destructure pattern
+rust	shared	out of memory: the next step, § more, would leave the system §, under the reserve of §
+rust	shared	out of memory: the next step, § more, would leave § of the program's limit of §
 rust	shared	out of memory: the system has § left, under the reserve of §
 rust	shared	out of memory: § more would leave the system §, under the reserve of §
 rust	shared	out of memory: § more would leave § of the program's limit of §

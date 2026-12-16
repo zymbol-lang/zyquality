@@ -40,7 +40,8 @@ against what came out. That is `provoked_by` below, and it is the whole trick.
 ## What is out of scope, and why
 
 Messages defined in `zymbol-cli`, `zymbol-lsp`, `zymbol-repl` and the formatter
-are not reachable by running a `.zy` at all — they belong to other surfaces. They
+— and in `zymbol-host`'s memory configuration (`OUT_OF_SCOPE_FILES`) — are not
+reachable by running a `.zy` at all — they belong to other surfaces. They
 would sit at 0% forever and say nothing, so they are counted separately and never
 gated. Reporting them as debt would be filing a property of the layer as work.
 """
@@ -76,8 +77,17 @@ LAYERS = (
 )
 GATED = [name for name, _ in LAYERS]          # `otros` is measured, never gated
 
+# Files inside a gated crate whose messages no `.zy` can provoke. The memory
+# configuration (D-35) lived in zymbol-cli, out of scope with the rest of the
+# command line; on 2026-12-16 it moved to zymbol-host so that the executables
+# `zymbol build` writes read the same files. Its errors answer a TOML file and
+# ZYMBOL_MEMORY_*, never a program — zymbol-cli/tests/cli_memory.rs provokes
+# them, as the command line's tests provoke the command line's.
+OUT_OF_SCOPE_FILES = {"crates/zymbol-host/src/memory_config.rs"}
+
 
 def layer_of(paths) -> str:
+    paths = [p for p in paths if not any(p.endswith(f) for f in OUT_OF_SCOPE_FILES)]
     crates = {p.split("crates/")[1].split("/")[0] for p in paths if "crates/" in p}
     for name, owned in LAYERS:
         if crates & owned:
