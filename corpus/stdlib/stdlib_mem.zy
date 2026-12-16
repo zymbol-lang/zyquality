@@ -1,0 +1,20 @@
+// std/mem (D-35, zymbol-design/MEMORY_LIMITS.md M-5): what memory a program
+// has, in bytes, read live — the numbers the memory guard decides with. Their
+// values belong to the machine, so this asserts what holds on any of them.
+
+<# std/mem => m
+
+a = m::available()
+r = m::reserve()
+u = m::used()
+t = m::total()
+
+// four Ints
+>> (a#?)[1] " " (r#?)[1] " " (u#?)[1] " " (t#?)[1] ¶
+
+// the program occupies something, the system can still give something, and
+// neither is more than there is
+>> (u > 0) " " (a > 0) " " (a <= t) " " (u <= t) " " (r >= 0) ¶
+
+// read live: a second reading is a reading too, not a copy of the first
+>> ((m::used())#?)[1] ¶

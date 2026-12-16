@@ -12,6 +12,7 @@ rust	rust-only	'§' is not a function. use '.' to access constants: §.§
 rust	rust-only	'§' is not exported by module '§'
 rust	rust-only	'§' referenced but not found on disk; not packaged
 rust	rust-only	--keys: cannot read §
+rust	rust-only	0 would let no program run; leave it out for no limit
 rust	rust-only	:! must be on same line as closing }}. result: §
 rust	rust-only	:! must follow }} on same line. result: §
 rust	rust-only	:> must follow }} on same line. result: §
@@ -63,6 +64,7 @@ rust	rust-only	document symbols requested: §
 rust	rust-only	duplicate [[script]] name '§' in zyp.toml
 rust	rust-only	dynamic range in match
 rust	rust-only	enter - execute current line\r
+rust	rust-only	error: memory configuration: §
 rust	rust-only	esc - cancel current input\r
 rust	rust-only	explicit |> f(_) must keep the placeholder: §
 rust	rust-only	extra explicit args must be preserved: §
@@ -118,6 +120,9 @@ rust	rust-only	lex/parse error — file is packaged anyway, but its own dependen
 rust	rust-only	lexer errors: §
 rust	rust-only	long function call should break: §
 rust	rust-only	long named tuple should break: §
+rust	rust-only	memory must be a table: write [memory]
+rust	rust-only	memory.swap: write true or false
+rust	rust-only	memory.§: write a size as a string, as "800mib"
 rust	rust-only	more than one [[script]] is marked default = true: §
 rust	rust-only	multiple possible last uses
 rust	rust-only	named tuple update index must be an integer or field name (string), got §
@@ -159,7 +164,9 @@ rust	rust-only	signature help requested at §
 rust	rust-only	starting zymbol language server
 rust	rust-only	statement structure changed: source has § statements, formatted output has § (file left unchanged)
 rust	rust-only	std/db is not available in this build (compiled without odbc support)
+rust	rust-only	the administrator's configuration
 rust	rust-only	the machine's local zone could not be read; use "utc" or an explicit offset like "-0400"
+rust	rust-only	the user's configuration (their file, zymbol_memory_*, --max-memory)
 rust	rust-only	this needs § and got §
 rust	rust-only	three consecutive blank lines must collapse to one: §
 rust	rust-only	token stream changed at token #§: source has §, formatted output has § (the file uses syntax the formatter cannot yet reprint faithfully; file left unchanged)
@@ -171,6 +178,8 @@ rust	rust-only	undefined function index §
 rust	rust-only	unknown builtin id §
 rust	rust-only	unknown db builtin id §
 rust	rust-only	unknown error
+rust	rust-only	unknown key memory.§: the keys are reserve, reserve_min, swap and max
+rust	rust-only	unknown table [§]: the only one is [memory]
 rust	rust-only	unsafe path in package: '§' — paths must be relative and stay inside the package (no '..', no leading '/', no drive letter, no backslash)
 rust	rust-only	unsupported construct: §
 rust	rust-only	unsupported op § in comparison pattern
@@ -195,6 +204,7 @@ rust	rust-only	zymbol language server shutting down
 rust	rust-only	zymbol-lang compiler and interpreter
 rust	rust-only	zymbol-lang lsp ready
 rust	rust-only	zymbol-lang repl v0.0.1
+rust	rust-only	zymbol_memory_swap: '§' is not true or false
 rust	rust-only	zyp.toml declares no [[script]] entries
 rust	rust-only	zyp.toml not found at § (pass a directory containing one, or use --script to synthesize one)
 rust	rust-only	zyp.toml not found in archive (expected at the archive root)
@@ -228,6 +238,11 @@ rust	shared	$~~ count must be an integer, got §
 rust	shared	'./../' is not a module path
 rust	shared	'§' is already defined — `°` initializer is redundant; remove it
 rust	shared	'§' is inside no loop at all. a function or lambda body does not see the caller's loops
+rust	shared	'§' is more than all the memory there is
+rust	shared	'§' is not a percentage: write a whole number from 0 to 100, as '10%'
+rust	shared	'§' is not a size: write a number of bytes, or one with kib, mib, gib or tib
+rust	shared	'§' is not a unit zymbol knows in '§': write kib, mib, gib or tib
+rust	shared	'§' is too large a size
 rust	shared	'§' §s the enclosing '@' loop; there is none here. a function or lambda body does not see the caller's loops
 rust	shared	'§°' hot-initialized to 0 — '^' will always produce 0
 rust	shared	(year, month, day) or (year, month, day, hour, minute, second), each ###, plus an optional zone
@@ -279,6 +294,8 @@ rust	shared	e012: module '§' does not export item '§'
 rust	shared	e013: executable statement '§' is not allowed in a module body
 rust	shared	each item can only be exported once
 rust	shared	ensure the path is valid and does not go above the root
+rust	shared	error: out of memory: § more would leave the system §, under half the reserve of § — stopped
+rust	shared	error: out of memory: § more would pass the program's limit of § — stopped
 rust	shared	expected '!?' to start try block
 rust	shared	expected '##' for error type
 rust	shared	expected '#' for module declaration
@@ -333,6 +350,7 @@ rust	shared	logical and requires boolean operands, got §
 rust	shared	logical or requires boolean operands, got §
 rust	shared	map operation requires a lambda, got §
 rust	shared	mathematical sans-serif bold
+rust	shared	mem::§: the memory of the system cannot be read here
 rust	shared	module '§' not loaded
 rust	shared	move the declaration to the top level of the script or into a module
 rust	shared	named tuple index out of bounds: index § for tuple of length §
@@ -342,6 +360,10 @@ rust	shared	no shell found — `<\ \>` and `</ />` run their commands through on
 rust	shared	numeral mode switch
 rust	shared	only exported items can be imported
 rust	shared	only one '*rest' is allowed in a destructure pattern
+rust	shared	out of memory: the system has § left, under the reserve of §
+rust	shared	out of memory: § more would leave the system §, under the reserve of §
+rust	shared	out of memory: § more would leave § of the program's limit of §
+rust	shared	out of memory: § of the program's limit of § is left
 rust	shared	pipe callable must be a function, got §
 rust	shared	pipe expression has no placeholder '_'
 rust	shared	pipe expression has § placeholders, only first will be used
@@ -418,8 +440,10 @@ zyjs	shared	indexed assignment does not exist: '§[…] =' is not a form of zymb
 zyjs	shared	indexed assignment does not exist: '§[…] =' is not a form of zymbol = help: use '§[i]$~ value' to modify in place — '=' gives a value to a name, '$~' changes part of a collection
 zyjs	shared	infinite loop limit reached (§ iterations) — add @! to break
 zyjs	shared	math sans-serif bold
+zyjs	shared	mem::§: the browser does not let a page read the memory of the system
 zyjs	shared	no such file or directory (os error 2)
 zyjs	shared	only one '*rest' is allowed in a destructure pattern — two rests cannot be told apart: nothing says where the first ends
+zyjs	shared	out of memory: the browser's engine refused it (§)
 zyjs	shared	program stopped
 zyjs	shared	standard library module 'std/db' is not available in the web playground (requires odbc)
 zyjs	shared	standard library module '§' not found
