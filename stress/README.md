@@ -113,9 +113,15 @@ The Pi again on 2026-12-16, with the binary of that fix (2ccbc63; `all`,
 | defaults, deep, swap, max | every copy caught or ended, the zram untouched |
 | concurrent | 8 and 16 at once, and 8 with no reserve: 32 of 32 caught |
 | idle | the grower caught, nothing written to the zram |
-| engines | the tree-walker's p3 and p5 caught; its p7 ran out of `PT` with 3.3 GiB still available — on a Pi the tree-walker needs `PT=900` |
+| engines | the tree-walker's p3 and p5 caught; its p7 ran out of `PT` with 3.3 GiB still available — on a Pi the tree-walker needs `PT=900` (below) |
 | reserve0 | p7 and p8 stopped by the watchdog at 35–41 MiB available; the tree-walker's p7 ran out of `PT`; with the swap counted, caught at 40 MiB. With the reserve at 0 there is no line, and the administrator asked for none |
 | doubling | p5 caught, 8 of 8. **The eight copies of p2, under the defaults, were stopped by the watchdog: 33 MiB available, 272 MiB of zram left** |
+
+Run again that night with `PT=900` (`engines`), the tree-walker caught all
+three: p3 in 70 s, p5 in 91 s at 771 MiB available, and p7 in 479 s at block
+436, foreseeing its next step of 32 MiB, with 799 MiB available at the
+lowest. The watchdog never fired. The tree-walker's p7 with the reserve at 0
+was not run again.
 
 The watchdog fired five times, all in `reserve0` and `doubling`. The kernel
 killed nothing, and the Pi was not restarted (its boot id did not change).
