@@ -1,0 +1,8 @@
+// a file of 1 TiB read whole: refused with a ##Memory before anything is read
+// (run.sh makes sparse.bin with truncate; it takes no disk)
+<# std/io => io
+!? { t = io::read("sparse.bin")
+     >> "read " t$# ¶ } :! { >> "caught: " _err ¶ }
+!? { b = io::read_bytes("sparse.bin")
+     >> "read " b$# ¶ } :! { >> "caught: " _err ¶ }
+>> "after" ¶

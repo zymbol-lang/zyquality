@@ -5,7 +5,8 @@
 # the edge of its memory, and it is never part of `zyq suite`.
 #
 #   ZYQ_STRESS=yes stress/run.sh GROUP...       groups: defaults engines deep swap
-#                                               reserve0 max concurrent idle doubling all
+#                                               reserve0 max concurrent idle doubling
+#                                               files cgroup all
 #
 # ZYMBOL_BIN   the zymbol to stress (default: ../interpreter/target/release/zymbol)
 # ZYQ_STRESS_OUT  where logs go (default: a new directory under $TMPDIR)
@@ -18,7 +19,7 @@ if [ "${ZYQ_STRESS:-}" != yes ]; then
   exit 2
 fi
 [ "$(uname -s)" = Linux ] || { echo "stress: Linux only (it reads /proc)" >&2; exit 2; }
-[ $# -gt 0 ] || { sed -n '6,12p' "$0" >&2; exit 2; }
+[ $# -gt 0 ] || { sed -n '6,13p' "$0" >&2; exit 2; }
 BIN=${ZYMBOL_BIN:-$HERE/../../interpreter/target/release/zymbol}
 [ -x "$BIN" ] || { echo "stress: no zymbol at $BIN" >&2; exit 2; }
 OUT=${ZYQ_STRESS_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/zyq-stress.XXXXXX")}
@@ -50,8 +51,10 @@ idle() {   # an idle program of 6 GiB beside a growing one with no reserve: whos
 }
 
 for g in "$@"; do
-  [ "$g" = all ] && set -- defaults engines deep swap reserve0 max concurrent idle doubling
+  [ "$g" = all ] && set -- defaults engines deep swap reserve0 max concurrent idle doubling files cgroup
 done
+truncate -s 1T sparse.bin           # p9 reads it whole; sparse, it takes no disk
+CG=(systemd-run --user --scope -q -p MemoryMax=1G -p MemorySwapMax=0)
 echo "stress: $(date +%F\ %T)  boot $(cat /proc/sys/kernel/random/boot_id)  logs in $OUT"
 free -m | sed -n 2,3p
 for g in "$@"; do
@@ -74,6 +77,11 @@ for g in "$@"; do
     idle)     idle ;;
     doubling) P d8_p2 8 --vm p2_string_doubling.zy
               P d8_p5 8 --vm p5_nested_doubling.zy ;;
+    files)    P read_huge 1 --vm p9_read_huge.zy; P tw_read_huge 1 --tw p9_read_huge.zy
+              P split 1 --vm p10_split_lines.zy; P tw_split 1 --tw p10_split_lines.zy ;;
+    cgroup)   for p in p9_read_huge p10_split_lines p11_file_lines p3_array_growth p8_text_blocks; do
+                WRAP="${CG[*]}" P "cg_$p" 1 --vm "$p.zy"; WRAP="${CG[*]}" P "cg_tw_$p" 1 --tw "$p.zy"
+              done ;;
     *) echo "  unknown group $g" ;;
   esac
 done

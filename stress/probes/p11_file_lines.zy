@@ -1,0 +1,9 @@
+// a file of 256 MiB written and read back, then cut into lines: inside a
+// cgroup the file is charged to it too, beside the program (GLB-157)
+<# std/io => io
+io::write("lines.txt", "0123456789abcdef0123456789abcde\n" $* 8388608)
+!? { t = io::read("lines.txt")
+     ls = t $/ "\n"
+     >> "lines " ls$# ¶ } :! { >> "caught: " _err ¶ }
+io::delete("lines.txt")
+>> "after" ¶

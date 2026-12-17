@@ -296,6 +296,7 @@ rust	shared	each item can only be exported once
 rust	shared	ensure the path is valid and does not go above the root
 rust	shared	error: out of memory: § more would leave the system §, under half the reserve of § — stopped
 rust	shared	error: out of memory: § more would pass the program's limit of § — stopped
+rust	shared	error: out of memory: § more would leave § of the program's limit of §, under its margin of § — stopped
 rust	shared	expected '!?' to start try block
 rust	shared	expected '##' for error type
 rust	shared	expected '#' for module declaration
@@ -449,7 +450,6 @@ zyjs	shared	out of memory: the browser's engine refused it (§)
 zyjs	shared	program stopped
 zyjs	shared	standard library module 'std/db' is not available in the web playground (requires odbc)
 zyjs	shared	standard library module '§' not found
-zyjs	shared	stream did not contain valid utf-8
 zyjs	shared	the cast '##'' does not exist: it was removed in v0.0.12 = help: a code becomes its character with |n|, and a character its code with #|c|
 zyjs	shared	this `#[…]` has no mixed types: every element is § = help: use `[…]` — `#[…]` is for declaring a mix that is deliberate
 zyjs	shared	unknown collection operator: §

@@ -78,6 +78,8 @@ changed between runs, the machine restarted.
 | `concurrent` | 8 and 16 programs growing at once; 8 with no reserve |
 | `idle` | a program holding 6 GiB, idle, beside one growing with no reserve: it shows **whose** pages the kernel writes out, which is why the guard reads the system's swap and not the program's own |
 | `doubling` | 8 programs doubling at the same moment: a limit the author accepted (MEMORY_LIMITS.md § 4) |
+| `files` | a file of 1 TiB read whole (`p9`; `sparse.bin`, made with `truncate`, takes no disk) and a text that doubles, cut into lines each time (`p10`): one operation that builds millions of values. `p9` is harmless; `p10` grows to the edge of the machine |
+| `cgroup` | `p9`, `p10`, `p11` (a file of 256 MiB written, read back and cut into lines), `p3` and `p8`, each in a cgroup of 1 GiB (`systemd-run --user --scope -p MemoryMax=1G -p MemorySwapMax=0`, through `WRAP` in `probe.sh`), both engines. Safe on any machine: the cgroup is the cap. It is the case where the kernel, and not the guard, meets the limit — `oom_kills` must stay 0 |
 
 ## What it found
 
@@ -131,3 +133,24 @@ Eight programs doubling at once is a limit the author accepted
 reserve's line, and was ruled out: a file every program writes is a risk
 opened, not a control. On a machine that runs many programs at once, the
 control is a higher reserve in the configuration.
+
+On 2026-12-17, on the workstation, the groups `files` and `cgroup` were added
+for three failures found that day reading large files (GLB-156, -157, -158 in
+`ZyDDT/HALLAZGOS/GLOBAL.md`). `cgroup`, with the binary before the fix and
+with the binary after, `PT=300`:
+
+| Probe | before | after |
+|---|---|---|
+| `p9`, both engines | stopped, status 1: the whole file asked for at once | caught |
+| `p10`, VM | stopped, status 1, inside the cut | caught |
+| `p10`, tree-walker | caught, by the doubling of the text before the cut | caught |
+| `p11`, both engines | **killed by the kernel** (SIGKILL, no output) | caught |
+| `p3`, `p8`, both engines | caught | caught |
+
+`p11` is the third failure, the kernel's SIGKILL inside a cgroup. A text of
+the same size built in memory (`p10`) did not reproduce it: the file the
+program wrote is charged to the cgroup too, beside the program. Run by hand
+with only the new margin added to the old code, it stopped cleanly (status 1)
+four times of four; the `##Memory` that `!?` catches is the work of the second
+fix. The watchdog never fired. `p10` uncapped was not run on the workstation;
+it belongs on the Pi.

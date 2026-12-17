@@ -3,6 +3,8 @@
 # One run of a probe, in N copies at once, and one line about it.
 # Usage: probe.sh NAME COPIES ENGINE FILE [VAR=value ...]
 #   ENGINE is --vm or --tw; FILE is under probes/; each copy is stopped after $PT s (300).
+#   WRAP, when set, goes before each copy: `systemd-run --user --scope -q -p MemoryMax=1G …`
+#   puts it in a cgroup of its own, where the kernel kills at the limit.
 name=$1 n=$2 eng=$3 file=$4; shift 4
 pt=${PT:-300}
 oom0=$(awk '/^oom_kill /{print $2}' /proc/vmstat)
@@ -14,7 +16,7 @@ sf0=$(awk '/^SwapFree/{print int($2/1024)}' /proc/meminfo)
   done ) > "mon_$name.log" & mp=$!
 start=$(date +%s); pids=()
 for i in $(seq 1 "$n"); do
-  env "$@" timeout "$pt" ./zyoom run "$eng" "$PROBES/$file" > "out_${name}_$i.log" 2>&1 & pids+=($!)
+  env "$@" ${WRAP:-} timeout "$pt" ./zyoom run "$eng" "$PROBES/$file" > "out_${name}_$i.log" 2>&1 & pids+=($!)
 done
 rcs=""; for p in "${pids[@]}"; do wait "$p"; rcs+="$? "; done
 kill "$mp" 2>/dev/null
