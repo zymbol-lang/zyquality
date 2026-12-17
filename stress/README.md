@@ -77,7 +77,7 @@ changed between runs, the machine restarted.
 | `max` | `--max-memory` larger than the machine: the system's wall must still win |
 | `concurrent` | 8 and 16 programs growing at once; 8 with no reserve |
 | `idle` | a program holding 6 GiB, idle, beside one growing with no reserve: it shows **whose** pages the kernel writes out, which is why the guard reads the system's swap and not the program's own |
-| `doubling` | 8 programs doubling at the same moment, the known limit (MEMORY_LIMITS.md § 4) |
+| `doubling` | 8 programs doubling at the same moment: a limit the author accepted (MEMORY_LIMITS.md § 4) |
 
 ## What it found
 
@@ -104,3 +104,24 @@ The workstation after the fix:
 | doubling | all 8 caught, but together they took the system to 417–667 MiB available and 3.7–4.8 GiB of swap: each foresees only its own next step |
 
 The kernel killed nothing, and neither machine was ever restarted.
+
+The Pi again on 2026-12-16, with the binary of that fix (2ccbc63; `all`,
+`PT=300`):
+
+| Group | Result |
+|---|---|
+| defaults, deep, swap, max | every copy caught or ended, the zram untouched |
+| concurrent | 8 and 16 at once, and 8 with no reserve: 32 of 32 caught |
+| idle | the grower caught, nothing written to the zram |
+| engines | the tree-walker's p3 and p5 caught; its p7 ran out of `PT` with 3.3 GiB still available — on a Pi the tree-walker needs `PT=900` |
+| reserve0 | p7 and p8 stopped by the watchdog at 35–41 MiB available; the tree-walker's p7 ran out of `PT`; with the swap counted, caught at 40 MiB. With the reserve at 0 there is no line, and the administrator asked for none |
+| doubling | p5 caught, 8 of 8. **The eight copies of p2, under the defaults, were stopped by the watchdog: 33 MiB available, 272 MiB of zram left** |
+
+The watchdog fired five times, all in `reserve0` and `doubling`. The kernel
+killed nothing, and the Pi was not restarted (its boot id did not change).
+
+Eight programs doubling at once is a limit the author accepted
+(MEMORY_LIMITS.md § 4). A ledger shared between programs kept them above the
+reserve's line, and was ruled out: a file every program writes is a risk
+opened, not a control. On a machine that runs many programs at once, the
+control is a higher reserve in the configuration.
