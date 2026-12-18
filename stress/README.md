@@ -28,6 +28,10 @@ would be a gate nobody could run on the machine they work on.
   session once.
 - **Run one group at a time.** Each takes a few minutes, and a machine under
   this kind of pressure is slow to answer anything else.
+- **Or run it where nothing else lives.** `interpreter/.github/workflows/stress.yml`
+  runs it on GitHub's runners — throwaway machines with a kernel of their own,
+  where the worst a failed guard can do is lose the runner. It starts on a push
+  whose message carries `[stress]`, or by hand once the workflow is on `main`.
 
 ## Use
 
@@ -35,11 +39,26 @@ would be a gate nobody could run on the machine they work on.
 ZYQ_STRESS=yes stress/run.sh defaults            # one group
 ZYQ_STRESS=yes stress/run.sh reserve0 idle       # several, in order
 ZYQ_STRESS=yes stress/run.sh all                 # every group, 20–40 minutes
+ZYQ_STRESS=yes stress/run.sh admin               # needs sudo without a password
 ```
 
 `ZYMBOL_BIN` picks the binary (default: `../interpreter/target/release/zymbol`).
 `ZYQ_STRESS_OUT` picks where the logs go (default: a new directory under `$TMPDIR`).
-`PT` sets the seconds a probe may run. Linux only: it reads `/proc`.
+`PT` sets the seconds a probe may run. `ZYQ_STRESS_CG` replaces the command
+that puts a probe in a cgroup of 1 GiB: a GitHub runner has no user manager for
+`systemd-run --user`, so the workflow passes `sudo systemd-run --scope …`.
+Linux only: it reads `/proc`.
+
+The run ends with a **verdict** and an exit status: 0 when no probe failed, 1
+when one did, 2 when it could not run. A probe fails when the kernel killed a
+process during it, when the watchdog fired outside `reserve0` and `doubling`,
+when a copy ended with a status other than 0, 1 or 124, or when a check of
+`admin` did not hold. The watchdog firing in `reserve0` or `doubling` is
+**KNOWN**: those are the limits MEMORY_LIMITS.md § 4 accepts. A probe stopped by
+`PT` is **SLOW**, not a failure.
+
+The watchdog watches the swap only on a machine with 1 GiB of it or more: with
+none, "under 512 MiB free" holds from the start.
 
 Each run prints one line per probe:
 
@@ -79,6 +98,7 @@ changed between runs, the machine restarted.
 | `idle` | a program holding 6 GiB, idle, beside one growing with no reserve: it shows **whose** pages the kernel writes out, which is why the guard reads the system's swap and not the program's own |
 | `doubling` | 8 programs doubling at the same moment: a limit the author accepted (MEMORY_LIMITS.md § 4) |
 | `files` | a file of 1 TiB read whole (`p9`; `sparse.bin`, made with `truncate`, takes no disk) and a text that doubles, cut into lines each time (`p10`): one operation that builds millions of values. `p9` is harmless; `p10` grows to the edge of the machine |
+| `admin` | not in `all`: it writes `/etc/zymbol/zymbol.toml`, so it needs `sudo` without a password, and it skips a machine that already has one. Under a reserve of 2 GiB set there, `p12` must read 2 GiB with the environment asking for 0 and with the user's file asking for 0, and 3 GiB with the environment asking for 3; under a `max` of 1 GiB, `p3` must stop at 1 GiB with `ZYMBOL_MEMORY_MAX=40GiB`; an unknown key must stop `zymbol` with status 2. The file is removed at the end, and on any exit |
 | `cgroup` | `p9`, `p10`, `p11` (a file of 256 MiB written, read back and cut into lines), `p3` and `p8`, each in a cgroup of 1 GiB (`systemd-run --user --scope -p MemoryMax=1G -p MemorySwapMax=0`, through `WRAP` in `probe.sh`), both engines. Safe on any machine: the cgroup is the cap. It is the case where the kernel, and not the guard, meets the limit — `oom_kills` must stay 0 |
 
 ## What it found

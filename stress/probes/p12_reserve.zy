@@ -1,0 +1,5 @@
+// the reserve this program runs with, in bytes: what the configuration
+// resolved to (MEMORY_LIMITS.md M-4), read by run.sh's `admin` group
+<# std/mem => m
+
+>> m::reserve() ¶
