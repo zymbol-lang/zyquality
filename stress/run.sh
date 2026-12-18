@@ -54,7 +54,7 @@ idle() {   # an idle program of 6 GiB beside a growing one with no reserve: whos
     n=$((n+1)); timeout 1 tail -f /dev/null
   done; echo "$last (last)"
   wait $ap; rc=$?
-  printf "idle\tidle_grower\t%s\t%d\t1\t%d\t%d\n" "$rc" "$(grep -c caught idle_A.log)" \
+  printf "idle\tidle_r0_grower\t%s\t%d\t1\t%d\t%d\n" "$rc" "$(grep -c caught idle_A.log)" \
     $(( $(awk '/^oom_kill /{print $2}' /proc/vmstat) - oom0 )) $(( $(cat watchdog.log 2>/dev/null | wc -l) - wd0 )) >> results.tsv
   echo "  grower rc=$rc  swap pushed $(( sf0 - $(awk '/^SwapFree/{print int($2/1024)}' /proc/meminfo) )) MiB"
   sed 's/\x1b\[[0-9;]*m//g' idle_A.log | grep -E 'caught|error' | cut -c1-170 | sed 's/^/    /'
