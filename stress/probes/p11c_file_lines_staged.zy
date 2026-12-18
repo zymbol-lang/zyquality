@@ -1,0 +1,15 @@
+// p11 leaving a mark after each stage, as a small file of its own: a process
+// the kernel kills with SIGKILL loses what it printed, not what it wrote.
+// trace.py's caller lists the marks: the last one names the stage it died after
+<# std/io => io
+s = "0123456789abcdef0123456789abcde\n" $* 8388608
+io::write("stage_1_built", "")
+io::write("lines.txt", s)
+io::write("stage_2_written", "")
+!? { t = io::read("lines.txt")
+     io::write("stage_3_read", "")
+     ls = t $/ "\n"
+     io::write("stage_4_split", "")
+     >> "lines " ls$# ¶ } :! { >> "caught: " _err ¶ }
+io::delete("lines.txt")
+>> "after" ¶
