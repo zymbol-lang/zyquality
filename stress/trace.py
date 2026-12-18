@@ -16,7 +16,8 @@ Needs root without a password (it makes a system scope with systemd-run).
 ZYQ_TRACE_STAT=0 reads memory.current alone. Reading memory.stat makes the
 kernel flush the cgroup's statistics, which it otherwise does lazily, so a
 trace that reads it may change what the guard reads: traced, p11 was caught
-28 times of 28; untraced, in the battery, it was killed 13 times of 13.
+28 times of 28; untraced, in the battery, it was killed in 13 runs of 13 (the
+VM in 12, the tree-walker in 1).
 
   ZYQ_STRESS=yes python3 stress/trace.py ENGINE PROBE [LIMIT]   e.g. --vm p11_file_lines.zy 1G
 """
