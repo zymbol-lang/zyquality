@@ -13,6 +13,11 @@ kept when it killed.
 
 Needs root without a password (it makes a system scope with systemd-run).
 
+ZYQ_TRACE_STAT=0 reads memory.current alone. Reading memory.stat makes the
+kernel flush the cgroup's statistics, which it otherwise does lazily, so a
+trace that reads it may change what the guard reads: traced, p11 was caught
+28 times of 28; untraced, in the battery, it was killed 13 times of 13.
+
   ZYQ_STRESS=yes python3 stress/trace.py ENGINE PROBE [LIMIT]   e.g. --vm p11_file_lines.zy 1G
 """
 import os
@@ -25,14 +30,18 @@ MiB = 1 << 20
 FIELDS = ("anon", "file", "active_file", "inactive_file", "file_dirty", "file_writeback")
 
 
+READ_STAT = os.environ.get("ZYQ_TRACE_STAT", "1") != "0"
+
+
 def stat(d):
     out = {}
     try:
-        with open(f"{d}/memory.stat") as f:
-            for line in f:
-                k, v = line.split()
-                if k in FIELDS:
-                    out[k] = int(v)
+        if READ_STAT:
+            with open(f"{d}/memory.stat") as f:
+                for line in f:
+                    k, v = line.split()
+                    if k in FIELDS:
+                        out[k] = int(v)
         with open(f"{d}/memory.current") as f:
             out["current"] = int(f.read())
     except (OSError, ValueError):
@@ -73,7 +82,7 @@ def main(engine, probe, limit="1G"):
         honest = max_bytes - max(0, s["current"] - clean)
         return guard, honest
 
-    print(f"── {engine} {probe} in {limit}: status {rc}, {len(samples)} samples over {time.time() - t0:.1f} s")
+    print(f"── {engine} {probe} in {limit}{'' if READ_STAT else ', memory.stat NOT read'}: status {rc}, {len(samples)} samples over {time.time() - t0:.1f} s")
     for line in text.splitlines()[-3:]:
         print(f"   says: {line[:200]}")
     print("     t(s)  current     anon     file inactive    dirty writebk | room:guard  room:clean  (MiB)")
