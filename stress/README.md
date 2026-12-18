@@ -60,6 +60,28 @@ when a copy ended with a status other than 0, 1 or 124, or when a check of
 The watchdog watches the swap only on a machine with 1 GiB of it or more: with
 none, "under 512 MiB free" holds from the start.
 
+### macOS and Windows: `run.py`
+
+`run.sh` reads `/proc` and makes cgroups with `systemd-run`; neither exists on
+macOS or Windows. `run.py` (Python 3, nothing to install) runs the same probes,
+writes the same `results.tsv` and ends with the same verdict, reading the memory
+as the guard reads it there: on Windows the available physical memory, never
+more than the commit still available; on macOS `kern.memorystatus_level` times
+`hw.memsize`. Its watchdog kills the probes it started — it holds their
+handles, so it needs no name — under 150 MiB available for 3 s.
+
+```bash
+ZYQ_STRESS=yes python3 stress/run.py all admin        # macOS
+ZYQ_STRESS=yes python stress/run.py all admin job     # Windows, as administrator
+```
+
+It has no `idle` (the kernel writing out another program's pages is a Linux
+question) and no `cgroup`. On Windows it has **`job`** instead: each probe in a
+Job Object limiting every process to 1 GiB of commit, the wall an administrator
+sets there. The driver puts itself in the Job Object, so `job` always runs
+last. A probe killed with no watchdog behind it — on macOS, by jetsam — counts
+as `system_kills`, the `oom_kills` of `run.sh`.
+
 Each run prints one line per probe:
 
 ```
