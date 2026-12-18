@@ -196,3 +196,23 @@ with only the new margin added to the old code, it stopped cleanly (status 1)
 four times of four; the `##Memory` that `!?` catches is the work of the second
 fix. The watchdog never fired. `p10` uncapped was not run on the workstation;
 it belongs on the Pi.
+
+## On GitHub's runners, 2026-12-17 to 18
+
+`interpreter/.github/workflows/stress.yml`, at the author's request: Linux
+x86_64 and aarch64 (16 GiB, 3 GiB of swap on disk), each with the glibc binary
+of the packages and the static musl one of the release, twice; macOS arm64
+(`macos-15`, 7 GiB), one group a runner; Windows x86_64 (16 GiB). `all admin`,
+plus `job` on Windows; `PT` 600 (300 on macOS).
+
+| System | Result |
+|---|---|
+| Linux, all four | `admin` 6 of 6 everywhere. `cgroup`: p11 killed by the kernel in every sample, VM or tree-walker — **GLB-159**, the dirty page cache of a file just written counted as room; corrected that night (`2e8eea4`), after which the cgroup group was clean in 6 rounds of 6 and in the whole battery on all four. `swap`: with the swap counted, the RAM fell to 50–150 MiB and the watchdog fired on 12 probes of 16 — an open question for the author (`ROADMAP_V0012_ES.md` § E). `reserve0`, `doubling` and every `r0_` probe: KNOWN, as on the Pi |
+| macOS | `files`, `deep`, `admin` and the program's own wall hold. The system's wall does not: p7 grew until `PT` with the swap up 21.8 GB, p5 and p8 were killed by the system, none of 32 concurrent copies was caught, and `doubling` lost the runner, as the whole battery on one runner had after 2 h 07 min. `kern.memorystatus_level` never fell under a third of the memory — **GLB-160**, open, for the author |
+| Windows | 45 probes and checks: 0 failed, 1 KNOWN (`r0_swap_p7`), 2 slow (the tree-walker's p7 at `PT`). The Job Object of 1 GiB per process held all ten. `swap_p8` with the swap counted was caught at 5 MiB available |
+
+Tracing GLB-159 (`trace.py`, `p11b`, `p11c`) took four rounds: traced
+reading `memory.stat` every 20 ms, p11 was caught 28 times of 28; reading
+`memory.current` alone, killed 10 of 10. The trace halves the program's pace,
+enough for the file to reach the disk; a first fix built on the wrong reading
+of that (`7c39d00`) did not hold, and is in the ficha.
