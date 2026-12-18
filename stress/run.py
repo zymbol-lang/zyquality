@@ -384,6 +384,13 @@ def verdict(rows):
 
 
 def main(args):
+    # A Windows console writes cp1252, which has no box-drawing characters:
+    # the first `──` ended the run there (2026-12-18).
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     if os.environ.get("ZYQ_STRESS") != "yes":
         print("stress: refused — set ZYQ_STRESS=yes. This takes the machine to the edge of its memory;\n"
               f"        read {HERE}/README.md, and run it on a test machine or where its owner asked.", file=sys.stderr)
