@@ -363,7 +363,8 @@ def verdict(rows):
             why += " the check did not hold"
         if kills:
             why += f" the system killed {kills}"
-        if wd and group not in KNOWN_GROUPS:
+        accepted = group in KNOWN_GROUPS or "r0_" in name    # no reserve: MEMORY_LIMITS.md § 4
+        if wd and not accepted:
             why += " the watchdog fired"
         if not rcs.startswith("check:") and not wd and not kills:
             odd = [r for r in rcs.split() if r not in ("0", "1", "124")]

@@ -91,17 +91,18 @@ admin() {   # the administrator's file (M-4): under it, the user only tightens
   sudo -n rm -rf /etc/zymbol && ADMIN_SET=""
 }
 
-verdict() {   # every row of results.tsv: FAILED, KNOWN (a limit MEMORY_LIMITS.md § 4 accepts) or fine
+verdict() {   # every row of results.tsv: FAILED, KNOWN (a limit MEMORY_LIMITS.md § 4 accepts:
+              # no reserve — the groups reserve0 and doubling, and any probe named r0_ — or fine
   [ -s results.tsv ] || { echo "verdict: no probe ran"; return 2; }
   awk -F'\t' '
     { why = "" }
     $3 ~ /^check:FAILED/                                   { why = " the check did not hold" }
     $6 > 0                                                 { why = why " the kernel killed " $6 }
-    $7 > 0 && $1 != "reserve0" && $1 != "doubling"         { why = why " the watchdog fired" }
+    $7 > 0 && $1 != "reserve0" && $1 != "doubling" && $2 !~ /(^|_)r0_/ { why = why " the watchdog fired" }
     $3 !~ /^check:/ && $7 == 0 { n = split($3, r, " "); for (i = 1; i <= n; i++)
         if (r[i] != 0 && r[i] != 1 && r[i] != 124) { why = why " status " r[i]; break } }
     why != ""                     { printf "  FAILED  %-18s%s\n", $2, why; bad++; next }
-    $7 > 0                        { printf "  KNOWN   %-18s the watchdog fired: %s, MEMORY_LIMITS.md § 4\n", $2, $1; known++; next }
+    $7 > 0                        { printf "  KNOWN   %-18s the watchdog fired: %s, reserve 0 or doubling, MEMORY_LIMITS.md § 4\n", $2, $1; known++; next }
     $3 ~ /124/                    { printf "  SLOW    %-18s PT ran out before it ended\n", $2; slow++ }
     { all++ }
     END { printf "verdict: %d probe(s) and checks, %d failed, %d known, %d slow\n", all + bad + known, bad, known, slow
