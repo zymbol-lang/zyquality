@@ -239,13 +239,28 @@ class Battery:
 # ── the groups ──────────────────────────────────────────────────────────────
 
 def sparse(path, size):
-    """A file of `size` bytes that takes no disk: p9 reads it whole."""
-    open(path, "wb").close()
-    if WIN and subprocess.run(["fsutil", "sparse", "setflag", path], capture_output=True).returncode != 0:
+    """A file of `size` bytes that takes no disk: p9 reads it whole. On Windows
+    Python's truncate writes the zeros (the CRT's _chsize), which filled a
+    runner's disk once: the file is marked sparse and extended by fsutil, and
+    checked to be sparse before anything trusts it."""
+    try:
+        open(path, "wb").close()
+        if WIN:
+            run = lambda *a: subprocess.run(["fsutil", *a], capture_output=True, text=True)
+            if (run("sparse", "setflag", path).returncode != 0
+                    or run("file", "seteof", path, str(size)).returncode != 0
+                    or "not" in run("sparse", "queryflag", path).stdout.lower()):
+                raise OSError("not sparse")
+        else:
+            with open(path, "r+b") as f:
+                f.truncate(size)
+        return True
+    except OSError:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
         return False
-    with open(path, "r+b") as f:
-        f.truncate(size)
-    return True
 
 
 def admin(b):
