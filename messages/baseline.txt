@@ -298,6 +298,7 @@ rust	shared	error: out of memory: § more would leave the system §, under half 
 rust	shared	error: out of memory: § more would pass the program's limit of § — stopped
 rust	shared	error: out of memory: § more would leave § of the program's limit of §, under its margin of § — stopped
 rust	shared	error: out of memory: § more asked for while the system reports critical memory pressure — stopped
+rust	shared	error: out of memory: § more would leave the memory compressor room for §, under half the reserve of § — stopped
 rust	shared	expected '!?' to start try block
 rust	shared	expected '##' for error type
 rust	shared	expected '#' for module declaration
@@ -374,6 +375,9 @@ rust	shared	out of memory: the ram has § left, under half the reserve of §; th
 rust	shared	out of memory: the system reports memory pressure
 rust	shared	out of memory: § more asked for while the system reports memory pressure
 rust	shared	out of memory: § more would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
+rust	shared	out of memory: the memory compressor has room for § left, under the reserve of §
+rust	shared	out of memory: the next step, § more, would leave the memory compressor room for §, under the reserve of §
+rust	shared	out of memory: § more would leave the memory compressor room for §, under the reserve of §
 rust	shared	pipe callable must be a function, got §
 rust	shared	pipe expression has no placeholder '_'
 rust	shared	pipe expression has § placeholders, only first will be used
