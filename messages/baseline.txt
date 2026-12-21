@@ -299,6 +299,8 @@ rust	shared	error: out of memory: § more would pass the program's limit of § �
 rust	shared	error: out of memory: § more would leave § of the program's limit of §, under its margin of § — stopped
 rust	shared	error: out of memory: § more asked for while the system reports critical memory pressure — stopped
 rust	shared	error: out of memory: § more would leave the memory compressor room for §, under half the reserve of § — stopped
+rust	shared	error: out of memory: § more does not fit in what the memory compressor has left — stopped
+rust	shared	error: out of memory: § more does not fit in what the system has left — stopped
 rust	shared	expected '!?' to start try block
 rust	shared	expected '##' for error type
 rust	shared	expected '#' for module declaration
