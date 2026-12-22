@@ -41,7 +41,7 @@ command -v node >/dev/null 2>&1 || { echo "  node is not on PATH" >&2; exit 2; }
 RUN=(
     test_agents test_casemap test_graphemes test_normalize test_width test_lookalike test_catalog test_check test_confusables test_filestore test_keys
     test_i18n_atlas test_i18n_playground test_licenses test_limits test_manual
-    test_manual_v009 test_manual_v0011 test_markdown test_net test_shell test_symbols test_zyp
+    test_manual_v009 test_manual_v0011 test_manual_v0012 test_markdown test_net test_shell test_symbols test_zyp
 )
 # Not run here, and why.
 #   test_atlas_dom, test_playground_dom   drive a real browser
