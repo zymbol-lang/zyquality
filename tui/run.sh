@@ -71,6 +71,19 @@ keys_for() {
         # BUG-ZYB-006 was about, plus the three that already worked, so a fix
         # that broke those would show up here too.
         keys_control)  printf '%s\n' '\x01' '\x03' '\x08' '\x09' '\x7f' '\x1b' '\r' 'ñ' ;;
+        # One key per wait: the first frame is shown at the first `<<|`, the
+        # second at `@~ 0`, the third at the second `<<|` (GAP-ZYE-015).
+        frame_newline) printf '%s\n' 'x' 'q' ;;
+        # D-13 and D-14, as an xterm sends them: Home, End, PgUp, PgDn, Del,
+        # Shift+Tab, F1, F12, Shift+F5, Shift+Right, Ctrl+Left, Alt+x, Ctrl+S,
+        # a capital, then q.
+        keys_mods)     printf '%s\n' '\x1b[H' '\x1b[F' '\x1b[5~' '\x1b[6~' '\x1b[3~' \
+                           '\x1b[Z' '\x1bOP' '\x1b[24~' '\x1b[15;2~' '\x1b[1;2C' \
+                           '\x1b[1;5D' '\x1bx' '\x13' 'A' 'q' ;;
+        # D-17: the window changes size twice, with no key between; then q.
+        resize_key)    printf '%s\n' 'RESIZE:12x60' 'RESIZE:20x40' 'q' ;;
+        # D-16: one key per frame — the cursor shown, kept, then hidden.
+        cursor_show)   printf '%s\n' 'x' 'y' 'q' ;;
         *)             printf '%s\n' 'q' ;;
     esac
 }

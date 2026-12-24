@@ -32,11 +32,16 @@ if [ ! -d "$WEB/tests" ]; then
 fi
 command -v node >/dev/null 2>&1 || { echo "  node is not on PATH" >&2; exit 2; }
 
-# Run with node alone.
+# Run with node alone — test_casemap, test_graphemes, test_normalize and
+# test_width also run the Rust binary (ZYMBOL_BIN, or the build tree's), whose
+# case tables (D-18), grapheme clusters (D-19), NFC of names (D-20) and display
+# columns (ZYJS-075) they hold the browser's generated tables to; test_lookalike opens a document in the language server
+# (ZYMBOL_LSP_BIN, or the build tree's) and holds the playground's look-alike
+# names hint to its warnings (D-21).
 RUN=(
-    test_agents test_catalog test_check test_confusables test_filestore
+    test_agents test_canvas_text test_casemap test_graphemes test_normalize test_width test_lookalike test_catalog test_check test_confusables test_filestore test_keys
     test_i18n_atlas test_i18n_playground test_licenses test_limits test_manual
-    test_manual_v009 test_manual_v0011 test_markdown test_net test_shell test_symbols test_zyp
+    test_manual_v009 test_manual_v0011 test_manual_v0012 test_markdown test_net test_shell test_symbols test_zyp
 )
 # Not run here, and why.
 #   test_atlas_dom, test_playground_dom   drive a real browser
@@ -79,7 +84,10 @@ for name in "${RUN[@]}"; do
         printf '  ✗ %-22s is listed in web/run.sh and not in web/tests/\n' "$name"; fail=1
         continue
     fi
-    run_one "$name" node "tests/$name.mjs"
+    # --check compiles every example, and every program inside a .zyp: a package is
+    # a copy, and the published zytetris.zyp had stopped starting (2026-12-23).
+    args=(); [ "$name" = test_catalog ] && args=(--check)
+    run_one "$name" node "tests/$name.mjs" "${args[@]}"
 done
 
 # The example pool: every playground example, through the CLI and the browser

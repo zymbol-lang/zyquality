@@ -1,0 +1,80 @@
+// Test: std/io read_lines / read_bytes_at — a file by parts, from a byte
+// position the program keeps (D-36, decided 2026-12-17). Each call answers
+// with the part and where the next one starts: -1 once the file has ended.
+// What one call holds is bounded by its count, so a file of any size is read
+// in the memory of one part.
+<# std/io => io
+
+tmp = "zy_io_parts_test.txt"
+
+// Five lines: one ends in \r\n, one is empty, the last has no \n.
+io::write(tmp, "uno\ndos" 0x0D "\ntres\n\ncinco")
+(a, p) = io::read_lines(tmp, 0, 2)
+>> a " " p ¶
+(a, p) = io::read_lines(tmp, p, 2)
+>> a " " p ¶
+(a, p) = io::read_lines(tmp, p, 2)
+>> a " " p ¶
+
+// The whole file two lines at a time, as a program reads one of any size.
+n = 0
+desde = 0
+@ { (ls, desde) = io::read_lines(tmp, desde, 2)
+    @ l:ls { n = n + 1
+             >> n ":" l "|" ¶ }
+    ? desde < 0 { @! } }
+
+// A part that ends with the file says -1 at once; a final \n is no empty line.
+io::write(tmp, "a\nb\n")
+(a, p) = io::read_lines(tmp, 0, 2)
+>> a " " p ¶
+(a, p) = io::read_lines(tmp, 0, 10)
+>> a " " p ¶
+io::write(tmp, "")
+(a, p) = io::read_lines(tmp, 0, 1)
+>> a$# " " p ¶
+
+// A position counts bytes, not characters: ñ and ú are two each.
+io::write(tmp, "ñandú\nmás\n")
+(a, p) = io::read_lines(tmp, 0, 1)
+>> a " " p ¶
+(a, p) = io::read_lines(tmp, p, 1)
+>> a " " p ¶
+
+// Past the end: no lines, and -1.
+(a, p) = io::read_lines(tmp, 999, 3)
+>> a$# " " p ¶
+
+// A line that is not UTF-8 is the soft ##IO of io::read; the lines before it
+// still read.
+io::write_bytes(tmp, "ok\n" 0xFF "\n")
+r = io::read_lines(tmp, 0, 5)
+>> r ¶
+(a, p) = io::read_lines(tmp, 0, 1)
+>> a " " p ¶
+
+// A file that is not there is a soft ##IO too.
+r = io::read_lines("zy_io_parts_no_such_file.txt", 0, 1)
+>> r$! " " r ¶
+
+// Bytes by parts, one Char 0x00–0xFF each, as io::read_bytes.
+io::write_bytes(tmp, |0| |1| |2| 0xFF 0x80)
+(b, p) = io::read_bytes_at(tmp, 0, 2)
+>> b$# " " #|b[1]| " " #|b[2]| " " p ¶
+(b, p) = io::read_bytes_at(tmp, p, 2)
+>> b$# " " #|b[1]| " " #|b[2]| " " p ¶
+(b, p) = io::read_bytes_at(tmp, p, 2)
+>> b$# " " #|b[1]| " " p ¶
+(b, p) = io::read_bytes_at(tmp, 5, 2)
+>> b$# " " p ¶
+
+// The whole file a byte at a time, back together.
+todo = ""
+desde = 0
+@ { (b, desde) = io::read_bytes_at(tmp, desde, 1)
+    todo = todo b
+    ? desde < 0 { @! } }
+>> (todo == io::read_bytes(tmp)) ¶
+
+io::delete(tmp)
+>> io::exists(tmp) ¶

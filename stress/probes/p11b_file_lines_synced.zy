@@ -1,0 +1,12 @@
+// p11 with the file written out before it is read back: `sync` turns the
+// file's dirty pages into clean page cache the kernel can reclaim. If p11 is
+// killed inside a cgroup and this is not, the pages the guard counted as
+// reclaimable were dirty (trace.py reads memory.stat while it runs)
+<# std/io => io
+io::write("lines.txt", "0123456789abcdef0123456789abcde\n" $* 8388608)
+<\ "sync" \>
+!? { t = io::read("lines.txt")
+     ls = t $/ "\n"
+     >> "lines " ls$# ¶ } :! { >> "caught: " _err ¶ }
+io::delete("lines.txt")
+>> "after" ¶

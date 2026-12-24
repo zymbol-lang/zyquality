@@ -1,0 +1,5 @@
+// A numeric cast of a text known to be one is refused before it runs, with the
+// form that reads a text as a number (GAP-ZYE-008, D-34 of v0.0.12), as `##!`
+// of a Char is since D-25. All three casts refuse a String every time it runs.
+x = ###"42"
+>> x ¶

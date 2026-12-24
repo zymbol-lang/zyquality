@@ -1,0 +1,15 @@
+// An output argument that is a script's file variable, which a function
+// reaches by calling the lambda kept in it. The write that comes back through
+// `<~` has to be what the function sees afterwards. The VM stored it in the
+// variable's register and not in the slot the function reads, so `use(2)`
+// called the lambda from before `swap(f<~)` (BUG-ZYE-011, found 2026-12-07).
+f = (x) -> x + 1
+swap(g<~) {
+    g = (x) -> x * 100
+    <~ 0
+}
+use(v) { <~ f(v) }
+>> use(2) ¶
+_r = swap(f<~)
+>> f(2) ¶
+>> use(2) ¶

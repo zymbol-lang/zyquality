@@ -40,7 +40,8 @@ against what came out. That is `provoked_by` below, and it is the whole trick.
 ## What is out of scope, and why
 
 Messages defined in `zymbol-cli`, `zymbol-lsp`, `zymbol-repl` and the formatter
-are not reachable by running a `.zy` at all — they belong to other surfaces. They
+— and in `zymbol-host`'s memory configuration (`OUT_OF_SCOPE_FILES`) — are not
+reachable by running a `.zy` at all — they belong to other surfaces. They
 would sit at 0% forever and say nothing, so they are counted separately and never
 gated. Reporting them as debt would be filing a property of the layer as work.
 """
@@ -76,8 +77,17 @@ LAYERS = (
 )
 GATED = [name for name, _ in LAYERS]          # `otros` is measured, never gated
 
+# Files inside a gated crate whose messages no `.zy` can provoke. The memory
+# configuration (D-35) lived in zymbol-cli, out of scope with the rest of the
+# command line; on 2026-12-16 it moved to zymbol-host so that the executables
+# `zymbol build` writes read the same files. Its errors answer a TOML file and
+# ZYMBOL_MEMORY_*, never a program — zymbol-cli/tests/cli_memory.rs provokes
+# them, as the command line's tests provoke the command line's.
+OUT_OF_SCOPE_FILES = {"crates/zymbol-host/src/memory_config.rs"}
+
 
 def layer_of(paths) -> str:
+    paths = [p for p in paths if not any(p.endswith(f) for f in OUT_OF_SCOPE_FILES)]
     crates = {p.split("crates/")[1].split("/")[0] for p in paths if "crates/" in p}
     for name, owned in LAYERS:
         if crates & owned:
@@ -200,13 +210,38 @@ def emitted(verbose: bool = True) -> set[str]:
               f"en dos motores — {len(jobs)} ejecuciones…", flush=True)
 
     seen: set[str] = set()
+
+    def see(text: str) -> None:
+        # The definitions are string LITERALS, normalised as source; what a
+        # program prints is the text they denote. For most messages the two
+        # normalise alike, but not for one whose text is made of escapes —
+        # D-30's help, `the escapes are \n \t … a backslash is written \\`,
+        # is `\\n \\t …` in the source and could never be seen provoked. So
+        # the line is also added written back as a literal would write it.
+        seen.add(E.norm(text))
+        seen.add(E.norm(text.replace('\\', '\\\\').replace('"', '\\"')))
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for text in pool.map(_run, jobs):
+            last = None          # the diagnostic on the line before, if any
             for line in text.splitlines():
                 if m := DIAG.match(line):
-                    seen.add(E.norm(m.group(1).strip()))
+                    last = m.group(1).strip()
+                    see(last)
                 elif m := HELP.match(line):
-                    seen.add(E.norm(m.group(1).strip()))
+                    see(m.group(1).strip())
+                    # A runtime message can carry its guidance inside the one
+                    # string — `"…\nhelp: …"` — and the CLI prints it on two
+                    # lines. Matched line by line, no such message could ever be
+                    # seen provoked: the seven that existed sat in the baseline
+                    # as "nothing provokes", with corpus files provoking them
+                    # (found 2026-11-22, with GLB-152's). The template joins its
+                    # `\n` with a space, so the two lines are joined the same way.
+                    if last is not None:
+                        see(f"{last} help: {m.group(1).strip()}")
+                    last = None
+                else:
+                    last = None
     return seen
 
 

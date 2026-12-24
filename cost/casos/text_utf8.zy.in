@@ -1,0 +1,4 @@
+<# std/text => tx
+t = "こ🌕a" $* «N»
+b = tx::utf8(t)
+>> b$# " " tx::from_utf8(b)$# ¶

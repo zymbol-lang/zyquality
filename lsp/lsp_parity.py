@@ -74,10 +74,43 @@ class Client:
 
     def request(self, method, params):
         self.id += 1
-        self.send({"jsonrpc": "2.0", "id": self.id, "method": method, "params": params})
+        msg = {"jsonrpc": "2.0", "id": self.id, "method": method}
+        if params is not None:
+            msg["params"] = params
+        self.send(msg)
 
     def notify(self, method, params):
-        self.send({"jsonrpc": "2.0", "method": method, "params": params})
+        msg = {"jsonrpc": "2.0", "method": method}
+        if params is not None:
+            msg["params"] = params
+        self.send(msg)
+
+    def close(self, timeout=5.0):
+        """Shut the server down as the protocol asks, and make sure it is gone.
+
+        Without this every run left a `zymbol-lsp` behind: 64 had piled up on
+        one machine before anybody counted them. `shutdown` is answered before
+        `exit` is sent — `exit` cancels what is still pending — and a server
+        that still has not ended once its input is closed is killed.
+        """
+        try:
+            self.request("shutdown", None)
+            sid, end = self.id, time.time() + timeout
+            while time.time() < end:
+                try:
+                    if self.q.get(timeout=0.2).get("id") == sid:
+                        break
+                except queue.Empty:
+                    pass
+            self.notify("exit", None)
+            self.p.stdin.close()
+        except (BrokenPipeError, OSError, ValueError):
+            pass
+        try:
+            self.p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            self.p.kill()
+            self.p.wait()
 
     def diagnostics(self, uri, timeout=8.0):
         end = time.time() + timeout
@@ -131,6 +164,13 @@ def main():
         files += [os.path.join(d, f) for f in sorted(fs) if f.endswith(".zy")]
 
     c = Client()
+    try:
+        return check(c, target, files, keep_open, verbose)
+    finally:
+        c.close()
+
+
+def check(c, target, files, keep_open, verbose):
     c.request("initialize", {"processId": os.getpid(),
                              "rootUri": "file://" + quote(os.path.abspath(target)),
                              "capabilities": {}})

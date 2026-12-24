@@ -1,0 +1,8 @@
+// a text that doubles, cut into lines each time: one instruction that builds
+// millions of values, where a pending ##Memory has to be looked for as it goes
+s = "0123456789abcdef0123456789abcde\n"
+n = 0
+!? { @ { s = s $* 2
+          ls = s $/ "\n"
+          n = n + 1 } } :! { >> "caught at doubling " n " (" s$# " bytes): " _err ¶ }
+>> "after" ¶

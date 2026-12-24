@@ -1,5 +1,8 @@
+// Since D-34 (v0.0.12) a cast of a text known to be one is refused before it
+// runs; `id` hides the type, so the refusal is reached, and caught, at run time.
+id(v) { <~ v }
 !? {
-    x = ##."not a number"
+    x = ##.id("not a number")
     >> x ¶
 } :! {
     >> "caught: cast error" ¶

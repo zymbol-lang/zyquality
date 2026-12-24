@@ -29,6 +29,6 @@
 >> "[" t::truncate("short", 20) "]" ¶
 
 // pairs with ##! on a Char: classify by code-point range
-n = ##!'A'
+n = #|'A'|
 >> n ¶                        // 65
->> ##!'あ' ¶                  // 12354
+>> #|'あ'| ¶                  // 12354

@@ -1,0 +1,17 @@
+blank() { <~ ([""], 0) }
+take(bufs<~, to) {
+    next = bufs[to]
+    bufs[to]$~ blank()
+    <~ next
+}
+big = []
+@ _i:1..«N» { big = big$+ "line" }
+bufs = [(big, 1), blank()]
+big = []
+@ _i:1..«N» {
+    (lines, k) = take(bufs<~, 1)
+    lines[1]$~ "edited"
+    bufs[1]$~ (lines, k)
+}
+(lines, _k) = bufs[1]
+>> lines$# ¶

@@ -1,0 +1,6 @@
+error: ranges can only be used in for-each loops
+  --> errors/semantic/range_compared.zy:4:7
+   4 |
+   4 | ? 1 < 2..3 { >> "never" ¶ }
+     |       ^^^^
+  = help: write '@ name:a..b { … }'; a range is not a value

@@ -1,0 +1,17 @@
+// io::read_lines and io::read_bytes_at refuse a position under 0 and a count
+// under 1 as a `##Range` (D-36), before the file is opened. An argument of
+// the wrong type is refused too, as for every std/io function.
+<# std/io => io
+
+tmp = "zy_io_parts_out_of_range.txt"
+io::write(tmp, "x\n")
+!? { io::read_lines(tmp, -1, 1) } :! ##Range { >> _err ¶ }
+!? { io::read_lines(tmp, 0, 0) } :! ##Range { >> _err ¶ }
+!? { io::read_bytes_at(tmp, 0, -5) } :! ##Range { >> _err ¶ }
+!? { io::read_lines(tmp, "0", 1) } :! ##_ { >> _err ¶ }
+!? { io::read_bytes_at(tmp, 0, 1.5) } :! ##_ { >> _err ¶ }
+io::delete(tmp)
+
+// And uncaught, the run ends on it.
+io::read_bytes_at(tmp, -3, 1)
+>> "not reached" ¶

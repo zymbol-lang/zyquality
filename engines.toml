@@ -126,8 +126,9 @@ desc = "Node — f64 semantics, BigInt available"
 # and is not a valid engine in Zymbol any more.  Nothing used it.  There is no
 # OCaml oracle program anywhere in the workspace and no cell, case or script
 # names the id, so no verdict changes (`zyq suite`, `zyddt` and the 14 cost
-# cases were run before and after).  `zyq` itself is still written in OCaml;
-# that is a tool, and it is not what this entry declared.
+# cases were run before and after).  `zyq` itself was still written in OCaml
+# then; it was ported to Python on 2026-12-15, and nothing in the workspace
+# needs an OCaml compiler any more.
 #
 # Reviving it: restore the [[engine]] block below.
 #

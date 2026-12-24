@@ -1,12 +1,3 @@
-# Build artifacts — ocamlopt writes these next to the sources.
-*.cmx
-*.cmi
-*.o
-*.a
-
-# The binary itself
-/zyq
-
 # Native oracles are compiled on demand next to their source.
 *.exe
 

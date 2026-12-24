@@ -1,0 +1,9 @@
+// linear growth, no doubling: one fresh block of a million random numbers at a time
+<# std/random => azar
+lista = []
+k = 0
+!? { @ { b = []
+          @ 1000000 { b = b$+ azar::entero(0, 9007199254740991) }
+          lista = lista$+ b
+          k = k + 1 } } :! { >> "caught at block " k ": " _err ¶ }
+>> "after" ¶

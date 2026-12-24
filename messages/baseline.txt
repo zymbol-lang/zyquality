@@ -12,6 +12,7 @@ rust	rust-only	'§' is not a function. use '.' to access constants: §.§
 rust	rust-only	'§' is not exported by module '§'
 rust	rust-only	'§' referenced but not found on disk; not packaged
 rust	rust-only	--keys: cannot read §
+rust	rust-only	0 would let no program run; leave it out for no limit
 rust	rust-only	:! must be on same line as closing }}. result: §
 rust	rust-only	:! must follow }} on same line. result: §
 rust	rust-only	:> must follow }} on same line. result: §
@@ -63,6 +64,7 @@ rust	rust-only	document symbols requested: §
 rust	rust-only	duplicate [[script]] name '§' in zyp.toml
 rust	rust-only	dynamic range in match
 rust	rust-only	enter - execute current line\r
+rust	rust-only	error: memory configuration: §
 rust	rust-only	esc - cancel current input\r
 rust	rust-only	explicit |> f(_) must keep the placeholder: §
 rust	rust-only	extra explicit args must be preserved: §
@@ -77,10 +79,6 @@ rust	rust-only	failed to create tokio runtime: §
 rust	rust-only	failed to extract §
 rust	rust-only	failed to format file: §
 rust	rust-only	failed to format input
-rust	rust-only	failed to parse '§' as binary number
-rust	rust-only	failed to parse '§' as decimal number
-rust	rust-only	failed to parse '§' as hexadecimal number
-rust	rust-only	failed to parse '§' as octal number
 rust	rust-only	failed to read file: §
 rust	rust-only	failed to read from stdin
 rust	rust-only	failed to read script '§': §
@@ -122,6 +120,9 @@ rust	rust-only	lex/parse error — file is packaged anyway, but its own dependen
 rust	rust-only	lexer errors: §
 rust	rust-only	long function call should break: §
 rust	rust-only	long named tuple should break: §
+rust	rust-only	memory must be a table: write [memory]
+rust	rust-only	memory.swap: write true or false
+rust	rust-only	memory.§: write a size as a string, as "800mib"
 rust	rust-only	more than one [[script]] is marked default = true: §
 rust	rust-only	multiple possible last uses
 rust	rust-only	named tuple update index must be an integer or field name (string), got §
@@ -160,12 +161,12 @@ rust	rust-only	script '§' not found: §
 rust	rust-only	semantic tokens requested: §
 rust	rust-only	shift+arrow - select text\r
 rust	rust-only	signature help requested at §
-rust	rust-only	slice count must be non-negative, got §
-rust	rust-only	slice indices out of bounds: [§:§] for collection of length §
 rust	rust-only	starting zymbol language server
 rust	rust-only	statement structure changed: source has § statements, formatted output has § (file left unchanged)
 rust	rust-only	std/db is not available in this build (compiled without odbc support)
+rust	rust-only	the administrator's configuration
 rust	rust-only	the machine's local zone could not be read; use "utc" or an explicit offset like "-0400"
+rust	rust-only	the user's configuration (their file, zymbol_memory_*, --max-memory)
 rust	rust-only	this needs § and got §
 rust	rust-only	three consecutive blank lines must collapse to one: §
 rust	rust-only	token stream changed at token #§: source has §, formatted output has § (the file uses syntax the formatter cannot yet reprint faithfully; file left unchanged)
@@ -177,6 +178,8 @@ rust	rust-only	undefined function index §
 rust	rust-only	unknown builtin id §
 rust	rust-only	unknown db builtin id §
 rust	rust-only	unknown error
+rust	rust-only	unknown key memory.§: the keys are reserve, reserve_min, swap and max
+rust	rust-only	unknown table [§]: the only one is [memory]
 rust	rust-only	unsafe path in package: '§' — paths must be relative and stay inside the package (no '..', no leading '/', no drive letter, no backslash)
 rust	rust-only	unsupported construct: §
 rust	rust-only	unsupported op § in comparison pattern
@@ -201,10 +204,10 @@ rust	rust-only	zymbol language server shutting down
 rust	rust-only	zymbol-lang compiler and interpreter
 rust	rust-only	zymbol-lang lsp ready
 rust	rust-only	zymbol-lang repl v0.0.1
+rust	rust-only	zymbol_memory_swap: '§' is not true or false
 rust	rust-only	zyp.toml declares no [[script]] entries
 rust	rust-only	zyp.toml not found at § (pass a directory containing one, or use --script to synthesize one)
 rust	rust-only	zyp.toml not found in archive (expected at the archive root)
-rust	rust-only	zystr requires a 64-bit platform
 rust	rust-only	|| in >> must stay parenthesised: §
 rust	rust-only	§ - clear all variables and functions\r
 rust	rust-only	§ - clear the screen\r
@@ -228,9 +231,6 @@ rust	rust-only	✓ § already formatted
 rust	rust-only	✓ § is formatted
 rust	rust-only	✗ input is not formatted
 rust	rust-only	✗ § is not formatted
-rust	shared	##! requires a numeric value or char, got §
-rust	shared	### requires a numeric value, got §
-rust	shared	##. requires a numeric value, got §
 rust	shared	$+[i] index must be an integer, got §
 rust	shared	$-[..] end must be an integer, got §
 rust	shared	$-[..] start must be an integer, got §
@@ -238,11 +238,17 @@ rust	shared	$~~ count must be an integer, got §
 rust	shared	'./../' is not a module path
 rust	shared	'§' is already defined — `°` initializer is redundant; remove it
 rust	shared	'§' is inside no loop at all. a function or lambda body does not see the caller's loops
+rust	shared	'§' is more than all the memory there is
+rust	shared	'§' is not a percentage: write a whole number from 0 to 100, as '10%'
+rust	shared	'§' is not a size: write a number of bytes, or one with kib, mib, gib or tib
+rust	shared	'§' is not a unit zymbol knows in '§': write kib, mib, gib or tib
+rust	shared	'§' is too large a size
 rust	shared	'§' §s the enclosing '@' loop; there is none here. a function or lambda body does not see the caller's loops
 rust	shared	'§°' hot-initialized to 0 — '^' will always produce 0
 rust	shared	(year, month, day) or (year, month, day, hour, minute, second), each ###, plus an optional zone
 rust	shared	--keys: the key script ran out while the program waited for a key
 rust	shared	`°` has no effect in output context — use `§`
+rust	shared	a code becomes its character with |n|, and a character its code with #|c|
 rust	shared	a dictionary is written `#(…)`
 rust	shared	a navigation step is a position or a key, got §
 rust	shared	all array elements must have the same type — write `#[…]` if the mix is deliberate
@@ -288,6 +294,13 @@ rust	shared	e012: module '§' does not export item '§'
 rust	shared	e013: executable statement '§' is not allowed in a module body
 rust	shared	each item can only be exported once
 rust	shared	ensure the path is valid and does not go above the root
+rust	shared	error: out of memory: § more would leave the system §, under half the reserve of § — stopped
+rust	shared	error: out of memory: § more would pass the program's limit of § — stopped
+rust	shared	error: out of memory: § more would leave § of the program's limit of §, under its margin of § — stopped
+rust	shared	error: out of memory: § more asked for while the system reports critical memory pressure — stopped
+rust	shared	error: out of memory: § more would leave the memory compressor room for §, under half the reserve of § — stopped
+rust	shared	error: out of memory: § more does not fit in what the memory compressor has left — stopped
+rust	shared	error: out of memory: § more does not fit in what the system has left — stopped
 rust	shared	expected '!?' to start try block
 rust	shared	expected '##' for error type
 rust	shared	expected '#' for module declaration
@@ -335,13 +348,14 @@ rust	shared	key input (<<|)
 rust	shared	labels in scope here: §
 rust	shared	lambda syntax: x -> expr
 rust	shared	lifetime end (\)
-rust	shared	line §: '§' is not one key — write one character, or space, enter, esc, tab, backspace, up, down, left, right, ctrl+x, wait n or show
-rust	shared	line §: ctrl+ takes one letter, got '§'
+rust	shared	line §: '§' is not one key — write one character, or space, enter, esc, tab, backtab, backspace, up, down, left, right, home, end, pgup, pgdn, del or f1…f12, with shift+, alt+ or ctrl+ before it if held, or wait n, show or resize rows cols
+rust	shared	line §: resize takes the new rows and columns, two whole numbers from 1, got '§'
 rust	shared	line §: wait takes a whole number of polls, got '§'
 rust	shared	logical and requires boolean operands, got §
 rust	shared	logical or requires boolean operands, got §
 rust	shared	map operation requires a lambda, got §
 rust	shared	mathematical sans-serif bold
+rust	shared	mem::§: the memory of the system cannot be read here
 rust	shared	module '§' not loaded
 rust	shared	move the declaration to the top level of the script or into a module
 rust	shared	named tuple index out of bounds: index § for tuple of length §
@@ -351,6 +365,21 @@ rust	shared	no shell found — `<\ \>` and `</ />` run their commands through on
 rust	shared	numeral mode switch
 rust	shared	only exported items can be imported
 rust	shared	only one '*rest' is allowed in a destructure pattern
+rust	shared	out of memory: the next step, § more, would leave the system §, under the reserve of §
+rust	shared	out of memory: the next step, § more, would leave § of the program's limit of §
+rust	shared	out of memory: the system has § left, under the reserve of §
+rust	shared	out of memory: § more would leave the system §, under the reserve of §
+rust	shared	out of memory: § more would leave § of the program's limit of §
+rust	shared	out of memory: § of the program's limit of § is left
+rust	shared	out of memory: the next step, § more, asked for while the system reports memory pressure
+rust	shared	out of memory: the next step, § more, would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
+rust	shared	out of memory: the ram has § left, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
+rust	shared	out of memory: the system reports memory pressure
+rust	shared	out of memory: § more asked for while the system reports memory pressure
+rust	shared	out of memory: § more would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
+rust	shared	out of memory: the memory compressor has room for § left, under the reserve of §
+rust	shared	out of memory: the next step, § more, would leave the memory compressor room for §, under the reserve of §
+rust	shared	out of memory: § more would leave the memory compressor room for §, under the reserve of §
 rust	shared	pipe callable must be a function, got §
 rust	shared	pipe expression has no placeholder '_'
 rust	shared	pipe expression has § placeholders, only first will be used
@@ -373,6 +402,7 @@ rust	shared	slice start must be an integer, got §
 rust	shared	sort comparator must be a lambda (a, b) -> bool
 rust	shared	terminated by a signal
 rust	shared	the `°` marker is for initialization in assignments, not for reading
+rust	shared	the cast '##'' does not exist: it was removed in v0.0.12
 rust	shared	the enclosing loops have no labels — write '@:§ §' on the one you mean to target
 rust	shared	the item must be exported by the imported module
 rust	shared	this `#[…]` has no mixed types: every element is §
@@ -426,16 +456,18 @@ zyjs	shared	indexed assignment does not exist: '§[…] =' is not a form of zymb
 zyjs	shared	indexed assignment does not exist: '§[…] =' is not a form of zymbol = help: use '§[i]$~ value' to modify in place — '=' gives a value to a name, '$~' changes part of a collection
 zyjs	shared	infinite loop limit reached (§ iterations) — add @! to break
 zyjs	shared	math sans-serif bold
+zyjs	shared	mem::§: the browser does not let a page read the memory of the system
 zyjs	shared	no such file or directory (os error 2)
 zyjs	shared	only one '*rest' is allowed in a destructure pattern — two rests cannot be told apart: nothing says where the first ends
+zyjs	shared	out of memory: the browser's engine refused it (§)
 zyjs	shared	program stopped
 zyjs	shared	standard library module 'std/db' is not available in the web playground (requires odbc)
 zyjs	shared	standard library module '§' not found
+zyjs	shared	the cast '##'' does not exist: it was removed in v0.0.12 = help: a code becomes its character with |n|, and a character its code with #|c|
 zyjs	shared	this `#[…]` has no mixed types: every element is § = help: use `[…]` — `#[…]` is for declaring a mix that is deliberate
 zyjs	shared	unknown collection operator: §
 zyjs	shared	unknown nav spec kind: §
 zyjs	shared	unknown operator: §
 zyjs	shared	unused variable '§' = help: consider removing this variable or prefixing with '_' if intentionally unused
 zyjs	shared	§ not supported on §
-zyjs	shared	§ requires a numeric value§, got §
 zyjs	shared	§: status code §

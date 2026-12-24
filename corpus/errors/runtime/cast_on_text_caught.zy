@@ -1,0 +1,19 @@
+// The three numeric casts and `+` meeting a text, caught: each refusal names
+// `#|text|`, the form that reads a text as a number, on the line after its
+// message (GAP-ZYE-008, D-34 of v0.0.12). `##.`, `###` and `##!` look like the
+// place to do it, and ZyEdit summed digits by hand because their error did not
+// say. `+` names it only when a number stands on the other side: between two
+// texts it can only have meant concatenation. `id` hides each type from the
+// analysers, which refuse a cast of a known String before it runs.
+id(v) { <~ v }
+texto = id("42")
+lista = id([4])
+
+!? { a = ##.texto   >> a ¶ } :! { >> _err ¶ }
+!? { b = ###texto   >> b ¶ } :! { >> _err ¶ }
+!? { c = ##!texto   >> c ¶ } :! { >> _err ¶ }
+!? { d = ###lista   >> d ¶ } :! { >> _err ¶ }
+!? { e = texto + 1  >> e ¶ } :! { >> _err ¶ }
+!? { f = 2.5 + texto  >> f ¶ } :! { >> _err ¶ }
+!? { g = texto + texto  >> g ¶ } :! { >> _err ¶ }
+>> #|texto| + 1 ¶

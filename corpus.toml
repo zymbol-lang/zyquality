@@ -74,6 +74,19 @@ engines = ["zyjs", "zyjsvm"]
 tag = "STD_DB"
 reason = "std/db is ODBC; a browser has no equivalent"
 
+# ── The browser cannot read the system's memory ───────────────────────────
+# std/mem (D-35) answers in bytes in the Rust engines and with a soft ##IO in
+# the browser's, by design: a page has no way to read the memory of the system
+# (`performance.memory` is Chrome's only, and deprecated).  What the browser
+# engines do with memory — `##Memory` when their engine refuses a text that
+# long — is held by errors/catchable/memory_family.zy, in all four.
+
+[[rule]]
+match = "stdlib/stdlib_mem.zy"
+engines = ["zyjs", "zyjsvm"]
+tag = "SYSTEM_MEMORY"
+reason = "std/mem reads the memory of the system, which a browser does not let a page read: the two browser engines answer a soft ##IO by design (zymbol-design/MEMORY_LIMITS.md M-5)"
+
 # ── The JavaScript engine runs in a browser ───────────────────────────────
 # Everything below was the SKIP_SET inside test_runner.mjs.  The reasons are
 # the ones its comments gave, kept per file rather than per block so that
@@ -84,6 +97,24 @@ match = "output/pantalla_virtual.zy"
 engines = ["zyjs", "zyjsvm"]
 tag = "TUI"
 reason = "raw mode and key input need a real terminal — and the virtual screen `zymbol run --keys` gives in its place exists only in the Rust CLI"
+
+[[rule]]
+match = "output/teclas_modificadores.zy"
+engines = ["zyjs", "zyjsvm"]
+tag = "TUI"
+reason = "raw mode and key input need a real terminal — and the virtual screen `zymbol run --keys` gives in its place exists only in the Rust CLI"
+
+[[rule]]
+match = "output/redimensionar.zy"
+engines = ["zyjs", "zyjsvm"]
+tag = "TUI"
+reason = "raw mode and key input need a real terminal — and the virtual screen `zymbol run --keys` gives in its place exists only in the Rust CLI; web/tests/test_keys.mjs runs it in both browser engines against this golden"
+
+[[rule]]
+match = "output/cursor_pantalla.zy"
+engines = ["zyjs", "zyjsvm"]
+tag = "TUI"
+reason = "raw mode and key input need a real terminal — and the virtual screen `zymbol run --keys` gives in its place exists only in the Rust CLI; web/tests/test_keys.mjs runs it in both browser engines against this golden"
 
 [[rule]]
 match = "errors/catchable/argumentos_del_subscript.zy"

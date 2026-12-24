@@ -1,1 +1,2 @@
 Runtime error: ##. requires a numeric value, got String
+help: to read a text as a number, write #|text|

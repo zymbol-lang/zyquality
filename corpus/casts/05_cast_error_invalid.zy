@@ -1,6 +1,9 @@
 // Test: invalid cast — non-numeric string to Int raises a runtime error
+// Since D-34 (v0.0.12) a cast of a text known to be one is refused before it
+// runs; `id` hides the type, so the refusal is reached, and caught, at run time.
+id(v) { <~ v }
 !? {
-    result = ###"hello"
+    result = ###id("hello")
     >> result ¶
 } :! {
     >> "type error caught" ¶

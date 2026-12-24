@@ -1,0 +1,21 @@
+// D-35 (zymbol-design/MEMORY_LIMITS.md): a growth that cannot fit is a
+// ##Memory that `!?` catches, in every engine — the Rust engines refuse it
+// before the system is left under its reserve, the browser's when its engine
+// refuses a text that long. Until 2026-12-15 the Rust engines aborted with
+// Rust's words and status 134, and zymbol_vm.js crashed the whole run.
+//
+// 10^15 bytes fit in an Int and in no machine.
+
+!? { _s = "x" $* 1000000000000000 } :! ##Memory { >> "memoria" ¶ }
+
+// Its own family: a `:! ##Index` lets it through, the outer `:! ##Memory` takes it
+!? {
+    !? { _s = "x" $* 1000000000000000 } :! ##Index { >> "no es un índice" ¶ }
+} :! ##Memory { >> "familia propia" ¶ }
+
+// A bare `:!` catches it too, and `:>` runs
+!? { _s = "x" $* 1000000000000000 } :! { >> "también con :! a secas" ¶ } :> { >> "y corre el :>" ¶ }
+
+// And the program goes on, with memory to spare
+t = "ab" $* 3
+>> t ¶

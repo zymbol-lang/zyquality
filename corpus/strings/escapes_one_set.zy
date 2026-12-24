@@ -1,0 +1,24 @@
+// Test: one set of escapes for a String and a Char (D-30) — \n \t \r \0 \\ \'
+// \" \{ \} — and the same character from either. Any other backslash is an
+// error before the program runs (reject/strings/). An escape is never a way to
+// write a character: those are typed as they are, or written by their code.
+
+s = "\n\t\r\0\\\'\"\{\}"
+c = ['\n', '\t', '\r', '\0', '\\', '\'', '\"', '\{', '\}']
+>> s$# " " c$# ¶
+@ i:1..9 { >> #|s[i]| ":" (s[i] == c[i]) " " }
+>> ¶
+
+// \0 is the character of code 0 in both
+>> ("a\0b"$#) " " ("a\0b"[2] == 0x00) " " ('\0' == 0x00) ¶
+
+// A backslash for another program is written \\
+>> "grep -c '^\\s*//' f.zy" ¶
+>> "expr 6 \\* 7" ¶
+
+// Braces: \{ and \} keep interpolation out, in a String; a Char takes them too
+n = 3
+>> "{n} \{n\}" " " '\{' '\}' ¶
+
+// Not ASCII is typed as it is, or written by its code
+>> "Привет" " " 'こ' " " ("" 0x3053 0x3093) ¶

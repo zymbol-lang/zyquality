@@ -9,6 +9,8 @@
 // it was written for, `"a" + b`, and it stays there; `x + 1` with `x` empty used
 // to talk about concatenating strings in a program that has none. `/` follows
 // the same rule with its guidance about `$/` (GLB-090, decided 2026-10-05).
+// Text beside a number may also have meant reading the text as one, so `r5`
+// and `r6` name `#|text|` on the next line too (GAP-ZYE-008, D-34 of v0.0.12).
 //
 // `id` only hides each value's type from the analysers, so nothing here warns
 // and the program reaches every refusal at run time.

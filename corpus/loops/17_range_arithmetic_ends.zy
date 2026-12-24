@@ -1,0 +1,18 @@
+// BUG-ZYE-009 (ZyEdit), decided 2026-12-07: `..` binds looser than arithmetic,
+// so each end of a range, and its step, is a whole addition. The Rust engines
+// used to read `r1 + 1..r2 - 1` as `r1 + (1..r2) - 1` and refuse it.
+r1 = 1
+r2 = 4
+@ i:r1 + 1..r2 - 1 { >> i " " }
+>> ¶
+n = 3
+@ i:1..n * 2 { >> i " " }
+>> ¶
+@ i:0..n * 3:n - 1 { >> i " " }
+>> ¶
+xs = [10, 20, 30, 40, 50]
+@ i:1 + 1..xs$# - 1 { >> xs[i] " " }
+>> ¶
+// The parenthesised form, which was the only one the Rust engines took, is unchanged.
+@ i:(r1 + 1)..(r2 - 1) { >> i " " }
+>> ¶

@@ -1,0 +1,13 @@
+##Type(##. requires a numeric value, got String
+help: to read a text as a number, write #|text|)
+##Type(### requires a numeric value, got String
+help: to read a text as a number, write #|text|)
+##Type(##! requires a numeric value, got String
+help: to read a text as a number, write #|text|)
+##Type(### requires a numeric value, got Array)
+##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c"
+help: to read a text as a number, write #|text|)
+##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c"
+help: to read a text as a number, write #|text|)
+##Type(+ is arithmetic only — use juxtaposition to concatenate strings: "a" b "c")
+43

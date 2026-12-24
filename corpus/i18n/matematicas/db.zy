@@ -27,7 +27,7 @@
 
     // Insertar usuario (valores hardcoded por ahora)
     insertar_usuario(db) {
-        resultado = <\ "sqlite3 {db} 'INSERT INTO usuarios (nombre, email, edad) VALUES ('\''Juan Perez'\'', '\''juan@example.com'\'', 30);'" \>
+        resultado = <\ "sqlite3 {db} 'INSERT INTO usuarios (nombre, email, edad) VALUES ('\\''Juan Perez'\\'', '\\''juan@example.com'\\'', 30);'" \>
         <~ resultado
     }
 

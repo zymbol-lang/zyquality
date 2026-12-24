@@ -1,0 +1,23 @@
+[uno, dos] 9
+[tres, ] 15
+[cinco] -1
+1:uno|
+2:dos|
+3:tres|
+4:|
+5:cinco|
+[a, b] -1
+[a, b] -1
+0 -1
+[ñandú] 8
+[más] -1
+0 -1
+##IO(stream did not contain valid UTF-8)
+[ok] 3
+#1 ##IO(No such file or directory (os error 2))
+2 0 1 2
+2 2 255 4
+1 128 -1
+0 -1
+#1
+#0
