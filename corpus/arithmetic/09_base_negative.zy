@@ -3,12 +3,13 @@
 // by the author 2026-10-16) — `hex(-255)` is `-0xff` in Python.
 //
 // The two Rust engines printed the two's complement of an i64, a width the
-// integer model of ±(2^53 − 1) does not have; zyjs put the sign inside the
+// integer model does not have: its range is symmetric; zyjs put the sign inside the
 // padding.
 m = 0 - 1
 >> 0x|m| " " 0b|m| " " 0o|m| ¶
 >> 0x|(0 - 255)| " " 0x|255| ¶
 >> 0x|(0 - 9007199254740991)| " " 0x|9007199254740991| ¶
+>> 0x|(0 - 9223372036854775807)| " " 0x|9223372036854775807| ¶
 >> 0x|0| ¶
 // The decimal carries its sign as the others do (D-25); the character of a
 // negative code does not exist: ##Range.

@@ -1,47 +1,47 @@
 // Test: the edges of the integer range, which every engine holds exactly.
 //
-// A Zymbol integer is a safe integer: ±(2⁵³ − 1). The bound is the f64
-// mantissa, so the browser engine can hold it with no rounding and the Rust and
-// OCaml engines have room to spare. Before this range was written down each
-// engine used its host's: i64 twice, OCaml's 63-bit int, and a double — and
-// `10 ^ 20` gave four different answers, two of them wrong in silence.
+// A Zymbol integer goes from −(2⁶³ − 1) to 2⁶³ − 1 (D-03, v0.0.13; it was
+// ±(2⁵³ − 1) before). Rust holds it in an i64, whose one value outside the
+// range is `i64::MIN`; the browser engines use a Number within ±(2⁵³ − 1) and a
+// BigInt outside. Before a range was written down each engine used its host's
+// — and `10 ^ 20` gave four different answers, two of them wrong in silence.
 
 // The bounds themselves round-trip.
->> 9007199254740991 ¶
->> -9007199254740991 ¶
+>> 9223372036854775807 ¶
+>> -9223372036854775807 ¶
 
 // Arithmetic that lands exactly on the edge is fine.
->>(9007199254740990 + 1) ¶
->>(-9007199254740990 - 1) ¶
+>>(9223372036854775806 + 1) ¶
+>>(-9223372036854775806 - 1) ¶
 
 // The last power of two that fits, and the one before it.
->>(2 ^ 52) ¶
->>(2 ^ 52 - 1) ¶
+>>(2 ^ 62) ¶
+>>(2 ^ 62 - 1) ¶
 
 // Negation is total: the range is symmetric, so every integer's negation is an
 // integer. This is why `-x` is the one operation that can never overflow.
->>(-9007199254740991) ¶
-x = 9007199254740991
+>>(-9223372036854775807) ¶
+x = 9223372036854775807
 >> -x ¶
 
-// The precision the browser engine used to lose: 2⁵³ − 1 is exact, and the
+// The precision the browser engine used to lose: 2⁶³ − 1 is exact, and the
 // integer before it is a different number. `9007199254740993` printed
 // `9007199254740992` there for as long as the engine existed.
->>(9007199254740991 - 1) ¶
->>(9007199254740991 == 9007199254740990) ¶
+>>(9223372036854775807 - 1) ¶
+>>(9223372036854775807 == 9223372036854775806) ¶
 
 // Multiplication up to the edge.
->>(94906265 * 94906265) ¶
+>>(3037000499 * 3037000499) ¶
 
 // A zero operand. The overflow guard has to divide by one of the operands to
 // test the product before computing it, and in the OCaml engine — built with
 // -unsafe -O3 — dividing by zero is a CPU trap, not an exception: this line
 // dumped core until the guard was moved onto the divisor.
->>(9007199254740991 * 0) ¶
->>(0 * 9007199254740991) ¶
+>>(9223372036854775807 * 0) ¶
+>>(0 * 9223372036854775807) ¶
 >>(0 * 0) ¶
->>(-9007199254740991 * 0) ¶
+>>(-9223372036854775807 * 0) ¶
 
 // Integer division and modulo never leave the range.
->>(9007199254740991 /! 3) ¶
->>(9007199254740991 % 1000) ¶
+>>(9223372036854775807 /! 3) ¶
+>>(9223372036854775807 % 1000) ¶

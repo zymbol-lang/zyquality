@@ -1,0 +1,13 @@
+// Test: the text of a Float is the shortest that reads back as the same value,
+// and of two equally near it is the even one, as in Python and JavaScript
+// (D-19, v0.0.13). The two Rust engines wrote the higher: …3.3 and ….13.
+>> 1250000000000003.25 " " (-1250000000000003.25) ¶
+>> 271359666802062.125 ¶
+>> 1250000000000003.75 ¶
+>> [1125899906842624.25, 0.1, 1.5] ¶
+>> #^|1250000000000003.25| " " #^.20|1250000000000003.25| ¶
+>> #,|1250000000000003.25| ¶
+x = 1250000000000003.25
+>> (x#?)[2] " " "{x}" ¶
+#०९#
+>> 1250000000000003.25 ¶

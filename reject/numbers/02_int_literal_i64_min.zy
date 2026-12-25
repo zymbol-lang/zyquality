@@ -1,0 +1,4 @@
+// @reject: −2^63 fits an i64 and is not an integer of Zymbol: the range is
+// @reject: symmetric, ±(2^63 − 1), so that a negation never overflows. An engine
+// @reject: that takes its host's range accepts this one.
+>>(-9223372036854775808) ¶

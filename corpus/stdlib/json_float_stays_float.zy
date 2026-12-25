@@ -1,0 +1,12 @@
+// Test: a Float goes through JSON as a Float (ZYJS-079, v0.0.13). The browser
+// engines wrote 1.0 as `1`, which reads back as an Int, and read `1.0`, `1e2`
+// and `-0` as Ints. An integer comes back exact up to the end of the range, and
+// past it it is a Float, never a rounded Int.
+<# std/json => j
+>> j::encode([1.0, 0.1, 1e15, 1e16, 1.5e16, 1e21, 0.00001, 0.000012, 1e-7, -0.0, 5e-324]) ¶
+>> j::encode([1, 9007199254740993, -9223372036854775807]) ¶
+v = j::decode("[1.0, 1e2, -0, 1.5, 7, 9007199254740993, 9223372036854775807, 9223372036854775808]")
+@ x:v { >> x#? " " }
+>> ¶
+u = j::decode(j::encode([2.0]))
+>> (u[1]#?)[1] ¶

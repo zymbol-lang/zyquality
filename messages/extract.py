@@ -185,6 +185,10 @@ def strip_test_modules(src):
 NOT_A_MESSAGE = re.compile(r'(?:TokenKind::Error\(\s*(?:format!\(\s*)?'
                            r'|unreachable!\(\s*|panic!\(\s*|\.expect\(\s*)$')
 
+# The same for the browser: what a program can provoke is a ZyError or a
+# ZyRuntimeError. A bare `new Error("…")` is the engine's own invariant.
+NOT_A_MESSAGE_JS = re.compile(r'(?<![A-Za-z])new Error\(\s*$')
+
 def harvest(paths, quotes):
     out = {}
     for p in paths:
@@ -193,7 +197,7 @@ def harvest(paths, quotes):
         if rust:
             src = strip_test_modules(src)
         for t, at in literals_at(src, quotes):
-            if rust and NOT_A_MESSAGE.search(src[max(0, at - 64):at]):
+            if (NOT_A_MESSAGE if rust else NOT_A_MESSAGE_JS).search(src[max(0, at - 64):at]):
                 continue
             if is_message(t):
                 # EVERY file the message appears in, not just the first one

@@ -1,8 +1,9 @@
-// A text that spells an integer outside ±(2^53−1) is not a number Zymbol can
+// A text that spells an integer outside ±(2^63−1) is not a number Zymbol can
 // hold: `#|…|` gives the text back unchanged, the same as `<< #|v|` does
-// (BUG-TET-009, where zyjs gave 9007199254740992 for "9007199254740993").
-n = #|"9007199254740993"|
+// (BUG-TET-009, where zyjs gave 9007199254740992 for "9007199254740993", which is
+// an Int since v0.0.13).
+n = #|"9223372036854775808"|
 >> n " " (n#?)[1] ¶
 m = #|"99999999999999999999"|
 >> m " " (m#?)[1] ¶
->> #|"9007199254740991"| " " #|"-9007199254740991"| " " #|"12"| + 1 ¶
+>> #|"9007199254740993"| " " #|"9223372036854775807"| " " #|"-9223372036854775807"| " " #|"12"| + 1 ¶

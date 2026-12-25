@@ -5,6 +5,6 @@ two vars add caught
 two vars mul caught
 accumulator caught
 accumulating product caught
-9007199254740991
--9007199254740991
+9223372036854775807
+-9223372036854775807
 42

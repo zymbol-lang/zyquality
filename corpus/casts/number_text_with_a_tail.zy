@@ -1,0 +1,7 @@
+// Test: a text that only begins with a number is not a number for `#,` and `#^`
+// (ZYJS-080), and `###` rounds the Float it is given, not the one its half
+// makes: 0.49999999999999994 + 0.5 is 1.
+!? { >> #,|"12abc"| ¶ } :! ##Type { >> _err ¶ }
+!? { >> #^|"1.5e3x"| ¶ } :! ##Type { >> _err ¶ }
+>> #,|"1200"| " " #^|"1.5e3"| ¶
+>> ###0.49999999999999994 " " ###4503599627370497.5 " " ###(-0.5) ¶
