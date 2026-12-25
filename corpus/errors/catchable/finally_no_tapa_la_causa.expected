@@ -1,0 +1,17 @@
+1 ##Div(modulo by zero)
+dos
+2 ##Index(array index out of bounds: index 9 for array of length 2)
+3 ##Index(array index out of bounds: index 9 for array of length 2)
+4 ##Div(modulo by zero)
+5 ##Index(array index out of bounds: index 9 for array of length 2)
+6 ##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 2)
+7 tapado
+7 ##Div(modulo by zero)
+8 ##Div(modulo by zero)
+9 1 ##Div(modulo by zero)
+9 2 ##Div(modulo by zero)
+11a
+11 ##Index(array index out of bounds: index 9 for array of length 2)
+12 ##Index(array index out of bounds: index 9 for array of length 2)
+fin

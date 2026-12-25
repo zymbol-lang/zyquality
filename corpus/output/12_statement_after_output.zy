@@ -1,0 +1,27 @@
+// What starts a statement ends the `>>` before it, with no `¶` between them:
+// `!?`, `\ x`, `:=`, `@!`, `@>`, `@:label!`, `><` and `#०९#` were read as one
+// more item and refused (GLB-161).
+x = 5
+>> "a"
+!? { >> "b" ¶ } :! { >> "c" ¶ }
+>> "a"
+\ x
+>> "b" ¶
+>> "a"
+d := 4
+>> d ¶
+@ i:1..3 {
+    >> i
+    ? i == 2 { >> "!" @! }
+    >> "-"
+    @>
+}
+>> ¶
+@:fuera j:1..3 { >> j @:fuera! }
+>> ¶
+>> "a"
+>< args
+>> args$# ¶
+>> "a"
+#०९#
+>> 12 ¶

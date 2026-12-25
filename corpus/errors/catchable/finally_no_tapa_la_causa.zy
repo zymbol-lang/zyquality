@@ -1,0 +1,22 @@
+// Which error leaves when a `:>` fails: the one already leaving, if there was
+// one — the cause (D-07, v0.0.13) — and the cleanup its own if there was not.
+div(n) { <~ 1 % n }
+idx(n) { a = [1, 2]  <~ a[n] }
+key(n) { d = #(a: 1)  <~ d.b }
+nivel(m) {
+    !? { x = div(0) >> x } :> { y = idx(9) >> y }
+}
+!? { nivel("a") } :! { >> "1 " _err ¶ }
+!? { !? { >> "dos" ¶ } :> { y = idx(9) >> y } } :! { >> "2 " _err ¶ }
+!? { !? { x = div(0) >> x } :! { y = idx(9) >> y } :> { z = idx(0) >> z } } :! { >> "3 " _err ¶ }
+!? { !? { x = div(0) >> x } :! ##Key { >> "no" ¶ } :> { y = idx(9) >> y } } :! { >> "4 " _err ¶ }
+r() { !? { <~ 5 } :> { y = idx(9) >> y } }
+!? { >> r() ¶ } :! { >> "5 " _err ¶ }
+!? { x = div(0) >> x } :! { >> "6 " _err ¶ } :> { !? { y = idx(9) >> y } :! { >> "6b " _err ¶ } }
+!? { !? { x = div(0) >> x } :> { !? { y = idx(9) >> y } :! { >> "7 tapado" ¶ } } } :! { >> "7 " _err ¶ }
+!? { !? { x = div(0) >> x } :> { !? { y = idx(9) >> y } :> { z = idx(0) >> z } } } :! { >> "8 " _err ¶ }
+@ i:1..2 { !? { !? { x = div(0) >> x } :> { ? i == 1 { @> } y = idx(9) >> y } } :! { >> "9 " i " " _err ¶ } }
+!? { !? { x = div(0) >> x } :! { >> "11a" ¶ } :> { y = idx(9) >> y } } :! { >> "11 " _err ¶ }
+s() { !? { x = div(0) >> x } :! { <~ 1 } :> { y = idx(9) >> y } }
+!? { >> s() ¶ } :! { >> "12 " _err ¶ }
+>> "fin" ¶
