@@ -75,7 +75,8 @@ tag = "STD_DB"
 reason = "std/db is ODBC; a browser has no equivalent"
 
 # ── A browser cannot start a program ──────────────────────────────────────
-# std/proc (zymbol-design/PROCESSES.md) starts another program and talks to it.
+# std/proc (zymbol-design/PROCESSES.md) starts another program and talks to it,
+# and std/web (WEB_SERVICES.md) is asked over the network.
 # The browser engines refuse the import, as they do std/db, and say why.
 
 [[rule]]
@@ -83,6 +84,12 @@ match = "stdlib/stdlib_proc*.zy"
 engines = ["zyjs", "zyjsvm"]
 tag = "PROCESS"
 reason = "std/proc starts another program; a browser cannot"
+
+[[rule]]
+match = "stdlib/stdlib_web*.zy"
+engines = ["zyjs", "zyjsvm"]
+tag = "SERVER"
+reason = "std/web listens for connections; a page cannot, and the import is refused"
 
 # ── The browser cannot read the system's memory ───────────────────────────
 # std/mem (D-35) answers in bytes in the Rust engines and with a soft ##IO in

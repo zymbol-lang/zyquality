@@ -1,7 +1,8 @@
 // claim: `std/proc` (`start(name, cmd, args)` leaves
 // claim: another program running, `write(name, bytes)`, `read(name, ms)` gives what came within `ms`
 // claim: or `""`, `read_err`, `close_input`, `wait(name, ms)` its status or `##_`, `stop(name)` — the
-// claim: name is the handle, it ends with the program; not in the browser).
+// claim: name is the handle, it ends with the program; not in the browser)
+// engines: zytw,zyvm
 <# std/proc => p
 p::start("c", "cat", [])
 >> "[" p::read("c", 0) "]" (p::wait("c", 0) == ##_) ¶     // → []#1

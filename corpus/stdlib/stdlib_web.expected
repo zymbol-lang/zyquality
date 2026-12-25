@@ -1,0 +1,31 @@
+#1 (##_, 0, ())
+GET /café/7 /caf%C3%A9/7?a=1&b=dos+tres&a=%C3%B1 #(a: ñ, b: dos tres) 127.0.0.1
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Content-Length: 4
+Connection: close
+1, 2
+PUT /echo /echo #() 127.0.0.1
+HTTP/1.1 201 Created
+Content-Type: application/octet-stream
+X-One: 1
+Content-Length: 8
+Connection: close
+ñandú
+POST /json /json #() 127.0.0.1
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 5
+Connection: close
+[1,2]
+DELETE /none /none #() 127.0.0.1
+HTTP/1.1 204 No Content
+Connection: close
+0 
+HTTP/1.1 400 Bad Request
+Content-Type: text/plain; charset=utf-8
+Content-Length: 16
+Connection: close
+400 Bad Request
+#1
+#1

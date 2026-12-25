@@ -1,0 +1,11 @@
+// claim: `std/web` (a web service:
+// claim: `listen(name, address, port)` gives the port, `next(name, ms)` the next request
+// claim: `#(id, method, path, query, headers, body, target, client)` or `##_`, `reply(name, r, status, text[, headers])`,
+// claim: `reply_json`, `reply_bytes`, `body_bytes(name, r)`, `close(name)` — no routes and no callbacks:
+// claim: ask in a loop; not in the browser).
+// engines: zytw,zyvm
+<# std/web => w
+port = w::listen("api", "127.0.0.1", 0)
+>> (port > 0) " " (w::next("api", 10) == ##_) ¶            // → #1 #1
+>> w::reply("api", #(id: 0), 200, "x")$! ¶                 // → #1
+w::close("api")

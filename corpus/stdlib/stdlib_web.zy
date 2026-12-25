@@ -1,0 +1,46 @@
+// Test: std/web — a program that is asked over HTTP and answers
+// (zymbol-design/WEB_SERVICES.md). The client is another program, started with
+// std/proc: it sends its bytes as they are and gives back what it was told,
+// without the date.
+<# std/web => w
+<# std/proc => p
+<# std/text => tx
+
+client = "import socket,sys\nc = socket.create_connection(('127.0.0.1', int(sys.argv[1])))\nc.sendall(sys.argv[2].encode())\nb = b''\nwhile True:\n    d = c.recv(65536)\n    if not d: break\n    b += d\nsys.stdout.buffer.write(b'\\n'.join(l for l in b.split(b'\\r\\n') if not l.startswith(b'Date')))"
+
+port = w::listen("api", "127.0.0.1", 0)
+>> (port > 0) " " w::next("api", 0)#? ¶
+
+head = " HTTP/1.1\r\nHost: a\r\nConnection: close\r\n"
+requests = [
+    "GET /caf%C3%A9/7?a=1&b=dos+tres&a=%C3%B1{head}X-A: 1\r\nx-a: 2\r\n\r\n",
+    "PUT /echo{head}Content-Length: 8\r\n\r\nñandú\n",
+    "POST /json{head}Transfer-Encoding: chunked\r\n\r\n3\r\n[1,\r\n2\r\n2]\r\n0\r\n\r\n",
+    "DELETE /none{head}\r\n"
+]
+@ request:requests {
+    p::start("client", "python3", ["-c", client, "{port}", request])
+    r = w::next("api", 20000)
+    ? r == ##_ { >> "nobody asked" ¶ @! }
+    >> r.method " " r.path " " r.target " " r.query " " r.client ¶
+    ?? r.path {
+        "/café/7" => { w::reply("api", r, 200, r.headers["x-a"]) }
+        "/echo"   => { w::reply_bytes("api", r, 201, w::body_bytes("api", r), [("X-One", "1")]) }
+        "/json"   => { w::reply_json("api", r, 200, r.body) }
+        _         => { w::reply("api", r, 204, "") }
+    }
+    p::wait("client", 20000)
+    >> tx::from_utf8(p::read("client", 20000)) ¶
+    p::stop("client")
+}
+
+// What is no request is answered by the server, and the program never knows
+p::start("client", "python3", ["-c", client, "{port}", "hello\r\n\r\n"])
+>> p::wait("client", 20000) " " w::next("api", 0) ¶
+>> p::read("client", 20000)
+p::stop("client")
+
+// Two servers have two names; closing one frees its name and its port
+>> (w::listen("other", "127.0.0.1", 0) <> port) ¶
+w::close("api")
+>> (w::listen("api", "127.0.0.1", port) == port) ¶

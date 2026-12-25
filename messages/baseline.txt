@@ -107,7 +107,6 @@ rust	rust-only	hover requested at §
 rust	rust-only	implicit pipe must not emit (_): §
 rust	rust-only	import '§' is absolute or home-relative (/ or ~/) — not reproducible on another machine ($home); not packaged
 rust	rust-only	imported module '§' has § error(s) and cannot be loaded
-rust	rust-only	imports std/db — not available in the web playground (requires odbc)
 rust	rust-only	initializing workspace with § root(s)
 rust	rust-only	internal: original source stopped lexing: §
 rust	rust-only	invalid engine requirement '§' in zyp.toml: §
@@ -294,13 +293,13 @@ rust	shared	e012: module '§' does not export item '§'
 rust	shared	e013: executable statement '§' is not allowed in a module body
 rust	shared	each item can only be exported once
 rust	shared	ensure the path is valid and does not go above the root
-rust	shared	error: out of memory: § more would leave the system §, under half the reserve of § — stopped
-rust	shared	error: out of memory: § more would pass the program's limit of § — stopped
-rust	shared	error: out of memory: § more would leave § of the program's limit of §, under its margin of § — stopped
 rust	shared	error: out of memory: § more asked for while the system reports critical memory pressure — stopped
-rust	shared	error: out of memory: § more would leave the memory compressor room for §, under half the reserve of § — stopped
 rust	shared	error: out of memory: § more does not fit in what the memory compressor has left — stopped
 rust	shared	error: out of memory: § more does not fit in what the system has left — stopped
+rust	shared	error: out of memory: § more would leave the memory compressor room for §, under half the reserve of § — stopped
+rust	shared	error: out of memory: § more would leave the system §, under half the reserve of § — stopped
+rust	shared	error: out of memory: § more would leave § of the program's limit of §, under its margin of § — stopped
+rust	shared	error: out of memory: § more would pass the program's limit of § — stopped
 rust	shared	expected '!?' to start try block
 rust	shared	expected '##' for error type
 rust	shared	expected '#' for module declaration
@@ -365,21 +364,21 @@ rust	shared	no shell found — `<\ \>` and `</ />` run their commands through on
 rust	shared	numeral mode switch
 rust	shared	only exported items can be imported
 rust	shared	only one '*rest' is allowed in a destructure pattern
+rust	shared	out of memory: the memory compressor has room for § left, under the reserve of §
+rust	shared	out of memory: the next step, § more, asked for while the system reports memory pressure
+rust	shared	out of memory: the next step, § more, would leave the memory compressor room for §, under the reserve of §
+rust	shared	out of memory: the next step, § more, would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
 rust	shared	out of memory: the next step, § more, would leave the system §, under the reserve of §
 rust	shared	out of memory: the next step, § more, would leave § of the program's limit of §
+rust	shared	out of memory: the ram has § left, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
 rust	shared	out of memory: the system has § left, under the reserve of §
+rust	shared	out of memory: the system reports memory pressure
+rust	shared	out of memory: § more asked for while the system reports memory pressure
+rust	shared	out of memory: § more would leave the memory compressor room for §, under the reserve of §
+rust	shared	out of memory: § more would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
 rust	shared	out of memory: § more would leave the system §, under the reserve of §
 rust	shared	out of memory: § more would leave § of the program's limit of §
 rust	shared	out of memory: § of the program's limit of § is left
-rust	shared	out of memory: the next step, § more, asked for while the system reports memory pressure
-rust	shared	out of memory: the next step, § more, would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
-rust	shared	out of memory: the ram has § left, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
-rust	shared	out of memory: the system reports memory pressure
-rust	shared	out of memory: § more asked for while the system reports memory pressure
-rust	shared	out of memory: § more would leave the ram §, under half the reserve of §; the swap counts, but the system cannot write out pages that fast
-rust	shared	out of memory: the memory compressor has room for § left, under the reserve of §
-rust	shared	out of memory: the next step, § more, would leave the memory compressor room for §, under the reserve of §
-rust	shared	out of memory: § more would leave the memory compressor room for §, under the reserve of §
 rust	shared	pipe callable must be a function, got §
 rust	shared	pipe expression has no placeholder '_'
 rust	shared	pipe expression has § placeholders, only first will be used
@@ -400,6 +399,7 @@ rust	shared	slice count must be an integer, got §
 rust	shared	slice end must be an integer, got §
 rust	shared	slice start must be an integer, got §
 rust	shared	sort comparator must be a lambda (a, b) -> bool
+rust	shared	std/net is not available in this build (compiled without http support)
 rust	shared	terminated by a signal
 rust	shared	the `°` marker is for initialization in assignments, not for reading
 rust	shared	the cast '##'' does not exist: it was removed in v0.0.12
@@ -470,4 +470,3 @@ zyjs	shared	unknown nav spec kind: §
 zyjs	shared	unknown operator: §
 zyjs	shared	unused variable '§' = help: consider removing this variable or prefixing with '_' if intentionally unused
 zyjs	shared	§ not supported on §
-zyjs	shared	§: status code §
