@@ -1,0 +1,6 @@
+// `#^.N|…|` rounds the digits the number is written with, a half away from zero,
+// as `#.N` does (D-09, v0.0.13): `#^.1|1.25|` is `1.3e0`. Until then an exact tie
+// went to even, as Rust's `{:.Ne}` does. `.0` has no point (BUG-VMJS-001).
+>> #^.1|1.25| " " #^.0|2.5| " " #^.2|1.125| " " #^.0|0.5| ¶
+>> #^|123456.0| " " #^|0.000123| " " #^.3|-98765.4321| " " #^.4|1e300| ¶
+>> #^!2|1.999| " " #^!0|7.9| " " #^!3|-2.71828| " " #^|0| " " #^.2|0| ¶

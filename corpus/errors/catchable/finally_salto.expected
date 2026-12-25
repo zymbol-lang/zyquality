@@ -1,0 +1,11 @@
+ return+@! 15
+ return+@> 15
+123 @>+@!
+1 @!+@>
+123 nada+@>
+1 nada+@!
+11  nada+@:f!
+1c capturado+@!
+1j.2j.3j. bucle propio
+ anidado 1ab5
+1 error+@! ##Div(modulo by zero)

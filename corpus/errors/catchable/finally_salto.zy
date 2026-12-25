@@ -1,0 +1,24 @@
+// A jump written in a `:>` (D-10, v0.0.13; GLB-164). With nothing leaving it
+// counts. With an error, a return or another jump on its way, that one goes on:
+// a `:>` never replaces what was already leaving.
+r1() { @ i:1..3 { !? { >> i <~ 5 } :> { @! } }  <~ 9 }
+>> " return+@! " r1() ¶
+r2() { @ i:1..3 { !? { >> i <~ 5 } :> { @> } }  <~ 9 }
+>> " return+@> " r2() ¶
+@ i:1..3 { !? { >> i @> } :> { @! } }
+>> " @>+@!" ¶
+@ i:1..3 { !? { >> i @! } :> { @> } }
+>> " @!+@>" ¶
+@ i:1..3 { !? { >> i } :> { @> } >> "." }
+>> " nada+@>" ¶
+@ i:1..3 { !? { >> i } :> { @! } >> "." }
+>> " nada+@!" ¶
+@:f i:1..3 { @ j:1..2 { !? { >> i j " " } :> { @:f! } } >> "." }
+>> " nada+@:f!" ¶
+@ i:1..3 { !? { >> i x = 1 % 0 >> x } :! { >> "c" } :> { @! } >> "." }
+>> " capturado+@!" ¶
+@ i:1..3 { !? { >> i } :> { @ j:1..3 { >> "j" @! } } >> "." }
+>> " bucle propio" ¶
+r3() { @ i:1..3 { !? { !? { >> i <~ 5 } :> { >> "a" } } :> { >> "b" @! } }  <~ 9 }
+>> " anidado " r3() ¶
+!? { @ i:1..3 { !? { >> i x = 1 % 0 >> x } :> { @! } } } :! { >> " error+@! " _err ¶ }

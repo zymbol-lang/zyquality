@@ -1,6 +1,0 @@
-// `#^.N|…|` writes a number as Rust's `{:.Ne}` does: an exact tie rounds to
-// even, from the double's exact value, and `.0` has no point (BUG-VMJS-001,
-// where zyjs rounded ties up and wrote `3.0e0`).
->> #^.1|1.25| " " #^.0|2.5| " " #^.2|1.125| " " #^.0|0.5| ¶
->> #^|123456.0| " " #^|0.000123| " " #^.3|-98765.4321| " " #^.4|1e300| ¶
->> #^!2|1.999| " " #^!0|7.9| " " #^!3|-2.71828| " " #^|0| " " #^.2|0| ¶
