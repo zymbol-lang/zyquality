@@ -1,0 +1,4 @@
+// @reject: `/!` divides two Ints (D-11, v0.0.13). A Float is refused rather than
+// @reject: truncated in silence: `/` is the division for it, and `##!` is how a
+// @reject: program says that it wants the decimals gone.
+>> 7.5 /! 2 ¶

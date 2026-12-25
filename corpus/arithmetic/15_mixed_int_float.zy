@@ -33,8 +33,9 @@
 >>(3 * 0.0) ¶
 >>(3.0 * 0) ¶
 
-// ── Division — the operator whose type changes the answer ───────────────────
-// Int / Int truncates; one Float on either side makes it exact.
+// ── Division ────────────────────────────────────────────────────────────────
+// `/` gives a Float whatever its operands are, two Ints included (D-01, v0.0.13).
+// The whole quotient is `/!` — 18_integer_division.zy.
 >>(7 / 2) ¶
 >>(7 / 2.0) ¶
 >>(7.0 / 2) ¶
@@ -45,7 +46,7 @@
 >>(1 / 2.0) ¶
 >>(1.0 / 2) ¶
 
-// Truncation of a negative quotient: toward zero, not toward −∞.
+// A negative quotient keeps its decimals too.
 >>(-7 / 2) ¶
 >>(7 / -2) ¶
 >>(-7 / -2) ¶

@@ -1,7 +1,7 @@
 // Test: functions with output parameters (<~)
 // Multiple values via named tuple (positional last-element bug workaround)
 divmod(a, b) {
-    q = a / b
+    q = a /! b
     r = a % b
     <~ #(q: q, r: r)
 }

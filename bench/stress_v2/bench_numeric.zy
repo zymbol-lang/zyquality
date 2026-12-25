@@ -31,7 +31,7 @@ grand_total = 0
     digit_sum = 0
     @ x > 0 {
         digit_sum = digit_sum + (x % 10)
-        x = x / 10
+        x = x /! 10
     }
     grand_total = grand_total + digit_sum
 }

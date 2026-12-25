@@ -4,7 +4,8 @@
 // Arithmetic expressions (via grouped expr)
 >> ###(7 / 2.0) ¶    // 4  (3.5 rounds to 4)
 >> ##!(7 / 2.0) ¶    // 3  (3.5 truncates to 3)
->> ##.(7 / 2) ¶      // 3  (integer 3 cast to Float — displays as 3)
+>> ##.(7 / 2) ¶      // 3.5  (already a Float: the cast changes nothing)
+>> ##.(7 /! 2) ¶     // 3  (integer 3 cast to Float — displays as 3)
 
 // Nested casts: Int → Float → Int
 i = 7

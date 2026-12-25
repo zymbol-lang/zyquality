@@ -105,7 +105,6 @@ semántica	Use '::' syntax for functions: alias::function
 semántica	Use a different alias for this import
 semántica	a range yields whole numbers; use '@ name:a..b' and no pattern
 semántica	argument type {} incompatible with function parameter {}
-semántica	array index must be Int, got {}
 semántica	call it with '::': {}::{}(…)
 semántica	clear screen (>>!)
 semántica	cli args capture (><)
@@ -153,7 +152,7 @@ sintaxis	expected '|' after base prefix '{}'
 sintaxis	expected '}' to close block
 sintaxis	expected '}' to close module body
 sintaxis	expected := for constant declaration
-sintaxis	expected assignment operator (=, +=, -=, *=, /=, %=, ^=, ++, --)
+sintaxis	expected assignment operator (=, +=, -=, *=, /=, /!=, %=, ^=, ++, --)
 sintaxis	expected identifier
 sintaxis	expected module name after '#'
 sintaxis	expected module path

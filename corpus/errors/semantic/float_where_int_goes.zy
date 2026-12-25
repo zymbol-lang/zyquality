@@ -1,0 +1,10 @@
+// Since `/` always gives a Float (D-01, v0.0.13), a division meant to be whole
+// reaches an index, a range or a count as a Float. Each one is said before the
+// program runs, and each one names `/!`.
+v = [10, 20, 30, 40]
+n = v$#
+>> v[n / 2] ¶
+@ i:1..n / 2 { >> i }
+@ n / 2 { >> "." }
+x = 7.5 /! 2
+>> x ¶

@@ -29,7 +29,7 @@
     // Format elapsed time since start_ms as "(X.XXXs)".
     elapsed(start_ms) {
         diff = clock::now() - start_ms
-        s    = diff / 1000
+        s    = diff /! 1000
         ms   = diff - (s * 1000)
         ? ms < 10 {
             <~ "(" s ".00" ms "s)"
@@ -45,7 +45,7 @@
     // Format elapsed time since start_ms as "X.XXXs total".
     total(start_ms) {
         diff = clock::now() - start_ms
-        s    = diff / 1000
+        s    = diff /! 1000
         ms   = diff - (s * 1000)
         ? ms < 10 {
             <~ s ".00" ms "s total"

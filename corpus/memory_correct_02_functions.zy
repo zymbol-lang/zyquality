@@ -52,7 +52,7 @@ result = sum_of_squares(3, 4)
 >> "--- Test 4: Function with output parameter ---" ¶
 
 divide_with_remainder(dividend, divisor, remainder<~) {
-    quotient = dividend / divisor
+    quotient = dividend /! divisor
     remainder = dividend % divisor
     <~ quotient
 }

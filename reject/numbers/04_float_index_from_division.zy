@@ -1,0 +1,4 @@
+// @reject: `/` gives a Float always (D-01, v0.0.13), and a position is an Int.
+// @reject: The middle of a list is `v[v$# /! 2]`.
+v = [10, 20, 30, 40]
+>> v[v$# / 2] ¶

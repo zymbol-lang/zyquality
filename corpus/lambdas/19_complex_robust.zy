@@ -21,7 +21,7 @@ calc_revenue(sale) {
     quantity = sale[2]
     discount = sale[3]
     subtotal = price * quantity
-    <~ subtotal - subtotal * discount / 100
+    <~ subtotal - subtotal * discount /! 100
 }
 
 // Calculate total revenue after discount
@@ -62,7 +62,7 @@ dataset = [23, 45, 12, 67, 34, 89, 56, 78, 90, 43, 21, 65, 54, 32, 76]
 
 sum = dataset$< (0, (acc, x) -> acc + x)
 count = dataset$#
-mean = sum / count
+mean = sum /! count
 
 >> "   Dataset size: " >> count ¶
 >> "   Sum: " >> sum ¶

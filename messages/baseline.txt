@@ -314,7 +314,7 @@ rust	shared	expected '=' in destructure assignment
 rust	shared	expected '|' after base prefix '§'
 rust	shared	expected '}' to close block
 rust	shared	expected := for constant declaration
-rust	shared	expected assignment operator (=, +=, -=, *=, /=, %=, ^=, ++, --)
+rust	shared	expected assignment operator (=, +=, -=, *=, /=, /!=, %=, ^=, ++, --)
 rust	shared	expected element of type §
 rust	shared	expected expression, found end of file
 rust	shared	expected identifier

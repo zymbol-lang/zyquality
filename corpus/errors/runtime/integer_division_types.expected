@@ -1,0 +1,13 @@
+Type ##Type(/! requires Int operands: Float, Int — use / to divide a Float, or ##! to truncate it first)
+Type ##Type(/! requires Int operands: Int, Float — use / to divide a Float, or ##! to truncate it first)
+Type ##Type(/! requires Int operands: Float, Int — use / to divide a Float, or ##! to truncate it first)
+Div ##Div(division by zero)
+Div ##Div(division by zero)
+Div ##Div(division by zero)
+##Type(arithmetic requires numeric operands: String, Int)
+##Type(/ requires numeric operands — use $/ to split strings)
+##Type(arithmetic requires numeric operands: Bool, Int)
+##Type(arithmetic requires numeric operands: Bool, Int)
+##Type(arithmetic requires numeric operands: Unit, Int)
+##Type(arithmetic requires numeric operands: Unit, Int)
+3 3.75

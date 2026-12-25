@@ -6,4 +6,4 @@ x = 12345
     v = v $+ x
 }
 r = v $^ (p, q -> p < q)
->> "sort_cmp_300k " r[1] " " r[n / 2] " " r[n] ¶
+>> "sort_cmp_300k " r[1] " " r[n /! 2] " " r[n] ¶

@@ -8,7 +8,7 @@ d = #()
     d[kk]$~ i
 }
 last = "k" n
-mid = "k" (n / 2)
+mid = "k" (n /! 2)
 t0 = clock::now()
 m = 0
 @ i:1..k { m = d["k1"] }

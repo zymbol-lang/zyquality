@@ -32,7 +32,7 @@ calculate_shipping(order) {
 apply_discount(order) {
     total = order[4]
     has_discount = order[5]
-    ? has_discount { <~ total - total / 10 }
+    ? has_discount { <~ total - total /! 10 }
     _ { <~ total }
 }
 
@@ -66,7 +66,7 @@ total_revenue = processed_orders$< (0, (acc, po) -> acc + po.total)
 ¶
 
 // Analytics: Average order value
-average_order = total_revenue / processed_orders$#
+average_order = total_revenue /! processed_orders$#
 >> "Average order value: $" >> average_order ¶
 ¶
 
@@ -109,7 +109,7 @@ top1 = processed_orders$< (first_po, (max, po) -> {
 ¶
 
 // Closure-based discount calculator factory
-make_discount_calculator = discount_percent -> (price -> price - price * discount_percent / 100)
+make_discount_calculator = discount_percent -> (price -> price - price * discount_percent /! 100)
 
 discount_20 = make_discount_calculator(20)
 discount_30 = make_discount_calculator(30)

@@ -33,7 +33,7 @@ scores = adults_active$> (u -> u[3])
 
 sum = scores$< (0, (acc, x) -> acc + x)
 count = scores$#
-average = sum / count
+average = sum /! count
 
 >> "Average score of active adults: " >> average ¶
 >> "Expected: (85+95+65+90+98)/5 = 86.6 ≈ 86" ¶

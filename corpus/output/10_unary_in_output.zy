@@ -26,7 +26,7 @@ m = -7 % 3
 m2 = 7 % -3
 >> m2 ¶
 
-// -5 / 2   (integer division truncates)
+// -5 / 2
 >> -5 / 2 ¶
 d = -5 / 2
 >> d ¶

@@ -1,0 +1,24 @@
+error: array index must be Int, got Float
+  --> errors/semantic/float_where_int_goes.zy:6:6
+   6 |
+   6 | >> v[n / 2] ¶
+     |      ^^^^^
+  = help: / gives a Float; /! divides two Ints and gives an Int
+
+error: /! requires Int operands, got Float
+  --> errors/semantic/float_where_int_goes.zy:9:5
+   9 |
+   9 | x = 7.5 /! 2
+     |     ^^^
+  = help: use / to divide a Float, or ##! to truncate it first
+
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> errors/semantic/float_where_int_goes.zy:7:5
+
+warning: a range counts in Int, got Float
+  --> errors/semantic/float_where_int_goes.zy:7:8
+  = help: / gives a Float; /! divides two Ints and gives an Int
+
+warning: loop expects a count or a condition, got Float
+  --> errors/semantic/float_where_int_goes.zy:8:3
+  = help: / gives a Float; /! divides two Ints and gives an Int

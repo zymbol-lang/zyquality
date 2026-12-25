@@ -7,9 +7,15 @@
 }
 >> prod ¶
 
-// °div_int (prefix): 1 / 2 / 4 = 0 (integer truncation)
+// °div (prefix): 1 / 2 / 4 = 0.125
 @ i:[2, 4] {
-    °div_int /= i
+    °div /= i
+}
+>> div ¶
+
+// °div_int (prefix): 1 /! 2 /! 4 = 0 (integer division)
+@ i:[2, 4] {
+    °div_int /!= i
 }
 >> div_int ¶
 

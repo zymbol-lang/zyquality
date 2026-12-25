@@ -1,0 +1,41 @@
+// `/!` divides two Ints and gives an Int, cut toward zero; `%` is what is left
+// over (D-02, v0.0.13). `/` gives a Float always (D-01).
+
+>> 10 /! 3 " " 10 % 3 ¶
+>> 6 /! 2 " " 6 / 2 ¶
+>> (6 /! 2)#? " " (6 / 2)#? ¶
+
+// The remainder and the quotient always give the dividend back, in the four signs.
+@ p:[(17, 5), (-17, 5), (17, -5), (-17, -5)] {
+    (a, b) = p
+    >> a " /! " b " = " (a /! b) "   % " (a % b) "   " (b * (a /! b) + a % b == a) ¶
+}
+
+// The precedence of `*`, `/` and `%`, from the left.
+>> 2 + 9 /! 2 " " 100 /! 7 /! 2 " " 100 /! 7 * 2 " " 7 /! 2 / 2 ¶
+>> 2 ^ 3 /! 3 " " (-7 /! 2) ¶
+
+// It is read without spaces too: `a /!b` is never `a / (!b)`.
+a = 9
+b = 4
+>> a/!b " " (a /!b) ¶
+
+// Exact at the edge of the range, where a Float division is not.
+>> 9007199254740991 /! 2 ¶
+>> 9007199254740991 /! 3 ¶
+>> 9007199254740990 /! 9007199254740991 ¶
+>> 9007199254740991 /! -1 ¶
+
+// Where an Int is needed: an index, a slice, a range, a count, a repetition.
+v = [10, 20, 30, 40, 50]
+n = v$#
+>> v[n /! 2 + 1] " " v$[1..n /! 2] ¶
+@ i:1..n /! 2 { >> i " " }
+@ n /! 2 { >> "." }
+>> "-" $* (n /! 2) ¶
+
+// The compound, and a hot name: the neutral element is 1.
+n /!= 2
+>> n ¶
+@ d:[1, 1] { °q /!= d }
+>> q ¶

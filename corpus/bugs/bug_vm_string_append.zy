@@ -41,7 +41,7 @@ build_rev(n) {
         r = n % 10
         d = "{r}"
         s = d $+ s
-        n = n / 10
+        n = n /! 10
     }
     <~ s
 }

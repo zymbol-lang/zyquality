@@ -28,7 +28,7 @@ power(base, exp) {
         <~ base
     }
     _{
-        half = power(base, exp / 2)
+        half = power(base, exp /! 2)
         ? exp % 2 == 0 {
             <~ half * half
         }
