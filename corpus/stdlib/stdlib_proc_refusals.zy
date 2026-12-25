@@ -1,0 +1,25 @@
+// Test: what std/proc refuses. Outside the program, a soft ##IO, a value; a
+// mistake of the program's, an error with its family.
+<# std/proc => p
+
+>> (p::start("no", "no-such-program-zy", []))$! ¶
+@ r:[p::write("x", "a"), p::read("x", 0), p::read_err("x", 0), p::close_input("x"), p::wait("x", 0), p::stop("x")] { >> r ¶ }
+
+p::start("eco", "cat", [])
+>> p::start("eco", "cat", []) ¶
+p::close_input("eco")
+p::wait("eco", 5000)
+>> p::start("eco", "cat", []) ¶
+>> p::write("eco", "a") ¶
+>> p::close_input("eco") ¶
+>> p::read("eco", 5000) ¶
+>> p::read_err("eco", 5000) ¶
+
+!? { p::read("eco", -1) } :! ##Range { >> _err ¶ }
+!? { p::wait("eco", -5) } :! ##Range { >> _err ¶ }
+!? { p::write("eco", "a€") } :! ##Range { >> _err ¶ }
+!? { p::start("y", "cat", "a") } :! ##Type { >> _err ¶ }
+!? { p::start("y", "cat", [1, 2]) } :! ##Type { >> _err ¶ }
+!? { p::write("eco", 1) } :! ##Type { >> _err ¶ }
+!? { p::read("eco", 1.5) } :! ##Type { >> _err ¶ }
+!? { p::stop(1) } :! ##Type { >> _err ¶ }

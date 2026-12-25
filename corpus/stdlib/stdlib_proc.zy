@@ -1,0 +1,67 @@
+// Test: std/proc — another program, started and talked to while it runs
+// (zymbol-design/PROCESSES.md, phase 1). A process is a name; a read waits at
+// most what it is told and gives "" when nothing came; what fails outside the
+// program is a soft ##IO. Every wait here is for something that comes: the
+// limits are only how long a broken run would take.
+<# std/proc => p
+<# std/text => tx
+
+// A conversation: `cat` gives back what it is told
+>> "start " (p::start("eco", "cat", []) == ##_) ¶
+>> "nothing yet [" p::read("eco", 0) "]" ¶
+@ palabra:["ñandú", "こんにちは", "fin"] {
+    p::write("eco", tx::utf8("{palabra}\n"))
+    b = ""
+    @ (b == "" || b[-1] <> '\n') { b = b p::read("eco", 5000) }
+    >> b$# " " tx::from_utf8(b)
+}
+>> "running " (p::wait("eco", 0) == ##_) ¶
+p::close_input("eco")
+>> "status " p::wait("eco", 5000) ¶
+p::stop("eco")
+
+// Its error output is a third stream, and its status a number
+p::start("sh", "sh", ["-c", "echo out; echo err >&2; exit 7"])
+>> "status " p::wait("sh", 5000) ¶
+>> p::read("sh", 5000) p::read_err("sh", 5000)
+p::stop("sh")
+
+// Each argument is one argument: no shell reads it
+p::start("arg", "printf", ["[%s]", "a b", "$HOME", "it's; echo no", ""])
+p::wait("arg", 5000)
+>> p::read("arg", 5000) ¶
+p::stop("arg")
+
+// Bytes, all of them, both ways
+todos = ""
+@ i:0..255 { todos = todos |i| }
+p::start("bytes", "cat", [])
+p::write("bytes", todos)
+p::close_input("bytes")
+p::wait("bytes", 5000)
+>> "bytes " (p::read("bytes", 5000) == todos) ¶
+p::stop("bytes")
+
+// More than a pipe holds, and nobody reads until the end: neither side stops
+p::start("grande", "cat", [])
+p::write("grande", 'x' $* 1000000)
+p::close_input("grande")
+>> "status " p::wait("grande", 20000) ¶
+largo = 0
+@ {
+    parte = p::read("grande", 5000)
+    ? parte$! { @! }
+    largo = largo + parte$#
+}
+>> "read " largo ¶
+p::stop("grande")
+
+// Ended by a signal: 128 and its number, as a shell says it
+p::start("fin", "sh", ["-c", "kill -TERM $$"])
+>> "status " p::wait("fin", 5000) ¶
+p::stop("fin")
+
+// Stopped by the program, and its name is free
+p::start("dormir", "sleep", ["60"])
+p::stop("dormir")
+>> "again " (p::start("dormir", "true", []) == ##_) ¶

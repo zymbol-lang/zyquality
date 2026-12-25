@@ -1,6 +1,6 @@
 ##Range(io::read_lines: position -1 is out of range: a position counts bytes from the start of the file, from 0)
 ##Range(io::read_lines: count 0 is out of range: read 1 line or more)
 ##Range(io::read_bytes_at: count -5 is out of range: read 1 byte or more)
-##_(io::read_lines: expected (String, Int, Int))
-##_(io::read_bytes_at: expected (String, Int, Int))
+##Type(io::read_lines: expected (String, Int, Int))
+##Type(io::read_bytes_at: expected (String, Int, Int))
 Runtime error: io::read_bytes_at: position -3 is out of range: a position counts bytes from the start of the file, from 0

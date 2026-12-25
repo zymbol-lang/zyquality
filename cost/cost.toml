@@ -666,3 +666,13 @@ what      = "taking a buffer's lines out of its tuple through a function, editin
 # temporary (`[(big, 1)]`) held the same tuple alive the same way, once.
 why       = "a stale second owner of the collection makes the first edit after each swap copy it whole"
 engines   = ["zytw", "zyvm", "zyjs", "zyjsvm"]
+
+[[case]]
+id        = "growth/talk-to-a-process"
+kind      = "growth-ratio"
+template  = "casos/leer_proceso.zy.in"
+n         = 40000
+factor    = 4
+max_ratio = 6.0
+engines   = ["zytw", "zyvm"]
+what      = "writing to a process of std/proc and reading what it says costs what is said, not what was said before"

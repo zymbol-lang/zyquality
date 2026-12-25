@@ -1,0 +1,11 @@
+// claim: `std/proc` (`start(name, cmd, args)` leaves
+// claim: another program running, `write(name, bytes)`, `read(name, ms)` gives what came within `ms`
+// claim: or `""`, `read_err`, `close_input`, `wait(name, ms)` its status or `##_`, `stop(name)` — the
+// claim: name is the handle, it ends with the program; not in the browser).
+<# std/proc => p
+p::start("c", "cat", [])
+>> "[" p::read("c", 0) "]" (p::wait("c", 0) == ##_) ¶     // → []#1
+p::write("c", "hola\n")
+p::close_input("c")
+>> p::wait("c", 5000) " " p::read("c", 5000)              // → 0 hola
+p::stop("c")

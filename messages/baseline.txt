@@ -461,7 +461,7 @@ zyjs	shared	no such file or directory (os error 2)
 zyjs	shared	only one '*rest' is allowed in a destructure pattern — two rests cannot be told apart: nothing says where the first ends
 zyjs	shared	out of memory: the browser's engine refused it (§)
 zyjs	shared	program stopped
-zyjs	shared	standard library module 'std/db' is not available in the web playground (requires odbc)
+zyjs	shared	standard library module '§' is not available in the web playground (§)
 zyjs	shared	standard library module '§' not found
 zyjs	shared	the cast '##'' does not exist: it was removed in v0.0.12 = help: a code becomes its character with |n|, and a character its code with #|c|
 zyjs	shared	this `#[…]` has no mixed types: every element is § = help: use `[…]` — `#[…]` is for declaring a mix that is deliberate

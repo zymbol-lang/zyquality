@@ -1,0 +1,13 @@
+<# std/proc => p
+p::start("c", "cat", [])
+k = 0
+@ _i:1..«N» {
+    p::write("c", "0123456789abcdef0123456789abcdef\n")
+}
+p::close_input("c")
+@ {
+    b = p::read("c", 20000)
+    ? b$! { @! }
+    k = k + b$#
+}
+>> k ¶

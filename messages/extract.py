@@ -145,10 +145,12 @@ def strip_test_modules(src):
     """
     out, i = [], 0
     while True:
-        j = src.find('#[cfg(test)]', i)
-        if j < 0:
+        # `#[cfg(all(test, unix))]` is the same block, for one platform.
+        m = re.compile(r'#\[cfg\((?:all\()?test\b').search(src, i)
+        if not m:
             out.append(src[i:])
             return ''.join(out)
+        j = m.start()
         out.append(src[i:j])
         k = src.find('{', j)
         if k < 0:
@@ -292,7 +294,11 @@ def main():
     SHARED = {'zymbol-lexer', 'zymbol-parser', 'zymbol-semantic',
               'zymbol-interpreter', 'zymbol-common', 'zymbol-ast',
               'zymbol-error', 'zymbol-span'}
+    # A module of `std/` the browser refuses to import has no message there.
+    NOT_IN_A_BROWSER = ('zymbol-common/src/proc.rs', 'stdlib/proc.rs')
     def crate_of(path):
+        if path.endswith(NOT_IN_A_BROWSER):
+            return path
         return path.split('crates/')[1].split('/')[0] if 'crates/' in path else path
     rows = set()
     n_shared = 0
