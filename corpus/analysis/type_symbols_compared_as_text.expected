@@ -1,0 +1,14 @@
+### an integer
+##. a decimal
+##" a text
+##' a character
+##? a truth value
+##] an array
+##[ a mixed array
+##) a tuple
+##( a dictionary
+##-> a lambda
+##() a function
+##_ nothing
+##IO an error
+#1 #1

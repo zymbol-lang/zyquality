@@ -1,0 +1,8 @@
+// @reject: the symbols `#?` answers with are text: `t == "##]"` (D-28 of
+// @reject: v0.0.13, IDEA-TET-007). Two of them end a bracket and two open one,
+// @reject: so none is free to be a literal; the refusal says how it is written.
+t = ([1, 2]#?)[1]
+?? t {
+    ##( => { >> "dictionary" ¶ }
+    _ => { >> "other" ¶ }
+}

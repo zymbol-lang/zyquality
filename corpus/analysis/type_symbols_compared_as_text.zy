@@ -1,0 +1,28 @@
+// What `#?` answers is a String, and it is compared as one: `t == "##]"`, or an
+// arm of `??`. Written bare, `t == ##]` is refused, and the refusal says this
+// (D-28 of v0.0.13; IDEA-TET-007). `##_` is the only one that is also a value.
+kind(v) { <~ (v#?)[1] }
+name(v) {
+    <~ ?? kind(v) {
+        "###" => "an integer"
+        "##." => "a decimal"
+        "##\"" => "a text"
+        "##'" => "a character"
+        "##?" => "a truth value"
+        "##]" => "an array"
+        "##[" => "a mixed array"
+        "##)" => "a tuple"
+        "##(" => "a dictionary"
+        "##->" => "a lambda"
+        "##()" => "a function"
+        "##_" => "nothing"
+        _ => "an error"
+    }
+}
+f(x) { <~ x }
+g = f
+h = x -> x
+@ v:#[1, 1.5, "a", 'a', #1, [1], #[1, "a"], (1, 2), #(a: 1), h, g, ##_, ##IO("no")] {
+    >> kind(v) " " name(v) ¶
+}
+>> (kind([1]) == "##]") " " (kind([1]) <> "##(") ¶
