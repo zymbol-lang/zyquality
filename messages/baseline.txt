@@ -405,6 +405,7 @@ rust	shared	the `°` marker is for initialization in assignments, not for readin
 rust	shared	the cast '##'' does not exist: it was removed in v0.0.12
 rust	shared	the enclosing loops have no labels — write '@:§ §' on the one you mean to target
 rust	shared	the item must be exported by the imported module
+rust	shared	the redirection's address is malformed: §
 rust	shared	this `#[…]` has no mixed types: every element is §
 rust	shared	transaction already active (use savepoints to nest)
 rust	shared	try blocks start with !?§
