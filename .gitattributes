@@ -1,0 +1,5 @@
+# Every byte here is part of a test: a program, what it prints, what it is given
+# to read. Git for Windows checks text out with CRLF unless it is told not to, and
+# then no golden matches: found on 2026-12-26, the first time zyq ran there.
+# Three goldens of tui/ hold a CRLF of their own, so this is not `eol=lf`.
+* -text
