@@ -5,6 +5,7 @@ the rest run their own language and exist to be an oracle — a source of truth
 that does not depend on any Zymbol implementation being right.
 """
 
+import functools
 import os
 import random
 import shutil
@@ -308,6 +309,13 @@ def _absolute(file: str) -> str:
     return file if os.path.isabs(file) else concat(os.getcwd(), file)
 
 
+@functools.lru_cache(maxsize=None)
+def _tool(name: str) -> str:
+    # By its path: Windows looks in System32 before PATH, and the `timeout` there
+    # is another program.
+    return shutil.which(name) or name
+
+
 def _start(argv, timeout, box, stdin_file, merge):
     """Start one engine with its streams in files.  [merge] sends stderr to the
     same descriptor as stdout, which is what a shell `2>&1` does.  Golden files
@@ -322,7 +330,7 @@ def _start(argv, timeout, box, stdin_file, merge):
     the two pipes no longer know who wrote first."""
     fd_out, out_f = tempfile.mkstemp(prefix="zyq", suffix=".out")
     fd_err, err_f = tempfile.mkstemp(prefix="zyq", suffix=".err")
-    full = ["timeout", str(timeout), "env", "-C", box] + argv
+    full = [_tool("timeout"), str(timeout), _tool("env"), "-C", box] + argv
     fin = open(stdin_file if stdin_file and os.path.exists(stdin_file) else os.devnull, "rb")
     try:
         # Sharing the descriptor is what makes the interleaving real: both
