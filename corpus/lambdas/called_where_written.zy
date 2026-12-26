@@ -1,0 +1,32 @@
+// A lambda in parentheses is called where it is written, in every place an
+// expression goes and not only in `>>` (ZYJS-082).
+
+r = (b -> b + 1)(5)
+>> "assigned     " r ¶
+
+s = 1 + (b -> b + 1)(5) * 2
+>> "in a sum     " s ¶
+
+t = [(b -> b + 1)(5), 2]
+>> "in a list    " t ¶
+
+f(a) { <~ (b -> a + b)(a) }
+>> "returned     " f(1) ¶
+
+g(a) { <~ "n=" (b -> b + 1)(a) }
+>> "joined       " g(5) ¶
+
+u = (b -> c -> b + c)(5)(2)
+>> "twice        " u ¶
+
+v = ((p, q) -> p + q)(2, 3)
+>> "two values   " v ¶
+
+w = (b -> { <~ b * 2 })(4)
+>> "with a block " w ¶
+
+? (b -> b > 3)(4) { >> "in a ?" ¶ }
+
+// Written and not called, it is still a lambda.
+k = (b -> b + 1)
+>> "called later " k(1) ¶
