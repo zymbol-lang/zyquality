@@ -79,6 +79,13 @@ reason = "std/db is ODBC; a browser has no equivalent"
 # and std/web (WEB_SERVICES.md) is asked over the network.
 # The browser engines refuse the import, as they do std/db, and say why.
 
+# Its tag is for Windows, which has no signals: `--without SIGNAL` there.
+[[rule]]
+match = "stdlib/stdlib_proc_signal.zy"
+engines = ["zyjs", "zyjsvm"]
+tag = "SIGNAL"
+reason = "std/proc starts another program; a browser cannot"
+
 [[rule]]
 match = "stdlib/stdlib_proc*.zy"
 engines = ["zyjs", "zyjsvm"]

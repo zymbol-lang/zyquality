@@ -56,11 +56,6 @@ largo = 0
 >> "read " largo ¶
 p::stop("grande")
 
-// Ended by a signal: 128 and its number, as a shell says it
-p::start("fin", "sh", ["-c", "kill -TERM $$"])
->> "status " p::wait("fin", 5000) ¶
-p::stop("fin")
-
 // Stopped by the program, and its name is free
 p::start("dormir", "sleep", ["60"])
 p::stop("dormir")

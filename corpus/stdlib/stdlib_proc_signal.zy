@@ -1,0 +1,10 @@
+// Test: std/proc — the status of a process that a signal ended is 128 and its
+// number, as a shell says it. In a file of its own because Windows has no
+// signals: there the `sh` of Git ends with a number it made up, 3840.
+<# std/proc => p
+
+@ señal:["TERM", "INT", "KILL"] {
+    p::start("fin", "sh", ["-c", "kill -{señal} $$"])
+    >> señal " " p::wait("fin", 5000) ¶
+    p::stop("fin")
+}
