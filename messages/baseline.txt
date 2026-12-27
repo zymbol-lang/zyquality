@@ -46,7 +46,6 @@ rust	rust-only	circular dependency detected: §
 rust	rust-only	closing */ must keep relative offset from /*. formatted: §
 rust	rust-only	code action requested at §
 rust	rust-only	collection update on non-index expr
-rust	rust-only	comment count changed: source has § comments, formatted output has § (file left unchanged)
 rust	rust-only	completion requested at §
 rust	rust-only	contains </ /> and is reachable from another [[script]] whose directory differs (§ vs §); only the first entry's resolution was packaged
 rust	rust-only	continuation must keep relative offset from /*. formatted: §
