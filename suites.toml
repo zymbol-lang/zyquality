@@ -25,6 +25,7 @@
 #                                         runner — without it the shell answers
 #                                         127 and a missing clone reads as a
 #                                         broken formatter
+#              go                         the sibling GO/ checkout
 #              node                       a program on PATH
 #              web                        the sibling web/ checkout (ZYQ_WEB_DIR)
 #   gate     true  = a failure makes `zyq suite` red
@@ -63,6 +64,13 @@ id = "tui"
 cmd = ["bash", "tui/run.sh"]
 desc = "key input and raw mode through a real pty: engines against each other, and against a golden where one is recorded"
 needs = ["zymbol", "python3", "tty"]
+gate = true
+
+[[suite]]
+id = "gonet"
+cmd = ["python3", "../GO/試験/通信対局試験.py"]
+desc = "zy-GO over the network: two real ends play one game through std/web and std/net, and the host refuses what it has to"
+needs = ["zymbol", "python3", "tty", "go"]
 gate = true
 
 [[suite]]
