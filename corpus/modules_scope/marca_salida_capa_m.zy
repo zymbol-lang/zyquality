@@ -1,0 +1,7 @@
+# marca_salida_capa_m {
+    #> {
+        b::sube => increase
+        b::suma
+    }
+    <# ./marca_salida_base_m => b
+}

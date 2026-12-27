@@ -1,0 +1,14 @@
+// GLB-180: the mark `<~` of an output argument, on a function that comes through a
+// layer that re-exports it, with its name or with another, and through two.
+// The Rust engines refused the mark: "the function does not declare it".
+<# ./marca_salida_capa_m => c
+<# ./marca_salida_capa_dos_m => d
+
+x = 1
+c::increase(x<~)
+>> x ¶              // → 2
+d::augmenter(x<~)
+>> x ¶              // → 3
+t = 0
+c::suma(x, 4, t<~)
+>> t ¶              // → 7

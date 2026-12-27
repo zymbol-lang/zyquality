@@ -1,0 +1,4 @@
+# marca_salida_capa_dos_m {
+    #> { c::increase => augmenter }
+    <# ./marca_salida_capa_m => c
+}

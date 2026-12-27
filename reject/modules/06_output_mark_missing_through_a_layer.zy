@@ -1,0 +1,8 @@
+// @reject: an output argument is marked `<~` where the function is called
+// @reject: (REFERENCE.md L36), and a layer that re-exports the function changes
+// @reject: nothing: the signature is the one of the module it comes from. Every
+// @reject: engine let it pass without the mark until v0.0.13 (GLB-180).
+<# ../../corpus/modules_scope/marca_salida_capa_m => c
+x = 1
+c::increase(x)
+>> x ¶

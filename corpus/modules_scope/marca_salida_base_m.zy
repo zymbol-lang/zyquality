@@ -1,0 +1,6 @@
+# marca_salida_base_m {
+    #> { sube, suma }
+    sube(n<~) { n = n + 1 }
+
+    suma(a, b, total<~) { total = a + b }
+}

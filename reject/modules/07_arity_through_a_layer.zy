@@ -1,0 +1,7 @@
+// @reject: the count of arguments is checked through a layer that re-exports the
+// @reject: function under another name. The browser engines checked nothing of
+// @reject: such a function until v0.0.13 (GLB-180).
+<# ../../corpus/modules_scope/marca_salida_capa_m => c
+x = 1
+c::increase(x<~, 2)
+>> x ¶
