@@ -74,6 +74,13 @@ needs = ["zymbol", "python3", "tty", "go"]
 gate = true
 
 [[suite]]
+id = "snakestart"
+cmd = ["python3", "../serpiente/pruebas/inicio.py"]
+desc = "Serpiente's screens walked with a person's keys: from the first one to each mode and back, and nothing drawn outside the smallest terminal it promises"
+needs = ["zymbol", "python3", "tty", "serpiente"]
+gate = true
+
+[[suite]]
 id = "snakenet"
 cmd = ["python3", "../serpiente/pruebas/red.py"]
 desc = "Serpiente's arena over the network: both ends tell the same game, each end cut half way, what the host refuses, and a host that lies"
