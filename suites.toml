@@ -74,6 +74,13 @@ needs = ["zymbol", "python3", "tty", "go"]
 gate = true
 
 [[suite]]
+id = "snakenet"
+cmd = ["python3", "../serpiente/pruebas/red.py"]
+desc = "Serpiente's arena over the network: both ends tell the same game, each end cut half way, what the host refuses, and a host that lies"
+needs = ["zymbol", "python3", "tty", "serpiente"]
+gate = true
+
+[[suite]]
 id = "guide"
 cmd = ["python3", "docs/guide_verify.py"]
 desc = "every annotated example in the interpreter's GUIDE.md still produces what it claims"

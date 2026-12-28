@@ -96,6 +96,8 @@ def missing(root: str, need: str):
         return None if os.path.exists(concat(root, "../ZyDDT/bin/zyddt")) else "the ZyDDT/ checkout"
     if need == "go":
         return None if os.path.exists(concat(root, "../GO/net.zy")) else "the GO/ checkout"
+    if need == "serpiente":
+        return None if os.path.exists(concat(root, "../serpiente/red.zy")) else "the serpiente/ checkout"
     if need == "aprende_zymbol":
         return (None if os.path.exists(concat(root, "../aprende_zymbol/index.html"))
                 else "the aprende_zymbol/ checkout")
