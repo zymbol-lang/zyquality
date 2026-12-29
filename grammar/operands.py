@@ -235,6 +235,12 @@ def program(form, two):
     return "\n".join(out) + "\n"
 
 
+def power(text):
+    """A Float power to 12 digits. The last is the mathematics library's: 2.5 ^ 2.5
+    ends in 6 with glibc and with Node 24, and in 5 with Node 22."""
+    return re.sub(r"-?\d+\.\d{12,}", lambda m: f"{float(m[0]):.12g}", text)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", default="")
@@ -268,7 +274,8 @@ def main():
             for k in keys:
                 groups = collections.defaultdict(list)
                 for e in engines:
-                    groups[table[e].get(k, "(nothing)")].append(e)
+                    a = table[e].get(k, "(nothing)")
+                    groups[power(a) if form == "v ^ w" else a].append(e)
                 if len(groups) > 1:
                     bad.append((k, groups))
             if bad:
