@@ -1,0 +1,8 @@
+// A text that spells an integer past the range stays the text, however many
+// digits it has: 400 of them became an infinite Float in one engine (ZYJS-085).
+// With a point or an exponent it is a Float, and may be infinite.
+long = '9'$* 400
+@ s:["12", "9223372036854775808", long, "-{long}", "{long}.5", "1e400", "-1e400", "1e-400"] {
+    m = (#|s|)#?
+    >> m[1] " " m[2] ¶
+}

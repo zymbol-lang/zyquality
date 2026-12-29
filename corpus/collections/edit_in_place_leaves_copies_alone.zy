@@ -1,0 +1,80 @@
+// An edit works on the collection where it is when nothing else holds it, and
+// on a copy when something does. Which of the two is a matter of cost and must
+// never show: every name below keeps what it was given (ZYVM-036, ZYVM-038,
+// ZYTW-020, ZYJS-083).
+
+last(l) { <~ l[-1] }
+grow(l) {
+    l$+ 0
+    <~ l
+}
+
+// ── An element read out of a list, and the list edited after ──
+d = #(n: 0, a: [1, 2], rows: [[1], [2, 3]], t: "té")
+d.a$+ 3
+kept = d.a
+d.a$+ 4
+d.a[1]$~ 9
+>> kept " " d.a ¶
+d.rows[1]$+ 7
+row = d.rows[1]
+d.rows[1]$+ 8
+d.rows[1>1]$~ 0
+row$+ 5
+>> row " " d.rows ¶
+d.rows$+ d.rows[1]
+d.rows[-1]$+ 6
+d.rows[1]$- 7
+>> d.rows ¶
+
+// ── The dictionary itself, given another name ──
+e = d
+d.n$~ d.n + 1
+d.a$-[1]
+d["new"]$~ d.a
+d.a$+ 1
+>> e.n " " e.a " " (e$? "new") " " d.n " " d.a " " d.new ¶
+d$- "new"
+e["other"]$~ 1
+>> (d$? "new") " " (d$? "other") " " (e$? "other") " " (d$#) " " (e$#) ¶
+
+// ── Read, called with, compared, and grown in the same breath ──
+x = [1]
+y = []
+z = []
+@ _i:1..3 {
+    y = x
+    x$+ (x[-1] + last(x))
+    z = grow(x)
+    ? x == y { >> "never" ¶ }
+}
+>> x " " y " " z ¶
+f = () -> x
+x$+ 100
+>> f() " " x ¶
+
+// ── A value refused half way leaves the element where it was ──
+!? { d.a$+[99] 1 } :! ##Index { >> d.a ¶ }
+!? { d.a[50]$~ 1 } :! ##Index { >> d.a ¶ }
+!? { d.rows[1>9]$~ 1 } :! ##Index { >> d.rows ¶ }
+!? { d.t[9]$~ 'x' } :! ##Index { >> d.t ¶ }
+
+// ── Several appends are done in order, or not at all ──
+s = "a"
+was = s
+s = s$+ "b"$+ 'c'$+ (s)
+>> was " " s ¶
+x = x$+ (x$#)$+ (x$#)
+>> x ¶
+
+// ── A text by characters, whatever each one takes ──
+u = "aé😀z"
+v = u
+u$-[1]
+u$+[2] "ñ"
+u[-1]$~ '😀'
+u$-[1]
+w = "{u}!"
+u = "{u}?"
+d.t$++ u 1
+>> v " " u " " u$# " " w " " d.t " " d.t$# ¶

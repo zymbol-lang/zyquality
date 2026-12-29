@@ -236,6 +236,18 @@ needs = ["zymbol", "python3", "zyddt"]
 gate = true
 
 [[suite]]
+id = "complexity"
+cmd = ["./cost/sweep.py", "--counted"]
+desc = "every way to grow, edit and read a value × every place it can live: nothing copies it whole on every turn"
+needs = ["zymbol", "python3"]
+# `cost` below holds the cases somebody thought of. This writes the product, and
+# writing it (2026-12-29) turned up eight quadratic forms with that suite
+# green. The counts only: they are exact, and a loaded runner changes nothing.
+# `./cost/sweep.py` by hand adds the clock, which sees a scan too, and the
+# browser's engines.
+gate = true
+
+[[suite]]
 id = "cost"
 cmd = ["./cost/run.py"]
 desc = "the cost gate: auto-free measured against a control, and complexity measured against itself"

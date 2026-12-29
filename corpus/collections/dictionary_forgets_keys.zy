@@ -1,0 +1,23 @@
+// Keys leave from anywhere and new ones arrive: those that stay keep their order,
+// each is still found under its own name, and `e` keeps what it was given.
+d = #()
+e = #()
+n = 0
+z = 7
+@ i:1..60 {
+    d["k{i}"]$~ i
+    z = (z * 1103515 + 12345) % 2147483647
+    j = z % i + 1
+    k = "k{j}"
+    ? d$? k { d$-[k] }
+    z = (z * 1103515 + 12345) % 2147483647
+    j = z % i + 1
+    k = "k{j}"
+    ? d$? k { n = n + d[k] }
+    ? i % 20 == 0 { e = d }
+    ? i % 7 == 0 { d[k]$~ (0 - i) }
+}
+>> d ¶
+>> e ¶
+>> n " " (d$#) ¶
+@ (k, v):d { ? d[k] <> v { >> "wrong" ¶ } }

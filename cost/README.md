@@ -98,10 +98,31 @@ the verdict. Nothing is lowered: the floor is the same, and where nothing counts
 instrument there is, and an unreachable floor is still `NO VERDICT`. The `GREEN`
 line says how many readings were set aside this way.
 
+## `sweep.py` — the cases nobody thought of
+
+`cost.toml` holds a case for each defect somebody met. `s = s x` had one and
+`s = s$++ x`, the same append, did not, and copied the text for ten weeks. So
+`sweep.py` writes the product instead: each way to grow, edit and read a value ×
+each place it can live × each engine, and asks whether four times the size is
+four times the work.
+
+`--counted` is the suite `complexity` of the gate: twenty seconds, only the two
+engines that count, exact on any machine. Without it the clock is asked too, in
+the four engines: it also sees a scan, and takes some minutes on a quiet machine.
+`KNOWN` says which cells stay quadratic and why; most are the value model, and
+Python pays the same. A new operator, or a new place for a value, is a line there.
+
+The clock proves itself first: if a loop inside a loop does not read as quadratic,
+the answer is `NO VERDICT`. The first version said that the browser's engines had
+nothing, and it was measuring how Node starts.
+
 ## What is open
 
-One finding, declared as `KNOWN` since 2026-10-12: `ZYVM-022` (`autofree/call-result`, 1.8 under the VM — what a
-call returns and the caller uses once stays in its temporary register until something reuses it). Before it,
+`GLB-183` (`growth/forget-the-oldest-key`), since 2026-12-29, in the two Rust engines: removing a key of a
+dictionary moves every key after it.
+
+Before it, `ZYVM-022` (`autofree/call-result`, 1.8 under the VM: what a call returned and the caller used once
+stayed in its temporary register), declared on 2026-10-12 and fixed on 2026-10-19. And before that,
 nothing since 2026-10-10: `ZYTW-010` (`growth/module-call-that-writes-one-cell`, 13.8 under the tree-walker)
 and `ZYVM-010` (`call/frame-as-large-as-every-temporary`, 2.76 under the VM) were declared here as `KNOWN` and
 fixed that day; both cases are plain `PASS` now, and a ratio that climbs back is a regression.
