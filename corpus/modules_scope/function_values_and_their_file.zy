@@ -1,0 +1,29 @@
+// A name in the body of a function means what it means where the function is
+// WRITTEN, whoever calls it and whatever it is called through (MEM-2, MEM-4).
+//
+// The tree-walker kept the functions of the file that was running: a `double`
+// handed to a module that has its own called THAT one, 1004 for 8 with no error,
+// and a lambda that left its module did not find the module's functions
+// (ZYTW-024). It and the browser's worked on a copy of the module's state when
+// the function was called through a value (GLB-201).
+<# ./function_values_and_their_file_m => m
+
+STEP := 50
+double(x) { <~ x * 2 }
+through(x) { <~ double(x) + STEP }
+
+// ── a function of this file, called by the module ───────────────────────────
+>> m::apply(through, 4) " " m::over(through) ¶
+>> m::apply(x -> double(x), 4) " " m::over(x -> double(x) + STEP) ¶
+
+// ── a function of the module, called here ───────────────────────────────────
+less = m::hand_less()
+>> less(100) " " ([100, 200]$> less) " " (100 |> less) ¶
+l = m::hand_lambda()
+>> l(100) ¶
+
+// ── and the state it writes is the module's ─────────────────────────────────
+s = m::hand_step()
+>> s(10) " " s(20) " " ([1, 2, 3]$> s) ¶
+>> m::steps() ¶
+>> m::apply(m::hand_step(), 5) " " m::steps() ¶

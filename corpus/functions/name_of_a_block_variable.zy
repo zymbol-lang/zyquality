@@ -1,0 +1,42 @@
+// A block may call its own variable what the file calls a function, and after
+// the block the name is the function again. The browser's tree-walker lost the
+// function there: `'r' is not a function` (GLB-198).
+
+r(a) { <~ a * 10 }
+
+@ r:1..2 { >> r " " }
+>> r(3) ¶
+
+@ r:["a", "b"] { >> r " " }
+>> r(4) ¶
+
+@ 2 {
+    r = 7
+    >> r " "
+}
+>> r(5) ¶
+
+!? {
+    r = 1 % 0
+    >> r
+} :! {
+    r = "caught"
+    >> r " "
+}
+>> r(6) ¶
+
+@ (r, s):#(k: 1) { >> r s " " }
+>> r(7) ¶
+
+// Each turn starts with the function.
+@ i:1..2 {
+    r = r(i)
+    >> r " "
+}
+>> r(8) ¶
+
+inside(n) {
+    @ r:1..n { >> r " " }
+    <~ r(9)
+}
+>> inside(1 + 1) ¶

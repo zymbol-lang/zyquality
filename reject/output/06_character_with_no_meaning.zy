@@ -1,0 +1,4 @@
+// @reject: `$` is half of an operation and nothing alone. The browser's lexer
+// @reject: threw away the characters it did not know, so `3 $ 4` was `3 4`
+// @reject: there and printed 34 (ZYJS-098).
+>> 3 $ 4 ¶

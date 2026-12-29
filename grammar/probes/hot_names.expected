@@ -1,0 +1,686 @@
+6
+exit 0
+---
+[5, 6]
+exit 0
+---
+5
+exit 0
+---
+10
+exit 0
+---
+si
+exit 0
+---
+si
+exit 0
+---
+error: undefined variable 's'
+  --> FILE:1:20
+  = help: variables must be defined before use
+error: undefined variable 't'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+6
+exit 0
+---
+6
+exit 0
+---
+error: '°name' is only valid as an assignment target
+  --> FILE:1:21
+  = help: use '°x += n' to anchor accumulation above the nearest loop
+exit 1
+---
+[1, 2, 3]
+exit 0
+---
+error: undefined variable 'x'
+  --> FILE:1:10
+  = help: variables must be defined before use
+exit 1
+---
+x#032.6
+x#0
+x3
+x0xFF
+[x2.6]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: arithmetic operation on non-numeric type: String
+  --> FILE:1:5
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:1
+exit 1
+---
+a
+exit 0
+---
+a1
+exit 0
+---
+Runtime error: 'n' is not a function
+  --> FILE:2
+exit 1
+---
+a2
+exit 0
+---
+Runtime error: 'x' is not a function
+  --> FILE:1
+exit 1
+---
+Runtime error: expression is not callable
+  --> FILE:1
+exit 1
+---
+a
+exit 0
+---
+warning: arithmetic operation on non-numeric type: String
+  --> FILE:1:11
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:1
+exit 1
+---
+g
+exit 0
+---
+warning: unused variable 'c'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: array element 2 has type (Any, Any) -> Any, but expected Int (same as first element)
+  --> FILE:1:9
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+error: expected ')' to close the dictionary
+  --> FILE:1:22
+  = help: a dictionary is written #(key: value, key2: value2)
+exit 1
+---
+[1]
+exit 0
+---
+(##_, 0, ())
+warning: unused variable 'i'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 1, 2, 2, 3, 3]
+exit 0
+---
+[1, 1, 2, 2, 3, 3]
+exit 0
+---
+a1a2a3
+exit 0
+---
+a1a2a3
+exit 0
+---
+6
+exit 0
+---
+10
+exit 0
+---
+1
+2
+3
+warning: unused variable 'x'
+  --> FILE:1:23
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'k'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+6
+12
+warning: unused variable 'k'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+1
+1
+warning: unused variable 'i'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: '°name' is only valid as an assignment target
+  --> FILE:1:12
+  = help: use '°x += n' to anchor accumulation above the nearest loop
+exit 1
+---
+[1]
+[1, 2]
+[1, 2, 3]
+exit 0
+---
+[1, 2, 3]
+exit 0
+---
+1
+12
+123
+exit 0
+---
+6
+exit 0
+---
+2
+exit 0
+---
+5
+10
+warning: 'x°' is already defined — `°` initializer is redundant; remove it
+  --> FILE:3:1
+  = help: use `°` only on the first assignment to auto-initialize
+exit 0
+---
+error: ambiguous hot-definition markers on 't': use either '°t' (anchors above loop) or 't°' (anchors at loop), not both
+  --> FILE:1:16
+  = help: remove one of the two '°' markers
+exit 1
+---
+1
+2
+3
+exit 0
+---
+Runtime error: string index out of bounds: index 1 for string of length 0
+  --> FILE:1
+exit 1
+---
+6
+exit 0
+---
+4
+exit 0
+---
+warning: unused variable 'k'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'i'
+  --> FILE:1:12
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'j'
+  --> FILE:1:23
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x'
+  --> FILE:1:51
+  = help: variables must be defined before use
+exit 1
+---
+3
+warning: unused variable 'i'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+6
+warning: unused variable 'x'
+  --> FILE:1:12
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+warning: unused variable 'x'
+  --> FILE:1:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+warning: unused variable 'x'
+  --> FILE:1:6
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+warning: unused variable 'x'
+  --> FILE:1:15
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1 1 1
+warning: unused variable 'k'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+6 12
+warning: unused variable 'k'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'x'
+  --> FILE:1:23
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'k'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+15
+exit 0
+---
+15
+exit 0
+---
+warning: '°x' is already defined — `°` initializer is redundant; remove it
+  --> FILE:1:21
+  = help: use `°` only on the first assignment to auto-initialize
+warning: 'x' is read after '\ x' destroyed it (line 1)
+  --> FILE:1:21
+  = help: this read fails when it runs — move the destruction after it, or remove it
+Runtime error: use after destruction: variable 'x' was destroyed after its last use
+  --> FILE:1
+exit 1
+---
+warning: '°x' is already defined — `°` initializer is redundant; remove it
+  --> FILE:3:1
+  = help: use `°` only on the first assignment to auto-initialize
+warning: 'x' is read after '\ x' destroyed it (line 2)
+  --> FILE:3:1
+  = help: this read fails when it runs — move the destruction after it, or remove it
+Runtime error: use after destruction: variable 'x' was destroyed after its last use
+  --> FILE:3
+exit 1
+---
+warning: '°x' is already defined — `°` initializer is redundant; remove it
+  --> FILE:2:1
+  = help: use `°` only on the first assignment to auto-initialize
+Runtime error: use after destruction: variable 'x' was destroyed after its last use
+  --> FILE:1
+exit 1
+---
+51 3 6
+exit 0
+---
+7 7 7
+exit 0
+---
+2 5 5
+exit 0
+---
+1
+exit 0
+---
+a
+Runtime error: 'x' is undefined — did you mean 'x°' (hot definition)?
+  --> FILE:3
+exit 1
+---
+a
+Runtime error: 'x' is undefined — did you mean 'x°' (hot definition)?
+  --> FILE:3
+exit 1
+---
+error: '°name' is only valid as an assignment target
+  --> FILE:1:22
+  = help: use '°x += n' to anchor accumulation above the nearest loop
+exit 1
+---
+3
+6
+exit 0
+---
+1
+3
+exit 0
+---
+(##_, 0, ())(##_, 0, ())
+warning: unused variable 'i'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'i'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x'
+  --> FILE:1:16
+  = help: variables must be defined before use
+exit 1
+---
+1 2 1 0
+exit 0
+---
+2 1
+exit 0
+---
+1 5
+exit 0
+---
+error: expected expression, found '+='
+  --> FILE:2:22
+exit 1
+---
+1 3 fin
+exit 0
+---
+fin
+warning: unused variable 'n'
+  --> FILE:1:12
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+fin
+warning: unused variable 'n'
+  --> FILE:1:12
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+fin
+warning: unused variable 'total'
+  --> FILE:1:12
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1 5
+exit 0
+---
+3 1
+exit 0
+---
+4 1
+warning: '°x' is already defined — `°` initializer is redundant; remove it
+  --> FILE:2:12
+  = help: use `°` only on the first assignment to auto-initialize
+exit 0
+---
+7
+exit 0
+---
+7
+warning: unused variable 'x'
+  --> FILE:1:33
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: unexpected token: ','
+  --> FILE:1:6
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected expression, found '+='
+  --> FILE:2:4
+exit 1
+---
+error: expected expression, found '+='
+  --> FILE:2:4
+exit 1
+---
+error: unexpected token: '_'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+12
+exit 0
+---
+1
+exit 0
+---
+warning: unused variable '°'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: this statement does nothing: '°5' is read and discarded
+  --> FILE:1:1
+  = help: remove it, or use it — `>> name ¶` to print it
+error: undefined variable '°5'
+  --> FILE:1:1
+  = help: variables must be defined before use
+exit 1
+---
+error: unexpected token: '_'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+exit 0
+---
+12
+exit 0
+---
+error: expected parameter name
+  --> FILE:1:3
+  = help: parameters must be identifiers
+exit 1
+---
+error: expected parameter name
+  --> FILE:1:3
+  = help: parameters must be identifiers
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:1:5
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:1:5
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: unexpected token: ':='
+  --> FILE:1:4
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: '°name' is only valid as an assignment target
+  --> FILE:1:1
+  = help: use '°x += n' to anchor accumulation above the nearest loop
+exit 1
+---
+error: expected identifier, '*rest', or '_' in array destructure
+  --> FILE:1:2
+exit 1
+---
+error: expected variable name after \
+  --> FILE:1:3
+  = help: syntax: \variable to explicitly destroy a variable
+exit 1
+---
+error: expected variable name in input statement
+  --> FILE:1:4
+  = help: input syntax: << var  |  << #|var|  |  << "prompt" var  |  << ##.(5,2) "prompt" var
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:1
+  = help: variables must be defined before use
+exit 1
+---
+12
+exit 0
+---
+error: expected expression, found '+='
+  --> FILE:1:18
+exit 1
+---
+error: cannot access underscore variable '_k' from inner scope
+  --> FILE:1:27
+  = '_k' was declared at 1:7
+  = help: underscore variables are strictly local to their declaration block: '_k' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+12
+exit 0
+---
+24
+exit 0
+---
+error: cannot access underscore variable '_k' from inner scope
+  --> FILE:1:24
+  = '_k' was declared at 1:7
+  = help: underscore variables are strictly local to their declaration block: '_k' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:5
+error: undefined variable 'x'
+  --> FILE:1:8
+  = help: variables must be defined before use
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:5
+error: undefined variable 'x'
+  --> FILE:1:8
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'e'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+exit 1
+---
+Runtime error: round expressions only work with numbers or numeric strings, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: truncate expressions only work with numbers or numeric strings, got (Int, Int)
+  --> FILE:3
+exit 1
+---
+Runtime error: format expressions only work with numbers, got (Int, Int)
+  --> FILE:3
+exit 1
+---
+Runtime error: format expressions only work with numbers, got (Int, Int)
+  --> FILE:3
+exit 1
+---
+Runtime error: cannot convert string 'a' to number for rounding
+  --> FILE:2
+exit 1
+---
+Runtime error: decimal count must be a whole number, got String
+  --> FILE:2
+exit 1
+---
+Runtime error: decimal count must not be negative, got -1
+  --> FILE:2
+exit 1
+---
+Runtime error: decimal count must be a whole number, got Float
+  --> FILE:2
+exit 1
+---
+1 ##Div(modulo by zero)
+exit 0
+---
+8 ##Div(modulo by zero)
+exit 0
+---
+in ##Index(array index out of bounds: index 9 for array of length 2)
+exit 0
+---
+3 ##Index(array index out of bounds: index 9 for array of length 2)
+4 ##Div(modulo by zero)
+5 ##Index(array index out of bounds: index 9 for array of length 2)
+exit 0
+---
+error: undefined variable 'nope'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:5
+error: undefined variable 'nope'
+  --> FILE:1:8
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:11
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:9
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:9
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'i'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x'
+  --> FILE:1:10
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:3
+  = help: variables must be defined before use
+error: undefined variable 'x'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1

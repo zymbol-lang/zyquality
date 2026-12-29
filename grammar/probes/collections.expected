@@ -1,0 +1,1049 @@
+exit 0
+---
+exit 0
+---
+exit 0
+---
+exit 0
+---
+exit 0
+---
+exit 0
+---
+(1)||
+exit 0
+---
+2
+exit 0
+---
+2
+exit 0
+---
+[1]
+warning: this statement does nothing: `$#` builds a value and it is discarded
+  --> FILE:2:1
+  = help: remove it, or use the result — assign it, print it, or pass it on
+exit 0
+---
+[7, 1, 9]
+exit 0
+---
+error: cannot insert [Int] to [Int]: type mismatch
+  --> FILE:2:12
+  = help: expected element of type Int
+exit 1
+---
+error: cannot append Int to [[Int]]: type mismatch
+  --> FILE:2:20
+  = help: expected element of type [Int]
+exit 1
+---
+Runtime error: $~~ requires a string, got [Int]
+  --> FILE:2
+exit 1
+---
+warning: unary + on non-numeric type: String
+  --> FILE:2:6
+Runtime error: unary plus requires numeric operand, got String
+  --> FILE:2
+exit 1
+---
+warning: unary - on non-numeric type: String
+  --> FILE:2:6
+Runtime error: negation requires numeric operand, got String
+  --> FILE:2
+exit 1
+---
+error: argument 1 has type String, but function 'f' expects Number
+  --> FILE:2:6
+exit 1
+---
+error: argument 1 has type [Int], but function 'f' expects Number
+  --> FILE:2:6
+exit 1
+---
+1.52
+exit 0
+---
+error: argument 1 has type Char, but function 'f' expects Number
+  --> FILE:2:6
+exit 1
+---
+Runtime error: logical NOT requires boolean operand, got Int
+  --> FILE:6
+exit 1
+---
+Runtime error: negation requires numeric operand, got String
+  --> FILE:6
+exit 1
+---
+Runtime error: cannot get length of Int - only arrays, tuples, and strings have length
+  --> FILE:6
+exit 1
+---
+Runtime error: logical OR requires boolean operands, got Int
+  --> FILE:4
+exit 1
+---
+Runtime error: arithmetic requires numeric operands: Int, Array
+  --> FILE:3
+exit 1
+---
+Runtime error: cannot compare values with operator '>': Int and Array
+  --> FILE:3
+exit 1
+---
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:7
+Runtime error: unary plus requires numeric operand, got String
+  --> FILE:2
+exit 1
+---
+0111(##", 4, 0111)
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:7
+exit 0
+---
+error: unexpected '=': 'k' was read as part of the expression before it
+  --> FILE:2:18
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+0
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:16
+Runtime error: unary plus requires numeric operand, got String
+  --> FILE:2
+exit 1
+---
+0
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:16
+Runtime error: negation requires numeric operand, got String
+  --> FILE:2
+exit 1
+---
+1
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:19
+Runtime error: + is arithmetic only — use juxtaposition to concatenate strings: "a" b "c"
+help: to read a text as a number, write #|text|
+  --> FILE:2
+exit 1
+---
+#0#0#1
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:19
+exit 0
+---
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:15
+Runtime error: cannot get length of Int - only arrays, tuples, and strings have length
+  --> FILE:2
+exit 1
+---
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:8
+warning: unary + on non-numeric type: String
+  --> FILE:3:5
+Runtime error: unary plus requires numeric operand, got String
+  --> FILE:3
+exit 1
+---
+warning: type mismatch: 'm' was Int but assigned String
+  --> FILE:2:8
+warning: unary + on non-numeric type: String
+  --> FILE:3:5
+warning: this branch never runs: its condition is always #0
+  --> FILE:2:8
+  = help: remove the dead code, or make the condition depend on something that can change
+Runtime error: unary plus requires numeric operand, got String
+  --> FILE:3
+exit 1
+---
+Runtime error: unary plus requires numeric operand, got String
+  --> FILE:4
+exit 1
+---
+(1, 3)
+exit 0
+---
+(2)
+exit 0
+---
+Runtime error: cannot modify tuple 't': tuples are immutable
+help: use 'new = t[i]$~ value' for a functional update
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot modify tuple 't': tuples are immutable
+help: use 'new = t[i]$~ value' for a functional update
+  --> FILE:2
+exit 1
+---
+Runtime error: sort requires an array, got (Int, Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: expression is not callable
+  --> FILE:2
+exit 1
+---
+(4, 3, 2)(3, 2)6
+exit 0
+---
+Runtime error: $~~ requires a string, got (Int, Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: $++ requires a string or array as base, got (Int, Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: $* requires a string or char, got (Int, Int, Int)
+  --> FILE:2
+exit 1
+---
+error: unexpected '(' after '$#'
+  --> FILE:4:8
+  = help: '$#' takes nothing; to use its result, put the operation in parentheses: (c$#)
+exit 1
+---
+1
+k
+exit 0
+---
+Runtime error: negation requires numeric operand, got String
+  --> FILE:4
+exit 1
+---
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:4
+exit 1
+---
+error: expected expression, found '>'
+  --> FILE:4:6
+  = help: '>>' takes arithmetic; parenthesise a comparison  →  >> (a > b) ¶
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:4:5
+Runtime error: range bounds must be integers, got Int and String
+  --> FILE:4
+exit 1
+---
+3.5 6.25
+Runtime error: /! requires Int operands: Float, Int — use / to divide a Float, or ##! to truncate it first
+  --> FILE:4
+exit 1
+---
+1[1]
+exit 0
+---
+[5, 2]
+exit 0
+---
+Runtime error: expression is not callable
+  --> FILE:4
+exit 1
+---
+5x
+Runtime error: cannot append to Int - only arrays, tuples, and strings support $+
+  --> FILE:5
+exit 1
+---
+23
+warning: type mismatch: 'm' was String but assigned [Int]
+  --> FILE:2:15
+exit 0
+---
+a,b,1,2,3,
+warning: type mismatch: 'm' was String but assigned [Int]
+  --> FILE:2:27
+exit 0
+---
+#1#1
+warning: type mismatch: 'm' was String but assigned [Char]
+  --> FILE:2:21
+exit 0
+---
+5
+warning: type mismatch: 'm' was Float but assigned String
+  --> FILE:2:19
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:2
+exit 1
+---
+(###, 1, 3) (###, 1, 4) (###, 1, 1) (###, 1, 4) (###, 2, -2) (###, 1, 2)
+exit 0
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:12
+Runtime error: range bounds must be integers, got Int and Float
+  --> FILE:1
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:12
+Runtime error: range bounds must be integers, got Int and Float
+  --> FILE:1
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:12
+Runtime error: range bounds must be integers, got Float and Int
+  --> FILE:1
+exit 1
+---
+Runtime error: integer overflow: 9223372036854775807 + 1
+  --> FILE:4
+exit 1
+---
+9007199254740993 9007199254740992 18014398509481986
+exit 0
+---
+(##., 3, 2.5) (###, 1, 3)
+exit 0
+---
+(##., 1, 3) (###, 1, 4)
+exit 0
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: a String addresses a dictionary key, and this is [Int]
+  --> FILE:3
+exit 1
+---
+Runtime error: array index out of bounds: index 7 for array of length 2
+  --> FILE:3
+exit 1
+---
+Runtime error: index 0 is invalid — Zymbol uses 1-based indexing (use 1 for the first element, -1 for the last)
+  --> FILE:3
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d[n>…]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:3
+exit 1
+---
+Runtime error: no key 'c' in dictionary — available: b
+  --> FILE:3
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Float
+  --> FILE:3
+exit 1
+---
+Runtime error: cannot index into Int — expected array, tuple, or string
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot index into Int — expected array, tuple, or string
+  --> FILE:2
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:2:5
+Runtime error: range bounds must be integers, got Int and [Int]
+  --> FILE:2
+exit 1
+---
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:2:5
+Runtime error: range bounds must be integers, got #(a: Int) and Int
+  --> FILE:2
+exit 1
+---
+55
+exit 0
+---
+20
+exit 0
+---
+1
+exit 0
+---
+6
+exit 0
+---
+warning: arithmetic operation on non-numeric type: String
+  --> FILE:2:14
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot slice Unit - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot slice Int - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot slice Unit - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot get length of Unit - only arrays, tuples, and strings have length
+  --> FILE:2
+exit 1
+---
+type
+exit 0
+---
+Runtime error: a String addresses a dictionary key, and this is Int
+  --> FILE:2
+exit 1
+---
+error: array index must be Int, got Float
+  --> FILE:2:6
+  = help: / gives a Float; /! divides two Ints and gives an Int
+exit 1
+---
+Runtime error: cannot index into Int — expected array, tuple, or string
+  --> FILE:2
+exit 1
+---
+Runtime error: $~ writes into a collection, and this is Int
+help: use a[1]$~ v on an array or tuple, d["key"]$~ v on a #(…)
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot remove from Int - only arrays, tuples, and strings support $-[i]
+  --> FILE:2
+exit 1
+---
+Runtime error: $+[i] index must be positive (1-based, use 1 to insert at the beginning), got 0
+  --> FILE:2
+exit 1
+---
+Runtime error: range pattern type mismatch
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot compare string 'a' with integer 9 using operator '>'
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [1..9] for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [2..9] for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [1..9] for collection of length 1
+  --> FILE:2
+exit 1
+---
+[1][1]
+exit 0
+---
+Runtime error: $-[1..9] out of bounds for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [-9..3] for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [1..-9] for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[9..2] out of bounds for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[start..end]: start (3) cannot be greater than end (1)
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[3..9] out of bounds for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[9..2] out of bounds for collection of length 3
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot slice Bool - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot slice Bool - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot slice Bool - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[..] requires an array, tuple, or string, got Bool
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[..] requires an array, tuple, or string, got Bool
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot remove from Bool - only arrays, tuples, and strings support $-[i]
+  --> FILE:2
+exit 1
+---
+Runtime error: $+[i] index must be an integer, got Float
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: $?? on string requires char or string value, got Int
+  --> FILE:3
+exit 1
+---
+Runtime error: string contains only supports char or string search, got Int
+  --> FILE:3
+exit 1
+---
+Runtime error: $- on string requires char or string value, got Int
+  --> FILE:3
+exit 1
+---
+Runtime error: $-- on string requires char or string value, got Int
+  --> FILE:3
+exit 1
+---
+Runtime error: $?? requires an array, tuple, or string, got Int
+  --> FILE:3
+exit 1
+---
+Runtime error: cannot search Int - only arrays, tuples, and strings support contains
+  --> FILE:3
+exit 1
+---
+Runtime error: $-- requires an array, tuple, or string, got Int
+  --> FILE:3
+exit 1
+---
+Runtime error: $- requires an array, tuple, or string, got Int
+  --> FILE:3
+exit 1
+---
+[]
+exit 0
+---
+[]
+exit 0
+---
+[1, 2, 3]
+exit 0
+---
+<>
+exit 0
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$-[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$-[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$-[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$-[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$-[n]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$-[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: a dictionary is addressed by key, not by position: `d$[a..b]` has no meaning here
+help: use the key — d["a"], d["a"]$~ value, d$-["a"] — because adding a key changes what sits at each position
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[..] requires an array, tuple, or string, got Int
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[..] requires an array, tuple, or string, got Int
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[..] count must be an integer, got Float
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[9:9] out of bounds for collection of length 2
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [9:9] for collection of length 2
+  --> FILE:2
+exit 1
+---
+Runtime error: slice indices out of bounds: [9..1] for collection of length 2
+  --> FILE:2
+exit 1
+---
+Runtime error: slice count must be non-negative, got -1
+  --> FILE:2
+exit 1
+---
+Runtime error: $-[start..] start must be positive (1-based), got 0
+  --> FILE:2
+exit 1
+---
+Runtime error: slice end must be an integer, got Float
+  --> FILE:2
+exit 1
+---
+f1f2##Type(cannot slice Int - only arrays, tuples, named tuples, and strings support slice)
+f1f2##Type($-[..] requires an array, tuple, or string, got Int)
+f0f2##Index($-[start..] start must be positive (1-based), got 0)
+f0.5f2##Type(slice start must be an integer, got Float)
+f1##Type(cannot remove from Int - only arrays, tuples, and strings support $-[i])
+f1f2##Type($-[..] requires an array, tuple, or string, got Int)
+exit 0
+---
+Runtime error: round expressions only work with numbers or numeric strings, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: truncate expressions only work with numbers or numeric strings, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot convert string 'abc' to number for rounding
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got String
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got String
+  --> FILE:2
+exit 1
+---
+Runtime error: round expressions only work with numbers or numeric strings, got Char
+  --> FILE:2
+exit 1
+---
+Runtime error: round expressions only work with numbers or numeric strings, got Bool
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got Bool
+  --> FILE:2
+exit 1
+---
+Runtime error: format expressions only work with numbers, got Bool
+  --> FILE:2
+exit 1
+---
+Runtime error: truncate expressions only work with numbers or numeric strings, got Unit
+  --> FILE:2
+exit 1
+---
+3.143.14
+exit 0
+---
+3.14159
+exit 0
+---
+3.14159e0
+exit 0
+---
+Runtime error: round expressions only work with numbers or numeric strings, got Function
+  --> FILE:2
+exit 1
+---
+[1]
+exit 0
+---
+Runtime error: base conversion expressions work with char, int, or string, got [Int]
+  --> FILE:2
+exit 1
+---
+Runtime error: failed to parse 'ñ' as hexadecimal number
+  --> FILE:2
+exit 1
+---
+Runtime error: base conversion expressions work with char, int, or string, got Float
+  --> FILE:2
+exit 1
+---
+Runtime error: base conversion expressions work with char, int, or string, got Bool
+  --> FILE:2
+exit 1
+---
+warning: variable 'b' is assigned but never read
+  --> FILE:3:1
+  = help: consider removing this variable or using its value
+warning: type mismatch: 'b' was [Int] but assigned [[Int]]
+  --> FILE:4:6
+warning: type mismatch: 'b' was [[Int]] but assigned Int
+  --> FILE:13:6
+error: cannot write (Any) -> Any to [[Int]]: type mismatch
+  --> FILE:8:20
+  = help: expected element of type [Int]
+error: cannot write (Any) -> Any to [[Int]]: type mismatch
+  --> FILE:9:25
+  = help: expected element of type [Int]
+error: cannot write (Any) -> Any to [[Int]]: type mismatch
+  --> FILE:10:25
+  = help: expected element of type [Int]
+exit 1
+---
+error: array element 2 has type String, but expected [String] (same as first element)
+  --> FILE:1:13
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+error: array element 2 has type String, but expected [String] (same as first element)
+  --> FILE:1:13
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+error: array element 2 has type String, but expected [String] (same as first element)
+  --> FILE:1:13
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+Runtime error: string update index must be an integer, got String
+  --> FILE:2
+exit 1
+---
+Runtime error: array update index must be an integer, got String
+  --> FILE:2
+exit 1
+---
+Runtime error: cannot modify tuple 'x': tuples are immutable
+help: use 'new = x[i]$~ value' for a functional update
+  --> FILE:2
+exit 1
+---
+Runtime error: a String addresses a dictionary key, and this is (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: a String addresses a dictionary key, and this is Int
+  --> FILE:2
+exit 1
+---
+Runtime error: a String addresses a dictionary key, and this is (Int, Int)
+  --> FILE:2
+exit 1
+---
+Runtime error: a String addresses a dictionary key, and this is String
+  --> FILE:2
+exit 1
+---
+Runtime error: a String addresses a dictionary key, and this is [Int]
+  --> FILE:2
+exit 1
+---
+warning: loop expects a count or a condition, got (Any) -> Any
+  --> FILE:2:3
+Runtime error: loop expects a count or a condition, got lambda
+  --> FILE:2
+exit 1
+---
+Runtime error: loop expects a count or a condition, got function
+  --> FILE:3
+exit 1
+---
+[[1, 2], [3, 4]]
+exit 0
+---
+[1, 3]
+exit 0
+---
+[1, 2]
+exit 0
+---
+[[1, 2], [3, 4], [1, 2]]
+exit 0
+---
+[1, 2, [1, 2]]
+exit 0
+---
+[1, 3]
+exit 0
+---
+[1, 2]
+exit 0
+---
+[[1, 2], [3, 4]]
+exit 0
+---
+error: expected ']' to close extraction group
+  --> FILE:3:15
+  = help: each group must be wrapped: [path] or [path1, path2]
+exit 1
+---
+f1 f2 [1, 2]
+f1 f9 ##Index(array index out of bounds: index 3 for array of length 2)
+##Index(array index out of bounds: index 9 for array of length 2)
+f1 f2 f2 f2 [2, 4]
+f1 f2 f9 ##Index(array index out of bounds: index 9 for array of length 2)
+f1 f9 f1 f1 ##Index(array index out of bounds: index 3 for array of length 2)
+f1 f1 f2 [[1, 3], [4]]
+exit 0
+---
+f1 f9 f2 ##Type(cannot compare values with operator '>': Bool and Int)
+f9 f1 f5 ##Type(array update index must be an integer, got Bool)
+f1 f2.5 f5 ##Type(array update index must be an integer, got Bool)
+f1 f1 f2 ##Type(cannot compare values with operator '>': Bool and Int)
+f9 f5 ##Index(array index out of bounds: index 9 for array of length 2)
+f1 f2 f5 ##Type(array update index must be an integer, got Bool)
+f1 f9 f2 ##Type(cannot compare values with operator '>': Bool and Int)
+f9 f1 ##Type(index must be an integer, got Bool)
+f1 f2.5 f1 ##Type(cannot compare values with operator '>': Bool and Int)
+f1 f1 f2 ##Type(cannot compare values with operator '>': Bool and Int)
+##Index(array index out of bounds: index 9 for array of length 2)
+f1 f1 f7
+Runtime error: array update index must be an integer, got Bool
+  --> FILE:14
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: a write reaches one place, so its path has no ranges
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: a write reaches one place, so its path has no ranges
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: use: arr[i]$~ value, arr[i>j]$~ value, or d.key$~ value
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:5
+  = help: a write reaches one place, so its path has no ranges
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:2:10
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+warning: unused variable 'w'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: reduce lambda must have exactly 2 parameters (acc, elem), got 1
+  --> FILE:2:13
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:2:10
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+warning: unused variable 'w'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: filter lambda must return boolean, got Int
+  --> FILE:2
+exit 1
+---
+warning: unused variable 'w'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: filter lambda should return Bool, got Int
+  --> FILE:2:15
+Runtime error: filter lambda must return boolean, got Int
+  --> FILE:2
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: use: arr[i]$~ value, arr[i>j]$~ value, or d.key$~ value
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: use: arr[i]$~ value, arr[i>j]$~ value, or d.key$~ value
+exit 1
+---
+error: this edit has nothing to write into
+  --> FILE:2:1
+  = help: a write reaches one place, so its path has no ranges
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: a write reaches one place, so its path has no ranges
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:2:10
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:4:9
+  = help: lambda syntax: x -> expr
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: use: arr[i]$~ value, arr[i>j]$~ value, or d.key$~ value
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: use: arr[i]$~ value, arr[i>j]$~ value, or d.key$~ value
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:2:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+[9, 2][1, 2]
+exit 0
+---
+[[9, 2]][[1, 2]]
+exit 0
+---
+#(a: 9)#(a: 1)
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:2:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected '(' for module function call
+  --> FILE:1:9
+  = help: module function call syntax: module::function(args)
+exit 1
+---
+[9, 2]
+exit 0
+---
+[9, 2]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:2:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: chained index does not exist: 'm[…][…]' is not a form of Zymbol
+  --> FILE:2:6
+  = help: nesting is navigated with '>', so this is 'm[i>j]' — one bracket group addresses one element, however deep it lies
+exit 1
+---
+[#(a: 98)]
+exit 0
+---
+#(a: 9)
+exit 0
+---
+[1, 9][#(a: [1, 2])]
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: array update index must be an integer, got String
+  --> FILE:2
+exit 1
+---
+error: chained index does not exist: 'm[…][…]' is not a form of Zymbol
+  --> FILE:2:5
+  = help: nesting is navigated with '>', so this is 'm[i>j]' — one bracket group addresses one element, however deep it lies
+exit 1
+---
+error: chained index does not exist: 'm[…][…]' is not a form of Zymbol
+  --> FILE:2:4
+  = help: nesting is navigated with '>', so this is 'm[i>j]' — one bracket group addresses one element, however deep it lies
+exit 1
+---
+error: chained index does not exist: 'm[…][…]' is not a form of Zymbol
+  --> FILE:2:5
+  = help: nesting is navigated with '>', so this is 'm[i>j]' — one bracket group addresses one element, however deep it lies
+exit 1
+---
+error: chained index does not exist: 'm[…][…]' is not a form of Zymbol
+  --> FILE:2:1
+  = help: nesting is navigated with '>', so this is 'm[i>j]' — one bracket group addresses one element, however deep it lies
+exit 1

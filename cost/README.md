@@ -134,8 +134,8 @@ parts are written: the operations (`ATOMS`), where in a value the collection liv
 
 ## What is open
 
-`ZYJS-087`, since 2026-12-29, in `zyjs` only: removing a key of a dictionary moves the ones after it. `GLB-183` was the
-same in the Rust engines, declared and fixed that day.
+Nothing. `ZYJS-087` (in `zyjs`, removing a key of a dictionary moved the ones after it) and `GLB-183`, the same in the
+Rust engines, were declared and fixed on 2026-12-29.
 
 Before it, `ZYVM-022` (`autofree/call-result`, 1.8 under the VM: what a call returned and the caller used once
 stayed in its temporary register), declared on 2026-10-12 and fixed on 2026-10-19. And before that,

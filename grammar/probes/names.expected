@@ -1,0 +1,1227 @@
+12
+exit 0
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+12<funct/1>
+exit 0
+---
+2
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:7
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+warning: unused variable 'r'
+  --> FILE:2:21
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused constant 'r'
+  --> FILE:2:1
+  = help: consider removing this constant
+exit 0
+---
+warning: unused variable 'r'
+  --> FILE:2:7
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'r'
+  --> FILE:2:7
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+10
+exit 0
+---
+error: undefined variable 'i'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+122
+exit 0
+---
+53
+exit 0
+---
+53
+exit 0
+---
+53
+exit 0
+---
+Runtime error: 'r' is not a function
+  --> FILE:2
+exit 1
+---
+563
+exit 0
+---
+1234
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:2:12
+exit 0
+---
+12<funct/1>
+exit 0
+---
+Runtime error: 'r' is not a function
+  --> FILE:2
+exit 1
+---
+12
+exit 0
+---
+a13
+exit 0
+---
+124
+exit 0
+---
+1241
+exit 0
+---
+541
+exit 0
+---
+5541
+exit 0
+---
+error: ambiguous hot-definition markers on 'a': use either '°a' (anchors above loop) or 'a°' (anchors at loop), not both
+  --> FILE:2:1
+  = help: remove one of the two '°' markers
+exit 1
+---
+warning: this statement does nothing: `+` computes a value and it is discarded
+  --> FILE:2:1
+  = help: remove it, or use the result — assign it, print it, or pass it on
+warning: this statement does nothing: 'a' is read and discarded
+  --> FILE:2:5
+  = help: remove it, or use it — `>> name ¶` to print it
+error: undefined variable '°'
+  --> FILE:2:1
+  = help: variables must be defined before use
+error: undefined variable '°'
+  --> FILE:2:3
+  = help: variables must be defined before use
+exit 1
+---
+error: '°name' is only valid as an assignment target
+  --> FILE:2:1
+  = help: use '°x += n' to anchor accumulation above the nearest loop
+exit 1
+---
+error: undefined variable '°'
+  --> FILE:2:2
+  = help: variables must be defined before use
+error: undefined variable 'a'
+  --> FILE:2:5
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable '°'
+  --> FILE:2:2
+  = help: variables must be defined before use
+error: undefined variable 'a'
+  --> FILE:2:5
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable '°'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: ambiguous hot-definition markers on 'x': use either '°x' (anchors above loop) or 'x°' (anchors at loop), not both
+  --> FILE:1:1
+  = help: remove one of the two '°' markers
+exit 1
+---
+warning: unused variable '°x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: ambiguous hot-definition markers on 'x': use either '°x' (anchors above loop) or 'x°' (anchors at loop), not both
+  --> FILE:2:4
+  = help: remove one of the two '°' markers
+exit 1
+---
+error: expected field name after '.'
+  --> FILE:2:6
+  = help: member access requires a field name: object.field
+exit 1
+---
+error: expected field name after '.'
+  --> FILE:2:6
+  = help: member access requires a field name: object.field
+exit 1
+---
+3
+exit 0
+---
+##a°b(m)
+exit 0
+---
+m
+exit 0
+---
+1
+exit 0
+---
+11
+exit 0
+---
+11
+exit 0
+---
+11
+exit 0
+---
+5
+exit 0
+---
+5
+exit 0
+---
+Runtime error: modulo by zero
+  --> FILE:1
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:1:14
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:1:10
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:1:11
+exit 1
+---
+error: pipe callable must be a function, got String
+  --> FILE:1:11
+exit 1
+---
+error: pipe callable must be a function, got Float
+  --> FILE:1:15
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:1:15
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:1:10
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:2:11
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:1:8
+exit 1
+---
+error: expected ']', '..', or ':' after index
+  --> FILE:2:9
+  = help: remove syntax: $-[index], $-[start..end], or $-[start:count]
+exit 1
+---
+error: expected ']', '..', or ':' after index
+  --> FILE:2:10
+  = help: remove syntax: $-[index], $-[start..end], or $-[start:count]
+exit 1
+---
+error: expected '..', or ':' in slice
+  --> FILE:2:8
+  = help: slice syntax: $[start..end], $[..end], $[start..], or $[start:count]
+exit 1
+---
+error: expected ']' after slice range
+  --> FILE:2:11
+exit 1
+---
+error: expected ']' after slice range
+  --> FILE:2:13
+exit 1
+---
+error: expected ']' after count
+  --> FILE:2:10
+  = help: count-based slice syntax: $[start:count]
+exit 1
+---
+Runtime error: $+[i] index must be an integer, got Bool
+  --> FILE:2
+exit 1
+---
+error: expected ']' after range
+  --> FILE:2:12
+  = help: range syntax: $-[start..end] or $-[start..]
+exit 1
+---
+error: expected ']' after count
+  --> FILE:2:11
+  = help: count-based range syntax: $-[start:count]
+exit 1
+---
+error: expected ']', '..', or ':' after index
+  --> FILE:2:10
+  = help: remove syntax: $-[index], $-[start..end], or $-[start:count]
+exit 1
+---
+error: expected '..', or ':' in slice
+  --> FILE:2:9
+  = help: slice syntax: $[start..end], $[..end], $[start..], or $[start:count]
+exit 1
+---
+error: expected ']' after slice range
+  --> FILE:2:11
+exit 1
+---
+[7, 1, 2]
+exit 0
+---
+Runtime error: >>~ pos with nothing to print takes the cursor's place, a tuple (row, col), got String
+  --> FILE:2
+exit 1
+---
+Runtime error: >>~ pos with nothing to print takes the cursor's place, a tuple (row, col), got String
+  --> FILE:2
+exit 1
+---
+Runtime error: >>~ pos with nothing to print takes the cursor's place, a tuple (row, col), got Int
+  --> FILE:2
+exit 1
+---
+Runtime error: >>~ pos with nothing to print takes the cursor's place, a tuple (row, col), got Char
+  --> FILE:2
+exit 1
+---
+warning: this statement does nothing: `$[..]` builds a value and it is discarded
+  --> FILE:2:12
+  = help: remove it, or use the result — assign it, print it, or pass it on
+Runtime error: >>~ (row, col) shows the cursor of a full screen, and is written inside >>| { }
+  --> FILE:2
+exit 1
+---
+error: undefined variable 's'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+error: expected '(' or variable after >>~
+  --> FILE:1:5
+  = help: syntax: >>~ (fila, col [, BKS [, fg [, bg]]]) > items
+exit 1
+---
+error: expected '(' or variable after >>~
+  --> FILE:2:1
+  = help: syntax: >>~ (fila, col [, BKS [, fg [, bg]]]) > items
+exit 1
+---
+x[1, 2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[1, 2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[1, 2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[1, 2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[1, 2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[1, 2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[5, 1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[5, 1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[5, 1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1]
+exit 0
+---
+x[1]
+exit 0
+---
+x[1]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x2
+exit 0
+---
+x2
+exit 0
+---
+x2
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x#1
+exit 0
+---
+x#1
+exit 0
+---
+x#1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1]
+exit 0
+---
+x[1]
+exit 0
+---
+x[1]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x0
+exit 0
+---
+x0
+exit 0
+---
+x0
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[2, 1]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x[1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[1, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x#0
+exit 0
+---
+x#0
+exit 0
+---
+x#0
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x
+Runtime error: $~~ requires a string, got [Int]
+  --> FILE:2
+exit 1
+---
+x
+Runtime error: $~~ requires a string, got [Int]
+  --> FILE:2
+exit 1
+---
+x
+Runtime error: $~~ requires a string, got [Int]
+  --> FILE:1
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x
+Runtime error: $/ requires a string on the left, got [Int]
+  --> FILE:2
+exit 1
+---
+x
+Runtime error: $/ requires a string on the left, got [Int]
+  --> FILE:2
+exit 1
+---
+x
+Runtime error: $/ requires a string on the left, got [Int]
+  --> FILE:1
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x
+Runtime error: $* requires a string or char, got [Int]
+  --> FILE:2
+exit 1
+---
+x
+Runtime error: $* requires a string or char, got [Int]
+  --> FILE:2
+exit 1
+---
+x
+Runtime error: $* requires a string or char, got [Int]
+  --> FILE:1
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[5, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:4:5
+exit 0
+---
+x[5, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:3:5
+exit 0
+---
+x[5, 2]
+warning: this line continues the `>>` above: an edit here is printed, not made — end the output with ¶ to make it a statement
+  --> FILE:2:1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: modifying requires a destination with a name
+  --> FILE:2:1
+  = help: this edits whatever the call returned, and nothing holds it — assign the result first, or edit a named collection
+exit 1
+---
+x1
+exit 0
+---
+x1
+exit 0
+---
+x1
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x(##], 2, [1, 2])
+exit 0
+---
+x(##], 2, [1, 2])
+exit 0
+---
+x(##], 2, [1, 2])
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+x[1, 2]
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:1:8
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: argument 1 of 'f' is an output parameter '<~' and needs a variable, not an expression
+  --> FILE:3:3
+  = help: '<~' writes the change back into the caller's variable; there is nowhere to write an expression back to — assign it to a variable first
+error: argument 1 of 'f' is an output parameter and must be marked '<~' at the call site
+  --> FILE:3:3
+  = help: write the argument as 'name<~' — the mark says the value comes back changed, so a reader does not have to open the function to find out
+exit 1
+---
+error: argument 1 of 'f' is an output parameter '<~' and needs a variable, not an expression
+  --> FILE:2:3
+  = help: '<~' writes the change back into the caller's variable; there is nowhere to write an expression back to — assign it to a variable first
+error: argument 1 of 'f' is an output parameter and must be marked '<~' at the call site
+  --> FILE:2:3
+  = help: write the argument as 'name<~' — the mark says the value comes back changed, so a reader does not have to open the function to find out
+exit 1
+---
+error: argument 1 of 'f' is an output parameter '<~' and needs a variable, not an expression
+  --> FILE:3:3
+  = help: '<~' writes the change back into the caller's variable; there is nowhere to write an expression back to — assign it to a variable first
+error: argument 1 of 'f' is an output parameter and must be marked '<~' at the call site
+  --> FILE:3:3
+  = help: write the argument as 'name<~' — the mark says the value comes back changed, so a reader does not have to open the function to find out
+exit 1
+---
+error: argument 1 of 'f' is an output parameter '<~' and needs a variable, not an expression
+  --> FILE:3:3
+  = help: '<~' writes the change back into the caller's variable; there is nowhere to write an expression back to — assign it to a variable first
+error: argument 1 of 'f' is an output parameter and must be marked '<~' at the call site
+  --> FILE:3:3
+  = help: write the argument as 'name<~' — the mark says the value comes back changed, so a reader does not have to open the function to find out
+exit 1
+---
+warning: unary - on non-numeric type: [Int]
+  --> FILE:3:4
+error: argument 1 of 'f' is an output parameter '<~' and needs a variable, not an expression
+  --> FILE:3:3
+  = help: '<~' writes the change back into the caller's variable; there is nowhere to write an expression back to — assign it to a variable first
+error: argument 1 of 'f' is an output parameter and must be marked '<~' at the call site
+  --> FILE:3:3
+  = help: write the argument as 'name<~' — the mark says the value comes back changed, so a reader does not have to open the function to find out
+exit 1
+---
+error: undefined variable 'nada'
+  --> FILE:2:15
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'd'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'nada'
+  --> FILE:2:6
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'nada'
+  --> FILE:1:6
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'nada'
+  --> FILE:1:10
+  = help: variables must be defined before use
+exit 1
+---
+Runtime error: >>~ (row, col) shows the cursor of a full screen, and is written inside >>| { }
+  --> FILE:2
+exit 1
+---
+Runtime error: >>~ (row, col) shows the cursor of a full screen, and is written inside >>| { }
+  --> FILE:2
+exit 1
+---
+[1;1Hx
+exit 0
+---
+[1;1Hx
+exit 0
+---
+x
+exit 0
+---
+[1;1Hx
+exit 0
+---
+Runtime error: >>~ slot expects Int, got String
+  --> FILE:2
+exit 1
+---
+[1;2Hx
+exit 0
+---
+error: unexpected token: '+'
+  --> FILE:2:7
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:4:12
+  = '_err' was declared at 1:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:4:12
+  = '_err' was declared at 1:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:5:12
+  = '_err' was declared at 2:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:3:15
+  = '_err' was declared at 2:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_a' from inner scope
+  --> FILE:4:11
+  = '_a' was declared at 3:8
+  = help: underscore variables are strictly local to their declaration block: '_a' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_a' from inner scope
+  --> FILE:4:10
+  = '_a' was declared at 3:8
+  = help: underscore variables are strictly local to their declaration block: '_a' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:4:10
+  = '_x' was declared at 3:14
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:3:11
+  = '_x' was declared at 1:7
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+12
+exit 0
+---
+1
+warning: this branch never runs: an earlier condition in the chain is always #1
+  --> FILE:2:12
+  = help: remove the dead code, or make the condition depend on something that can change
+exit 0
+---
+error: cannot access underscore variable '_t' from inner scope
+  --> FILE:4:11
+  = '_t' was declared at 3:1
+  = help: underscore variables are strictly local to their declaration block: '_t' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_t' from inner scope
+  --> FILE:4:15
+  = '_t' was declared at 3:7
+  = help: underscore variables are strictly local to their declaration block: '_t' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+122
+exit 0
+---
+772
+exit 0
+---
+122
+exit 0
+---
+error: cannot access underscore variable '_i' from inner scope
+  --> FILE:2:23
+  = '_i' was declared at 2:1
+  = help: underscore variables are strictly local to their declaration block: '_i' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_i' from inner scope
+  --> FILE:1:23
+  = '_i' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_i' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+1212
+exit 0
+---
+12
+exit 0
+---
+1212
+exit 0
+---
+error: cannot access underscore variable '_a' from inner scope
+  --> FILE:1:32
+  = '_a' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_a' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_e' from inner scope
+  --> FILE:1:31
+  = '_e' was declared at 1:15
+  = help: underscore variables are strictly local to their declaration block: '_e' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_q' from inner scope
+  --> FILE:4:11
+  = '_q' was declared at 3:8
+  = help: underscore variables are strictly local to their declaration block: '_q' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: undefined variable '_q'
+  --> FILE:3:8
+  = help: variables must be defined before use
+exit 1
+---
+error: '°_q' anchors the name above the loop, where '_' makes it unreadable
+  --> FILE:1:7
+  = help: write '_q°' for a private value that lives through every iteration of the loop
+exit 1
+---
+12
+exit 0
+---
+error: undefined variable '_q'
+  --> FILE:3:8
+  = help: variables must be defined before use
+exit 1
+---
+121
+exit 0
+---
+121
+exit 0
+---
+133
+exit 0
+---
+1237
+exit 0
+---
+566566
+exit 0

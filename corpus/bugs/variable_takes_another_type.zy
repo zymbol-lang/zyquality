@@ -1,0 +1,25 @@
+// What a variable held when it was last written says nothing about what it holds
+// now: a loop comes back with another type and a call can return any. The
+// register VM went on with the type it had seen (GLB-194): it computed the first
+// as a Float and lost the last digit, and refused the second.
+
+f(x) { <~ x }
+
+m = 1.5
+m = f(9007199254740993)
+>> m * 1 " " m + 0 ¶
+
+m = "ab"
+m = f([1, 2, 3])
+>> m$[1..2] ¶
+
+n = 1
+@ i:1..3 {
+    >> n + n " "
+    n = f(n / 2)
+}
+¶
+
+k = 2
+? f(#1) { k = f("x") }
+!? { >> k * 2 } :! ##Type { >> _err ¶ }

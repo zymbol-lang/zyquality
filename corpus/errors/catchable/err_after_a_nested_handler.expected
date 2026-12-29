@@ -1,0 +1,7 @@
+ok ##Div(modulo by zero)
+##Index(array index out of bounds: index 5 for array of length 1)
+##Index(array index out of bounds: index 5 for array of length 1)
+##Key(no key 'b' in dictionary — available: a)
+##Key(no key 'b' in dictionary — available: a)
+##Key(no key 'b' in dictionary — available: a)
+##Index(array index out of bounds: index 5 for array of length 1) ##Div(modulo by zero)

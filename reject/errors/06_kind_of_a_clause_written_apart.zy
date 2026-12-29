@@ -1,0 +1,8 @@
+// @reject: `:! ## Index` — an error kind is written together, `##Index`, as in
+// @reject: a `??` and where one is built. Both Rust engines took it here, and
+// @reject: with the name on the next line too (GLB-199).
+!? {
+    >> [1][5]
+} :! ## Index {
+    >> "caught" ¶
+}

@@ -1,0 +1,33 @@
+// A `<~` in a `:>` does not decide what the function returns (BUG-ZYB-011), and
+// it ends the `:>`: `check` warns that what follows it never runs. The register
+// VM ran it (GLB-197). A `$!!` on an error is a `<~`.
+
+f(x) {
+    !? { >> "body " } :> {
+        <~ x
+        >> "never "
+    }
+    <~ "after"
+}
+>> f(1) ¶
+
+g(x) {
+    !? { <~ "mine" } :> {
+        y = x$!!
+        >> "only without an error " y " "
+    }
+}
+>> g(1) ¶
+>> g(##Foo("a")) ¶
+
+// Out of a loop and of an inner `!?`, whose own `:>` runs.
+h() {
+    !? { >> "body " } :> {
+        @ i:1..3 {
+            !? { ? i == 2 { <~ 9 } } :> { >> i " " }
+        }
+        >> "never "
+    }
+    <~ "after"
+}
+>> h() ¶

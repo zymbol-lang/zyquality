@@ -1,0 +1,1368 @@
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+error: expected function call
+  --> FILE:2:1
+  = help: only function calls can be used as statements
+exit 1
+---
+warning: unused variable 'b'
+  --> FILE:4:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'c'
+  --> FILE:4:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: this statement does nothing: 'a' is read and discarded
+  --> FILE:3:1
+  = help: remove it, or use it — `>> name ¶` to print it
+exit 0
+---
+warning: unused variable 'b'
+  --> FILE:4:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'c'
+  --> FILE:4:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: this statement does nothing: 'a' is read and discarded
+  --> FILE:3:1
+  = help: remove it, or use it — `>> name ¶` to print it
+exit 0
+---
+warning: unused variable 'b'
+  --> FILE:4:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'c'
+  --> FILE:4:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: this statement does nothing: 'a' is read and discarded
+  --> FILE:3:6
+  = help: remove it, or use it — `>> name ¶` to print it
+exit 0
+---
+error: expected expression, found '#?'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '#?'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:2:1
+exit 1
+---
+1
+exit 0
+---
+error: expected expression, found '$/'
+  --> FILE:2:1
+exit 1
+---
+error: expected expression, found '$/'
+  --> FILE:3:2
+exit 1
+---
+error: expected expression, found '$/'
+  --> FILE:3:1
+exit 1
+---
+1
+exit 0
+---
+[4;7Hhello
+exit 0
+---
+error: unexpected token: "hello"
+  --> FILE:2:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+[4;7Hhello5
+exit 0
+---
+error: unexpected '(' at statement level
+  --> FILE:3:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: arithmetic requires numeric operands: Function, Int
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: lambda expects 1 arguments, got 2
+  --> FILE:2
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: lambda expects 1 arguments, got 0
+  --> FILE:2
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+#1
+exit 0
+---
+Runtime error: arithmetic requires numeric operands: String, Int
+  --> FILE:1
+exit 1
+---
+#1
+exit 0
+---
+#11
+warning: unused variable 'b'
+  --> FILE:3:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected expression, found '$+'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$?'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$??'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$-'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$^+'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$['
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$>'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$|'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$<'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$++'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$*'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$~~'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$!'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$!!'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '.'
+  --> FILE:3:1
+exit 1
+---
+2
+exit 0
+---
+1
+exit 0
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+(###, 1, 1)
+exit 0
+---
+error: unexpected token: '$#'
+  --> FILE:3:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected expression, found '|>'
+  --> FILE:3:1
+exit 1
+---
+1
+exit 0
+---
+[1]
+exit 0
+---
+1
+exit 0
+---
+error: expected expression, found '$#'
+  --> FILE:4:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$+'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:3:1
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+Runtime error: tuple pattern '( … )' requires a tuple, got Int
+  --> FILE:1
+exit 1
+---
+error: expected expression, found ')'
+  --> FILE:1:27
+exit 1
+---
+error: expected expression, found ')'
+  --> FILE:2:16
+exit 1
+---
+error: undefined variable 'v'
+  --> FILE:2:14
+  = help: variables must be defined before use
+exit 1
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+error: cannot append String to [Int]: type mismatch
+  --> FILE:3:9
+  = help: expected element of type Int
+exit 1
+---
+error: unexpected '=': 'i' was read as part of the expression before it
+  --> FILE:1:14
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+exit 0
+---
+exit 0
+---
+error: expected integer after '-' in nav index
+  --> FILE:2:7
+  = help: negative indices: arr[-1], arr[-2>-1]
+exit 1
+---
+error: expected integer after '-' in nav index
+  --> FILE:2:11
+  = help: negative indices: arr[-1], arr[-2>-1]
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+exit 0
+---
+error: unexpected token: '.'
+  --> FILE:2:8
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+warning: unused variable 'v'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.v on a #(…) — for a position, use x[1]
+  --> FILE:1
+exit 1
+---
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:2
+exit 1
+---
+exit 0
+---
+exit 0
+---
+error: this edit has nothing to write into
+  --> FILE:2:1
+  = help: this edits what the expression produced, and nothing holds it — assign the result to a name first
+exit 1
+---
+error: unexpected token: ']'
+  --> FILE:1:8
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+exit 0
+---
+warning: unused variable 'v'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: array element 3 has type String, but expected Int (same as first element)
+  --> FILE:3:2
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+exit 0
+---
+exit 0
+---
+exit 0
+---
+exit 0
+---
+error: unexpected token: '.'
+  --> FILE:3:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+1
+exit 0
+---
+error: unexpected token: '.'
+  --> FILE:3:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+1
+exit 0
+---
+1
+exit 0
+---
+Runtime error: the dot reaches a dictionary key, and this is Int
+help: use d.a on a #(…) — for a position, use x[1]
+  --> FILE:2
+exit 1
+---
+warning: unused variable 'm'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+exit 0
+---
+warning: unused variable 'm'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is Int
+help: use d.a on a #(…) — for a position, use x[1]
+  --> FILE:2
+exit 1
+---
+error: 'renderizar' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'renderizar' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'renderizar' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:3:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'renderizar' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'renderizar' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+warning: unused variable 'm'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'm'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'm'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1
+exit 0
+---
+error: undefined variable 'ins'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'ins'
+  --> FILE:1:9
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'ins'
+  --> FILE:1:5
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'ins'
+  --> FILE:1:4
+  = help: variables must be defined before use
+exit 1
+---
+error: expected ')' to close grouped expression
+  --> FILE:2:12
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+error: expected ')' to close grouped expression
+  --> FILE:2:9
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+error: expected ')' to close grouped expression
+  --> FILE:1:7
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+error: unexpected token: '#'
+  --> FILE:2:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected module name after '#'
+  --> FILE:1:2
+exit 1
+---
+error: unexpected token: '##.'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '##_'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected error type name after '##'
+  --> FILE:2:1
+  = help: valid error types: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+error: expected error type name after '##'
+  --> FILE:2:1
+  = help: valid error types: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+error: expected error type name after '##'
+  --> FILE:2:1
+  = help: valid error types: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+error: expected error type name after '##'
+  --> FILE:1:20
+  = help: valid error types: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:2:1
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+warning: unused variable 'b'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: end of input while waiting for text
+  --> FILE:2
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: unexpected '=': 'a' was read as part of the expression before it
+  --> FILE:2:5
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+warning: unused variable 'r'
+  --> FILE:2:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:3:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+error: 'r' is defined twice in this file
+  --> FILE:2:1
+  = help: inside one strong environment a name designates one thing (first defined at line 1) — rename one, or delete the definition this one replaces
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##t("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##t("what went wrong") — `:! ##t` is where a kind stands alone
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##t("…")
+  --> FILE:1:9
+  = help: write it together, with the message in parentheses: ##t("what went wrong") — `:! ##t` is where a kind stands alone
+exit 1
+---
+error: expected module name after '#'
+  --> FILE:1:2
+exit 1
+---
+error: unexpected token: '#'
+  --> FILE:2:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected module name after '#'
+  --> FILE:1:2
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##t("…")
+  --> FILE:1:4
+  = help: write it together, with the message in parentheses: ##t("what went wrong") — `:! ##t` is where a kind stands alone
+exit 1
+---
+error: expected module name after '#'
+  --> FILE:1:2
+exit 1
+---
+error: expected module name after '#'
+  --> FILE:1:2
+exit 1
+---
+error: unexpected token: '#'
+  --> FILE:2:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '#'
+  --> FILE:2:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:2:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:2:5
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:2:4
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected expression, found '+'
+  --> FILE:2:10
+exit 1
+---
+error: expected expression, found '-'
+  --> FILE:2:10
+exit 1
+---
+error: expected expression, found '!'
+  --> FILE:2:10
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'y'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: unary plus requires numeric operand, got Function
+  --> FILE:2
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'f'
+  --> FILE:1:13
+  = help: variables must be defined before use
+error: pipe callable must be a function, got Float
+  --> FILE:1:10
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got Int
+  --> FILE:1:10
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got String
+  --> FILE:1:10
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got [Int]
+  --> FILE:1:10
+exit 1
+---
+error: expected expression, found '$#'
+  --> FILE:1:10
+exit 1
+---
+error: expected expression, found '->'
+  --> FILE:1:9
+exit 1
+---
+error: expected expression, found '->'
+  --> FILE:1:12
+exit 1
+---
+error: expected expression, found ','
+  --> FILE:1:6
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:1:17
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected ')' after lambda parameters
+  --> FILE:1:16
+  = help: lambda syntax: (a, b) -> expr
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_"a"("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##_"a"("what went wrong") — `:! ##_"a"` is where a kind stands alone
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_1("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##_1("what went wrong") — `:! ##_1` is where a kind stands alone
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_x("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##_x("what went wrong") — `:! ##_x` is where a kind stands alone
+exit 1
+---
+error: unexpected token: '##_'
+  --> FILE:1:7
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '##_'
+  --> FILE:1:9
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '##_'
+  --> FILE:1:9
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_"a"("…")
+  --> FILE:1:6
+  = help: write it together, with the message in parentheses: ##_"a"("what went wrong") — `:! ##_"a"` is where a kind stands alone
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_"a"("…")
+  --> FILE:1:4
+  = help: write it together, with the message in parentheses: ##_"a"("what went wrong") — `:! ##_"a"` is where a kind stands alone
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_"a"("…")
+  --> FILE:1:10
+  = help: write it together, with the message in parentheses: ##_"a"("what went wrong") — `:! ##_"a"` is where a kind stands alone
+exit 1
+---
+error: array index must be Int, got (Any) -> Any
+  --> FILE:2:6
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Function
+  --> FILE:2
+exit 1
+---
+Runtime error: a navigation step is a position (Int) or a dictionary key (String), got Function
+  --> FILE:2
+exit 1
+---
+Runtime error: array index out of bounds: index 2 for array of length 1
+  --> FILE:2
+exit 1
+---
+error: expected '##' for error type (missing second #)
+  --> FILE:1:18
+  = help: error types use ## prefix: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+error: invalid boolean literal: digit 5 is not valid after '#'
+  --> FILE:1:18
+  = help: use '#0' (or its Unicode equivalent) for false, '#1' for true
+exit 1
+---
+error: expected '##' for error type (missing second #)
+  --> FILE:1:18
+  = help: error types use ## prefix: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:6
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected '{' to start block
+  --> FILE:1:17
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:1:17
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:1:17
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected expression, found '#'
+  --> FILE:1:5
+exit 1
+---
+error: invalid boolean literal: digit 5 is not valid after '#'
+  --> FILE:1:6
+  = help: use '#0' (or its Unicode equivalent) for false, '#1' for true
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x"a"'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x'a''
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x"a"'
+  --> FILE:2:7
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable '_x"a"'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'x"a"x'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+warning: match expression returns values but result is unused
+  --> FILE:1:1
+  = help: assign it — `r = ?? v { … }` — or give each arm a block: `pattern => { … }`
+warning: this '??' has no '_' arm: a value no arm matches stops the program
+  --> FILE:1:1
+  = help: add `_ => …` for every other value — or, if no other value can arrive, catch the error where it matters with `!?`
+error: undefined variable '_"a"'
+  --> FILE:1:8
+  = help: variables must be defined before use
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##_'a'("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##_'a'("what went wrong") — `:! ##_'a'` is where a kind stands alone
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot index into Unit — expected array, tuple, or string
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: arithmetic requires numeric operands: Unit, Int
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: array element 2 has type Int, but expected Unit (same as first element)
+  --> FILE:1:10
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+error: unexpected token: '$!'
+  --> FILE:1:28
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '$#'
+  --> FILE:1:27
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '$!!'
+  --> FILE:1:28
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '+'
+  --> FILE:1:28
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:1:27
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected token: '$!'
+  --> FILE:1:38
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '$!'
+  --> FILE:2:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '.'
+  --> FILE:1:27
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:27
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected token: "x"
+  --> FILE:1:28
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '|>'
+  --> FILE:1:28
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected parameter name in lambda
+  --> FILE:1:20
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:1:14
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:1:17
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected ')' after lambda parameters
+  --> FILE:1:16
+  = help: lambda syntax: (a, b) -> expr
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:1:14
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:1:14
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected expression, found ')'
+  --> FILE:1:19
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot get length of Function - only arrays, tuples, and strings have length
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot index into Function — expected array, tuple, or string
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: arithmetic requires numeric operands: Function, Int
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is Function
+help: use d.a on a #(…) — for a position, use x[1]
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: unexpected token: ')'
+  --> FILE:1:22
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected expression, found ')'
+  --> FILE:1:21
+exit 1
+---
+error: unexpected token: ')'
+  --> FILE:1:22
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: arithmetic requires numeric operands: Int, Function
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: arithmetic requires numeric operands: Int, Function
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: logical not on non-boolean type: (Any) -> Any
+  --> FILE:1:6
+Runtime error: logical NOT requires boolean operand, got Function
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined variable 'g'
+  --> FILE:1:22
+  = help: variables must be defined before use
+exit 1
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'f'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: logical operation on non-boolean type: (Any) -> Any
+  --> FILE:1:5
+Runtime error: logical OR requires boolean operands, got Function
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'y'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+1##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:3:15
+  = '_err' was declared at 1:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:2:15
+  = '_err' was declared at 1:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: unexpected token: '{'
+  --> FILE:2:5
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:2:14
+  = '_err' was declared at 1:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+##Div(modulo by zero)
+##Div(modulo by zero)
+##Div(modulo by zero)
+warning: type mismatch: '_err' was Error but assigned Int
+  --> FILE:3:9
+exit 0
+---
+##Key(no key 'b' in dictionary — available: a)
+##Key(no key 'b' in dictionary — available: a)
+##Key(no key 'b' in dictionary — available: a)
+exit 0
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:2:11
+  = '_err' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+##Div(modulo by zero)
+##Div(modulo by zero)
+exit 0
+---
+<funct/1>1
+<funct/1>1
+<lambd/1>
+<funct/1>
+[<funct/1>, <lambd/1>]
+(##(), 1, <funct/1>)(##->, 1, <lambd/1>)
+<funct/1>
+<lambd/1>
+exit 0
+---
+warning: type mismatch: 'a' was [Int] but assigned [String]
+  --> FILE:2:1
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+warning: type mismatch: 'a' was Int but assigned [String]
+  --> FILE:2:1
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+warning: type mismatch: 'a' was Int but assigned String
+  --> FILE:2:1
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+error: expected expression, found '*'
+  --> FILE:2:8
+exit 1
+---
+warning: type mismatch: 'a' was Int but assigned [Int]
+  --> FILE:2:1
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+warning: type mismatch: 'a' was Int but assigned Bool
+  --> FILE:2:1
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+warning: type mismatch: 'a' was Int but assigned String
+  --> FILE:2:1
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1
+---
+Runtime error: modulo by zero
+  --> FILE:2
+exit 1

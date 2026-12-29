@@ -1,0 +1,25 @@
+// A function read as a value captures nothing: it sees its parameters, its own
+// names and the constants, as when it is called by its name (MEM-2). It took what
+// its body names from wherever it was read, so in the browser's tree-walker the
+// `twice` that `f` calls was the PARAMETER of `via`: `'twice' is not a function`.
+// And in the register VMs a function that names a constant was compiled again
+// as a lambda, with a new identity each time (GLB-200).
+
+K := 10
+SUM := K + 5
+twice(x) { <~ x * 2 }
+f(x) { <~ twice(x) + K + SUM }
+
+via(twice) {
+    g = f
+    <~ g(twice)
+}
+hand(twice) { <~ f }
+
+>> via(1) " " f(1) ¶
+h = hand(5)
+>> h(1) " " ([1, 2]$> h) ¶
+
+>> (h == f) " " (hand(1) == hand(2)) " " f " " h ¶
+>> f#? ¶
+>> (?? h { f => "it is f"  _ => "another" }) ¶

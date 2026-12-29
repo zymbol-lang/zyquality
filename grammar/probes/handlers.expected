@@ -1,0 +1,325 @@
+6 ##Div(modulo by zero)
+exit 0
+---
+6 e
+exit 0
+---
+#0e
+exit 0
+---
+2e
+exit 0
+---
+6
+Runtime error: ##Div(modulo by zero)
+  --> FILE:1
+exit 1
+---
+#1
+exit 0
+---
+6 ##Div(modulo by zero)
+exit 0
+---
+error: undefined variable 'x'
+  --> FILE:1:23
+  = help: variables must be defined before use
+exit 1
+---
+6##Foo(a)
+exit 0
+---
+Runtime error: ##Foo(a)
+  --> FILE:2
+exit 1
+---
+5
+no
+warning: unused variable 'y'
+  --> FILE:2:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: unexpected '=': 'y' was read as part of the expression before it
+  --> FILE:1:25
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+error: unexpected '=': 'y' was read as part of the expression before it
+  --> FILE:1:16
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+6 ##Div(modulo by zero)
+f
+exit 0
+---
+6 ##Div(modulo by zero)
+f
+exit 0
+---
+##Div(modulo by zero)
+f
+exit 0
+---
+6 ##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 2)
+exit 0
+---
+6 ##Div(modulo by zero)
+exit 0
+---
+6 ##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 1)
+exit 0
+---
+6 ##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 1)
+exit 0
+---
+6 ##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 1)
+exit 0
+---
+6 ##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 1)
+exit 0
+---
+6 ##Div(modulo by zero)
+6b
+exit 0
+---
+6 #1##Div(modulo by zero)
+6b ##Index(array index out of bounds: index 9 for array of length 1)
+exit 0
+---
+error: expected expression, found '$!!'
+  --> FILE:2:4
+exit 1
+---
+6 aa
+a
+exit 0
+---
+6 a
+a
+exit 0
+---
+6 a
+exit 0
+---
+ok ##Div(modulo by zero)
+exit 0
+---
+##Index(array index out of bounds: index 5 for array of length 1) ##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+x ##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+x ##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+x ##Div(modulo by zero)
+exit 0
+---
+error: cannot access underscore variable '_err' from inner scope
+  --> FILE:1:76
+  = '_err' was declared at 1:17
+  = help: underscore variables are strictly local to their declaration block: '_err' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+##Type(cannot index into Unit — expected array, tuple, or string) ##Type(cannot index into Unit — expected array, tuple, or string) ##Type(cannot index into Unit — expected array, tuple, or string)
+exit 0
+---
+y ##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+a ##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+b ##Index(array index out of bounds: index 5 for array of length 1) ##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+##Index(array index out of bounds: index 5 for array of length 1) 1
+exit 0
+---
+##Index(array index out of bounds: index 5 for array of length 1) 1
+##Div(modulo by zero)
+##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+##Index(array index out of bounds: index 5 for array of length 1) ##Div(modulo by zero)
+##Index(array index out of bounds: index 5 for array of length 1)
+exit 0
+---
+##Index(array index out of bounds: index 5 for array of length 1) ##Div(modulo by zero)
+exit 0
+---
+##Div(modulo by zero) ##Index(array index out of bounds: index 5 for array of length 1)
+##Index(array index out of bounds: index 6 for array of length 1)
+exit 0
+---
+error: undefined variable '_err'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+##Div(modulo by zero)
+##Div(modulo by zero)
+exit 0
+---
+##Type(arithmetic requires numeric operands: Unit, Int) ##Type(arithmetic requires numeric operands: Unit, Int)
+exit 0
+---
+##Div(modulo by zero)
+##Div(modulo by zero)
+##Div(modulo by zero)
+##Div(modulo by zero)
+exit 0
+---
+##Foo(a)
+end
+exit 0
+---
+##Foo(a)
+exit 0
+---
+##Foo(a)
+exit 0
+---
+##Foo(a)
+warning: unused variable 'e'
+  --> FILE:1:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+##Foo(a)
+exit 0
+---
+no[1]
+exit 0
+---
+##Foo(a)
+exit 0
+---
+##Foo(a)
+exit 0
+---
+##Foo(a)
+exit 0
+---
+after[##Foo(a), ##Foo(a)]
+exit 0
+---
+a##Foo(a)
+exit 0
+---
+tfin##Foo(a)
+exit 0
+---
+1##Foo(a)
+exit 0
+---
+##Foo(a)
+exit 0
+---
+after##Foo(a)
+exit 0
+---
+error: expected expression, found '~'
+  --> FILE:1:11
+exit 1
+---
+tc
+exit 0
+---
+tc
+exit 0
+---
+tc
+warning: unreachable code: this statement comes after '<~', which always leaves the block
+  --> FILE:2:2
+  = help: delete it, or move it above the exit
+exit 0
+---
+p
+Runtime error: ##Foo(a)
+  --> FILE:2
+exit 1
+---
+1
+warning: unused variable 'y'
+  --> FILE:2:18
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: ##Foo(a)
+  --> FILE:2
+exit 1
+---
+1f##Foo(a)
+warning: unused variable 'y'
+  --> FILE:1:30
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+##Foo(a)
+7
+warning: unused variable 'i'
+  --> FILE:1:15
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'j'
+  --> FILE:1:26
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'z'
+  --> FILE:1:37
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+3##Foo(a)
+exit 0
+---
+error: unexpected '=': 'r' was read as part of the expression before it
+  --> FILE:1:22
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+Runtime error: sort comparator must return a Bool, got Error
+  --> FILE:1
+exit 1
+---
+Runtime error: filter lambda must return boolean, got Error
+  --> FILE:1
+exit 1
+---
+##Foo(a)
+exit 0
+---
+##Foo(a)
+exit 0
+---
+##Foo(a)
+exit 0
+---
+5##Foo(a)
+exit 0
+---
+f##Div(modulo by zero)
+exit 0
+---
+f##Div(modulo by zero)
+exit 0
+---
+ab1
+exit 0
+---
+0abd
+exit 0
+---
+012d
+exit 0
+---
+12012d
+exit 0
+---
+a##Div(modulo by zero)zd
+exit 0

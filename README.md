@@ -95,10 +95,10 @@ loud.
 
 | | |
 |---|---|
-| `corpus/` | 714 `.zy` files, 708 with a `.expected` golden (2026-10-25) |
+| `corpus/` | 793 `.zy` files, 787 with a `.expected` golden (2026-12-29) |
 | `corpus.toml` | which engine may be judged on which file, and why not — 19 rules, each with its reason |
 | `dropped.tsv` | what was retired from the corpus, when, and what holds its question now |
-| `reject/` | 57 forms every engine must refuse — `@reject:` for a live bug, `@reject-pending:` for a rule decided and not yet built |
+| `reject/` | 76 forms every engine must refuse — `@reject:` for a live bug, `@reject-pending:` for a rule decided and not yet built |
 | `engines.toml` | how to run each engine |
 | `suites.toml` | the script suites, so `zyq suite` runs them too |
 | `fmt/` | formatter properties P1–P4, and its baseline |
@@ -109,6 +109,7 @@ loud.
 | `messages/` | the diagnostic inventory (`extract.py`: what exists) and its other half (`reach.py`: what any program provokes), each against a list baseline |
 | `addressing/` | the bracket rule crossed with the whole action vocabulary |
 | `cost/` | auto-free and complexity, asserted as ratios against their own control |
+| `grammar/` | programs nobody wrote: do the four engines take the same ones, and answer the same |
 | `lsp/` | the corpus through the language server, against `zymbol check` |
 | `coverage/` | which code no test executes — a list to read, outside the gate on purpose |
 | `stress/` | the memory guard (D-35) against a machine's last byte, uncapped beside a watchdog — never in the gate, refused without `ZYQ_STRESS=yes` |
@@ -119,7 +120,7 @@ loud.
 
 `zyq` answers *do the engines agree*. Many questions are not that shape and are
 scripts, registered in `suites.toml` so `zyq suite` runs them anyway — `zyq
-suites` lists all fourteen and what each needs. Five of them, at length:
+suites` lists them all and what each needs. Five of them, at length:
 
 - **`fmt/`** — only one engine has a formatter, so there is nothing to compare;
   what is checked is that formatting preserves reparse, idempotence, semantics

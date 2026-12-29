@@ -1,0 +1,32 @@
+// `$!!` on an error leaves the function, and the expression around it with it.
+// The tree-walker finished the expression first: `x$!! + 1` went on to add,
+// `>> x$!!` printed the error and `f(x$!!, h())` still called `h` (ZYTW-023).
+
+h() {
+    >> "h ran "
+    <~ 1
+}
+two(a, b) { <~ a + b }
+
+adds(x) { <~ x$!! + 1 }
+prints(x) {
+    >> x$!! ¶
+    <~ "after"
+}
+calls(x) { <~ two(x$!!, h()) }
+lists(x) { <~ [1, x$!!, h()] }
+asks(x) {
+    ? x$!! > 0 { <~ "positive" }
+    <~ "not positive"
+}
+walks(x) {
+    @ e:x$!! { >> e " " }
+    <~ "walked"
+}
+
+>> adds(1) " " adds(##Foo("a")) ¶
+>> prints(##Foo("b")) ¶
+>> calls(2) " " calls(##Foo("c")) ¶
+>> lists(##Foo("d")) ¶
+>> asks(5) " " asks(##Foo("e")) ¶
+>> walks([1, 2]) " " walks(##Foo("f")) ¶

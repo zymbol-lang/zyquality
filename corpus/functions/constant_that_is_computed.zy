@@ -1,0 +1,18 @@
+// A constant is global (MEM-1), whether it is written as a literal or computed.
+// The register VM knew only the literal ones inside a function: `K := 5 + 5`
+// there was `undefined variable: K` (GLB-195).
+
+LITERAL := 10
+SUM     := LITERAL + 5
+NAMES   := ["a", "b"]$+ "c"
+twice(n) { <~ n * 2 }
+CALLED  := twice(SUM)
+
+f(x) { <~ x + SUM }
+g() { <~ NAMES$# + CALLED }
+h() {
+    pick = (i -> NAMES[i])
+    <~ pick(3)
+}
+
+>> f(1) " " g() " " h() ¶

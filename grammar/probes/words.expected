@@ -1,0 +1,670 @@
+error: '@!' outside a loop
+  --> FILE:1:1
+  = help: '@!' breaks the enclosing '@' loop; there is none here. A function or lambda body does not see the caller's loops.
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: '@!' outside a loop
+  --> FILE:2:1
+  = help: '@!' breaks the enclosing '@' loop; there is none here. A function or lambda body does not see the caller's loops.
+exit 1
+---
+error: no enclosing loop is labelled 'nope'
+  --> FILE:1:1
+  = help: '@!' is inside no loop at all. A function or lambda body does not see the caller's loops.
+exit 1
+---
+error: undefined function: 'f'
+  --> FILE:1:1
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+error: undefined function: 'f'
+  --> FILE:1:4
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+error: undefined function: 'f'
+  --> FILE:1:9
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined function: 'f'
+  --> FILE:1:5
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: undefined function: 'f'
+  --> FILE:1:6
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+warning: unused variable 'arr'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: array element 2 has type String, but expected Int (same as first element)
+  --> FILE:1:11
+  = help: all array elements must have the same type — write `#[…]` if the mix is deliberate
+exit 1
+---
+error: cannot access underscore variable '_o' from inner scope
+  --> FILE:2:11
+  = '_o' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_o' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: '###' requires a numeric value, got String
+  --> FILE:1:5
+  = help: to read a text as a number, write #|text|
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unary - on non-numeric type: String
+  --> FILE:1:6
+Runtime error: negation requires numeric operand, got String
+  --> FILE:1
+exit 1
+---
+error: function 'f' expects 1 argument(s), but 2 were provided
+  --> FILE:2:1
+  = help: expected signature: f(a)
+exit 1
+---
+error: function 'f' expects 1 argument(s), but 2 were provided
+  --> FILE:2:4
+  = help: expected signature: f(a)
+exit 1
+---
+error: 'H' is read from outside this function
+  --> FILE:2:10
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'H' as one
+exit 1
+---
+error: argument 1 of 'f' is an output parameter '<~' and needs a variable, not an expression
+  --> FILE:2:3
+  = help: '<~' writes the change back into the caller's variable; there is nowhere to write an expression back to — assign it to a variable first
+exit 1
+---
+error: collection update ($~) requires a place to write
+  --> FILE:2:1
+  = help: use: arr[i]$~ value, arr[i>j]$~ value, or d.key$~ value
+exit 1
+---
+error: expected field name after '.'
+  --> FILE:3:1
+  = help: member access requires a field name: object.field
+exit 1
+---
+error: expected '|' after format operator '#,'
+  --> FILE:2:6
+  = help: format expression syntax: #,|expr| or #,.N|expr|
+exit 1
+---
+error: expected error type name after '##'
+  --> FILE:1:19
+  = help: valid error types: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+error: expected '}' to close block
+  --> FILE:2:1
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected ']', '..', or ':' after index
+  --> FILE:2:1
+  = help: remove syntax: $-[index], $-[start..end], or $-[start:count]
+exit 1
+---
+exit 0
+---
+error: unexpected token: '_'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected parameter name
+  --> FILE:1:3
+  = help: parameters must be identifiers
+exit 1
+---
+error: expected expression, found '_'
+  --> FILE:1:3
+exit 1
+---
+error: expected expression, found '_'
+  --> FILE:1:6
+exit 1
+---
+1
+exit 0
+---
+6
+exit 0
+---
+2
+warning: this branch never runs: its condition is always #0
+  --> FILE:1:12
+  = help: remove the dead code, or make the condition depend on something that can change
+exit 0
+---
+error: expected '{' to start block
+  --> FILE:2:21
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: '°_' anchors the name above the loop, where '_' makes it unreadable
+  --> FILE:1:1
+  = help: write '_total°' for a private value that lives through every iteration of the loop
+exit 1
+---
+3
+exit 0
+---
+error: unexpected token: '_'
+  --> FILE:1:12
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '_'
+  --> FILE:1:12
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+exit 0
+---
+5
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: `°` has no effect in output context — use `>> x_ ¶`
+  --> FILE:2:4
+  = help: the `°` marker is for initialization in assignments, not for reading
+error: undefined variable 'x_'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:11
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:12
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:5
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:5
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:6
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:2:6
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:2:6
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:6
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:6
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:10
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: unexpected token: '1'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:8
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:17
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:5
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:5
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:10
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:11
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:5
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:25
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: ranges can only be used in for-each loops
+  --> FILE:1:10
+  = help: write '@ name:a..b { … }'; a range is not a value
+exit 1
+---
+error: expected variable name after \
+  --> FILE:3:1
+  = help: syntax: \variable to explicitly destroy a variable
+exit 1
+---
+error: invalid character in string interpolation
+  --> FILE:1:5
+  = help: interpolation must be {identifier} — use \{ for a literal brace
+exit 1
+---
+error: invalid character in string interpolation
+  --> FILE:1:5
+  = help: interpolation must be {identifier} — use \{ for a literal brace
+exit 1
+---
+error: invalid character in string interpolation
+  --> FILE:2:6
+  = help: interpolation must be {identifier} — use \{ for a literal brace
+exit 1
+---
+error: empty string interpolation {}
+  --> FILE:1:4
+  = help: provide a variable name: {varname}
+exit 1
+---
+error: unterminated string interpolation
+  --> FILE:1:4
+  = help: close the interpolation with }
+exit 1
+---
+error: unterminated string literal
+  --> FILE:1:4
+  = help: add closing " to end the string
+exit 1
+---
+error: expected closing ' for char literal
+  --> FILE:1:4
+exit 1
+---
+error: expected closing ' for char literal
+  --> FILE:1:4
+exit 1
+---
+error: invalid escape sequence: '\q'
+  --> FILE:1:4
+  = help: the escapes are \n \t \r \0 \\ \' \" \{ \} — a backslash is written \\, and any other character as it is
+exit 1
+---
+error: expected closing ' for char literal
+  --> FILE:1:4
+exit 1
+---
+error: Unterminated multi-line comment
+  --> FILE:1:7
+  = help: add */ to close the comment
+exit 1
+---
+error: unmatched '}' in string
+  --> FILE:1:4
+  = help: the escape is symmetric — write \} for a literal brace, as \{ is for the opening one
+exit 1
+---
+error: invalid Unicode code point: 0x110000 (hexadecimal 110000)
+  --> FILE:1:4
+exit 1
+---
+error: expected binary digits after base prefix
+  --> FILE:1:4
+exit 1
+---
+error: expected expression, found '_'
+  --> FILE:1:6
+exit 1
+---
+9007199254740993
+exit 0
+---
+error: invalid character in string interpolation
+  --> FILE:1:5
+  = help: interpolation must be {identifier} — use \{ for a literal brace
+exit 1
+---
+error: unexpected character: '$'
+  --> FILE:1:7
+exit 1
+---
+error: unexpected token: '#'
+  --> FILE:1:7
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: invalid escape sequence: '\u'
+  --> FILE:1:5
+  = help: the escapes are \n \t \r \0 \\ \' \" \{ \} — a backslash is written \\, and any other character as it is
+exit 1
+---
+error: an error kind is written together: ##Index
+  --> FILE:1:21
+exit 1
+---
+error: an error kind is written together: ##Index
+  --> FILE:1:21
+exit 1
+---
+error: an error kind is written together: ##Index
+  --> FILE:1:21
+exit 1
+---
+error: expected error type name after '##'
+  --> FILE:2:1
+  = help: valid error types: ##Div, ##Index, ##Key, ##Range, ##Type, ##Parse, ##IO, ##Network, ##DB, ##Time, ##_
+exit 1
+---
+a
+exit 0
+---
+error: an error kind is written together: ##Foo
+  --> FILE:1:21
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##Foo("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##Foo("what went wrong") — `:! ##Foo` is where a kind stands alone
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##Foo("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##Foo("what went wrong") — `:! ##Foo` is where a kind stands alone
+exit 1
+---
+error: an error kind in an expression builds an error value, and needs its message: ##Foo("…")
+  --> FILE:1:5
+  = help: write it together, with the message in parentheses: ##Foo("what went wrong") — `:! ##Foo` is where a kind stands alone
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:1:8
+  = help: variables must be defined before use
+error: undefined function: 'f'
+  --> FILE:1:6
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+error: undefined function: 'f'
+  --> FILE:2:4
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+error: undefined function: 'f'
+  --> FILE:1:4
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+error: undefined variable 'b'
+  --> FILE:2:6
+  = help: variables must be defined before use
+error: undefined variable 'c'
+  --> FILE:2:9
+  = help: variables must be defined before use
+error: function 'f' expects 1 argument(s), but 2 were provided
+  --> FILE:2:4
+  = help: expected signature: f(a)
+exit 1
+---
+error: expected '|' to close format expression
+  --> FILE:1:14
+  = help: format expression syntax: #,|expr|
+exit 1
+---
+error: expected '|' to close format expression
+  --> FILE:1:16
+  = help: format expression syntax: #^|expr|
+exit 1
+---
+error: expected '|' after format operator '#,'
+  --> FILE:1:6
+  = help: format expression syntax: #,|expr| or #,.N|expr|
+exit 1
+---
+error: expected ')' to close grouped expression
+  --> FILE:2:1
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+error: expected ')' after function arguments
+  --> FILE:2:1
+  = help: function call syntax: name(arg1, arg2, ...)
+exit 1
+---
+error: expected ']' to close array literal
+  --> FILE:2:1
+  = help: array literals must be enclosed in brackets
+exit 1
+---
+error: expected '|' after base prefix '0b'
+  --> FILE:1:7
+  = help: base conversion syntax: 0b|expr|
+exit 1
+---
+error: expected '|' after precision
+  --> FILE:1:7
+  = help: truncate expression syntax: #!N|expr|
+exit 1
+---
+error: expected '|' after precision
+  --> FILE:1:8
+  = help: round expression syntax: #.N|expr|
+exit 1
+---
+error: expected expression, found '\>'
+  --> FILE:1:16
+exit 1
+---
+error: expected ')' after lambda parameters
+  --> FILE:1:24
+  = help: lambda syntax: (a, b) -> expr
+exit 1
+---
+error: expected parameter name in lambda
+  --> FILE:1:16
+  = help: lambda parameters must be identifiers: (a, b) -> expr
+exit 1
+---
+error: expected ')' after pipe arguments
+  --> FILE:2:1
+  = help: pipe syntax: value |> func(_)
+exit 1
+---
+error: expected expression, found '<='
+  --> FILE:1:5
+exit 1
+---
+error: expected expression, found '@:o'
+  --> FILE:1:26
+exit 1
+---
+error: unexpected token: '}'
+  --> FILE:2:11
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected '|' after base prefix '0x'
+  --> FILE:1:6
+  = help: base conversion syntax: 0x|expr|
+exit 1
+---
+error: expected '|' after format operator '#,'
+  --> FILE:1:6
+  = help: format expression syntax: #,|expr| or #,.N|expr|
+exit 1
+---
+5
+exit 0
+---
+error: expected '|' after format operator '#,'
+  --> FILE:1:8
+  = help: format expression syntax: #,|expr| or #,.N|expr|
+exit 1
+---
+error: expected '|' after format operator '#^'
+  --> FILE:1:6
+  = help: format expression syntax: #^|expr| or #^.N|expr|
+exit 1
+---
+error: expected '|' after format operator '#^'
+  --> FILE:1:8
+  = help: format expression syntax: #^|expr| or #^.N|expr|
+exit 1
+---
+error: expected '|' after precision
+  --> FILE:1:7
+  = help: round expression syntax: #.N|expr|
+exit 1
+---
+error: expected '|' after precision
+  --> FILE:1:7
+  = help: truncate expression syntax: #!N|expr|
+exit 1
+---
+error: expected '|' after base prefix '0b'
+  --> FILE:1:6
+  = help: base conversion syntax: 0b|expr|
+exit 1
+---
+error: expected '|' after base prefix '0b'
+  --> FILE:1:6
+  = help: base conversion syntax: 0b|expr|
+exit 1
+---
+error: expected '|' after precision
+  --> FILE:1:7
+  = help: round expression syntax: #.N|expr|
+exit 1
+---
+error: expected expression, found '||'
+  --> FILE:1:4
+exit 1
+---
+error: expected expression, found '='
+  --> FILE:1:8
+exit 1
+---
+error: expected '|' after precision
+  --> FILE:2:7
+  = help: round expression syntax: #.N|expr|
+exit 1
+---
+0b00110001
+exit 0
+---
+1
+exit 0
+---
+error: expected '|' after precision
+  --> FILE:1:8
+  = help: round expression syntax: #.N|expr|
+exit 1
+---
+error: expected hexadecimal digits after base prefix
+  --> FILE:1:4
+exit 1
+---
+error: expected '|' after format operator '#,'
+  --> FILE:1:7
+  = help: format expression syntax: #,|expr| or #,.N|expr|
+exit 1
+---
+1<lambd/1>
+exit 0
+---
+1<lambd/1>
+exit 0
+---
+error: expected ')' to close grouped expression
+  --> FILE:1:7
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+error: expected ')' after arguments
+  --> FILE:2:10
+exit 1
+---
+error: expected ')' after arguments
+  --> FILE:1:15
+exit 1
+---
+error: expected expression, found '@!'
+  --> FILE:1:5
+exit 1
+---
+error: expected expression, found '@>'
+  --> FILE:1:5
+exit 1
+---
+error: expected expression, found '@:a>'
+  --> FILE:1:13
+exit 1
+---
+error: expected expression, found '@:a!'
+  --> FILE:1:13
+exit 1
+---
+error: expected expression, found '@'
+  --> FILE:1:5
+exit 1
+---
+error: expected expression, found '@~'
+  --> FILE:1:5
+exit 1

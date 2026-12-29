@@ -1,0 +1,5 @@
+// @reject: an item of `>>` ends with its line, so `$#` on the next one has
+// @reject: nothing on its left. The browser engines joined it to `v` (ZYJS-095).
+v = [1, 2]
+>> v
+$# ¶

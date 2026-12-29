@@ -1,0 +1,29 @@
+// `_err` is the one of the clause it is read in, and a `!?` written inside that
+// clause gives it a new value, as any variable of the block (MEM-7, GLB-196).
+// The register VM kept one place for each `!?` and went on reading the inner one:
+// Unit where the inner one had not failed.
+
+!? { >> 1 % 0 } :! {
+    !? { >> "ok " } :! { >> "never" }
+    >> _err ¶
+}
+
+!? { >> 1 % 0 } :! {
+    !? { >> [1][5] } :! { >> _err ¶ }
+    >> _err ¶
+}
+
+// Three deep: every one on the way holds the last error.
+!? { >> 1 % 0 } :! {
+    !? { >> [1][5] } :! {
+        !? { >> #(a: 1)["b"] } :! { >> _err ¶ }
+        >> _err ¶
+    }
+    >> _err ¶
+}
+
+// A `:>` copied where a `<~` leaves has its own `:!`.
+f() {
+    !? { >> 1 % 0 } :! { <~ _err } :> { !? { >> [1][5] } :! { >> _err " " } }
+}
+>> f() ¶

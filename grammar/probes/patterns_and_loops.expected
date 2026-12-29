@@ -1,0 +1,382 @@
+warning: type mismatch: 'arr' was [Int] but assigned String
+  --> FILE:2:1
+error: undefined variable '°'
+  --> FILE:2:12
+  = help: variables must be defined before use
+exit 1
+---
+error: expected '[' to open extraction group
+  --> FILE:2:14
+  = help: each group must be wrapped: [path] or [path1, path2]
+exit 1
+---
+warning: logical operation on non-boolean type: Int
+  --> FILE:1:5
+Runtime error: logical AND requires boolean operands, got Int
+  --> FILE:1
+exit 1
+---
+warning: logical operation on non-boolean type: Int
+  --> FILE:1:5
+Runtime error: logical OR requires boolean operands, got Int
+  --> FILE:1
+exit 1
+---
+2
+3
+4
+5
+warning: range direction is decided at runtime: if the end turns out to be lower than the start, this loop counts down instead of not running. Guard the empty case.
+  --> FILE:1:5
+exit 0
+---
+Runtime error: can only iterate over ranges, arrays, strings, tuples and dictionaries, got Bool
+  --> FILE:1
+exit 1
+---
+[[1, 2], [3, 4]]
+exit 0
+---
+Runtime error: array index out of bounds: index 3 for array of length 2
+  --> FILE:2
+exit 1
+---
+error: undefined variable 'x'
+  --> FILE:2:15
+  = help: variables must be defined before use
+exit 1
+---
+error: expected navigation step: a position (integer or variable) or a dictionary key (string)
+  --> FILE:2:8
+  = help: valid nav index: arr[1>2], arr[n>m], arr[(a)>(b)], arr[1>2..4]
+exit 1
+---
+12
+exit 0
+---
+12
+exit 0
+---
+error: expected identifier, '*rest', or '_' in array destructure
+  --> FILE:1:4
+exit 1
+---
+error: expected identifier, '*rest', or '_' in array destructure
+  --> FILE:1:2
+exit 1
+---
+12
+exit 0
+---
+12
+exit 0
+---
+error: unexpected token in tuple destructure pattern
+  --> FILE:1:4
+exit 1
+---
+12
+exit 0
+---
+12
+exit 0
+---
+error: unexpected token in tuple destructure pattern
+  --> FILE:1:8
+exit 1
+---
+error: a dictionary pattern takes `key: name` pairs
+  --> FILE:1:1
+  = help: `#(name: n) = d` unpacks a dictionary; write `(a, b) = t` to take a tuple apart, by position
+exit 1
+---
+12
+exit 0
+---
+error: expected identifier, '*rest', or '_' in array destructure
+  --> FILE:1:6
+exit 1
+---
+12
+exit 0
+---
+12
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected expression, found ','
+  --> FILE:1:8
+exit 1
+---
+error: expected expression, found ','
+  --> FILE:1:6
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected expression, found ','
+  --> FILE:1:8
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected parameter name
+  --> FILE:1:8
+  = help: parameters must be identifiers
+exit 1
+---
+error: expected parameter name
+  --> FILE:1:5
+  = help: parameters must be identifiers
+exit 1
+---
+error: expected ')' after parameters
+  --> FILE:1:5
+  = help: function syntax: name(params) { }
+exit 1
+---
+error: unexpected token: '->'
+  --> FILE:1:13
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '->'
+  --> FILE:1:11
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected ')' to close the dictionary
+  --> FILE:1:12
+  = help: a dictionary is written #(key: value, key2: value2)
+exit 1
+---
+error: expected ']' to close list pattern
+  --> FILE:1:20
+exit 1
+---
+1
+exit 0
+---
+error: expected ']' to close list pattern
+  --> FILE:1:21
+exit 1
+---
+error: expected expression, found ')'
+  --> FILE:2:12
+exit 1
+---
+error: function 'f' expects 2 argument(s), but 1 were provided
+  --> FILE:2:1
+  = help: expected signature: f(a, b)
+exit 1
+---
+error: undefined function: 'in'
+  --> FILE:2:1
+  = help: functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
+exit 1
+---
+error: unexpected token: '#?'
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:1:4
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected expression, found '}'
+  --> FILE:1:34
+exit 1
+---
+error: unexpected token: '$!!'
+  --> FILE:1:26
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: undefined variable 'r'
+  --> FILE:1:14
+  = help: variables must be defined before use
+exit 1
+---
+Runtime error: cannot compare values with operator '>': Tuple and String
+  --> FILE:1
+exit 1
+---
+error: expected '{' to start block
+  --> FILE:1:4
+  = help: blocks must be enclosed in braces
+exit 1
+---
+error: expected expression, found end of file
+  --> FILE:3:1
+exit 1
+---
+<lambd/1>
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected parameter name in lambda
+  --> FILE:2:9
+  = help: lambda syntax: x -> expr
+exit 1
+---
+error: unexpected '=': 'a' was read as part of the expression before it
+  --> FILE:1:10
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+error: expected field name after '.'
+  --> FILE:2:1
+  = help: member access requires a field name: object.field
+exit 1
+---
+warning: logical not on non-boolean type: Int
+  --> FILE:1:20
+error: cannot append Bool to [Int]: type mismatch
+  --> FILE:1:18
+  = help: expected element of type Int
+exit 1
+---
+error: cannot append Bool to [Int]: type mismatch
+  --> FILE:1:18
+  = help: expected element of type Int
+exit 1
+---
+Runtime error: cannot compare values with operator '>': Bool and Int
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot compare values with operator '>': Bool and Int
+  --> FILE:1
+exit 1
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot compare values with operator '>': Bool and Int
+  --> FILE:1
+exit 1
+---
+Runtime error: cannot compare values with operator '>': Bool and Int
+  --> FILE:1
+exit 1
+---
+a
+Runtime error: filter requires array, tuple, string or dictionary, got Bool
+  --> FILE:2
+exit 1
+---
+error: undefined variable 'v'
+  --> FILE:2:4
+  = help: variables must be defined before use
+exit 1
+---
+error: expected expression, found '$/'
+  --> FILE:2:4
+exit 1
+---
+Runtime error: cannot compare values with operator '>': Bool and Int
+  --> FILE:2
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:2:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+1
+exit 0
+---
+error: expected expression, found '_'
+  --> FILE:1:5
+exit 1
+---
+error: expected expression, found '_'
+  --> FILE:1:6
+exit 1
+---
+error: expected ')' after pipe arguments
+  --> FILE:1:21
+  = help: pipe syntax: value |> func(_)
+exit 1
+---
+error: expected expression, found '_'
+  --> FILE:2:6
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:1:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: expected ']' after index
+  --> FILE:2:8
+  = help: array indexing must use brackets: arr[index]
+exit 1
+---
+warning: unused variable 'g'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'h'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+warning: unused variable 'x'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+3
+exit 0
+---
+error: unexpected token: "abc"
+  --> FILE:1:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:1:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+exit 0
+---
+1
+1
+exit 0
+---
+error: undefined variable 'b'
+  --> FILE:1:2
+  = help: variables must be defined before use
+exit 1
+---
+1
+1
+exit 0
+---
+exit 0
+---
+exit 0
+---
+error: expected expression, found end of file
+  --> FILE:2:1
+exit 1
+---
+exit 0

@@ -1,0 +1,7 @@
+// @reject: `@outer i:1..3 { }` — the colon is what makes a label: `@:outer`. The
+// @reject: glued form was replaced in v0.0.4 and only the browser's lexer kept
+// @reject: it, so there `@n { }` was a loop with no end and here it goes round
+// @reject: `n` times (ZYJS-093).
+@outer i:1..3 {
+    >> i ¶
+}

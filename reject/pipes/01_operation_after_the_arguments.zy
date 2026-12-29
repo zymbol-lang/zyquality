@@ -1,0 +1,8 @@
+// @reject: `v |> f(_)#?` — a pipe ends with its arguments (GLB-188). Written
+// @reject: like this nobody can see whether `#?` asks about `f(_)` or about the
+// @reject: whole pipe; `(v |> f(_))#?` says which. The browser engines ran it
+// @reject: and both Rust engines refused it, and no suite asked.
+f(x) { <~ x }
+v = 1
+y = v |> f(_)#?
+>> y ¶

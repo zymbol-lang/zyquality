@@ -1,0 +1,257 @@
+error: function 'r' expects 1 argument(s), but 0 were provided
+  --> FILE:3:4
+  = help: expected signature: r(a)
+exit 1
+---
+error: function 'r' expects 1 argument(s), but 0 were provided
+  --> FILE:2:4
+  = help: expected signature: r(a)
+exit 1
+---
+error: argument 1 has type String, but function 'r' expects Number
+  --> FILE:3:6
+exit 1
+---
+Runtime error: 'r' is not a function
+  --> FILE:2
+exit 1
+---
+error: function 'r' expects 1 argument(s), but 0 were provided
+  --> FILE:3:4
+  = help: expected signature: r(a)
+exit 1
+---
+error: function 'r' expects 1 argument(s), but 0 were provided
+  --> FILE:3:4
+  = help: expected signature: r(a)
+exit 1
+---
+error: function 'r' expects 1 argument(s), but 0 were provided
+  --> FILE:3:4
+  = help: expected signature: r(a)
+exit 1
+---
+10
+exit 0
+---
+Runtime error: lambda expects 2 arguments, got 1
+  --> FILE:2
+exit 1
+---
+1
+exit 0
+---
+1
+exit 0
+---
+warning: unused variable 'base'
+  --> FILE:2:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'base' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'base' as one
+exit 1
+---
+error: unexpected '+=': 'base' was read as part of the expression before it
+  --> FILE:2:23
+  = help: a new statement starts on a new line, or after ';'
+exit 1
+---
+warning: unused variable 'base'
+  --> FILE:2:15
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+warning: unused variable 'base'
+  --> FILE:2:27
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'base' is read from outside this function
+  --> FILE:2:27
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'base' as one
+exit 1
+---
+warning: unused variable 'base'
+  --> FILE:2:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'base' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'base' as one
+exit 1
+---
+error: cannot reassign constant 'base'
+  --> FILE:2:8
+  = help: constants declared with ':=' cannot be modified
+exit 1
+---
+error: cannot reassign constant 'base'
+  --> FILE:2:8
+  = help: constants declared with ':=' cannot be modified
+exit 1
+---
+error: 'b' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'b' as one
+exit 1
+---
+warning: unused variable 'b'
+  --> FILE:2:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'b' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'b' as one
+exit 1
+---
+warning: this statement does nothing: `$/` builds a value and it is discarded
+  --> FILE:2:8
+  = help: remove it, or use the result — assign it, print it, or pass it on
+error: 'b' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'b' as one
+exit 1
+---
+warning: unused variable 'b'
+  --> FILE:2:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'b' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'b' as one
+exit 1
+---
+warning: unused variable 'b'
+  --> FILE:2:8
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: 'b' is read from outside this function
+  --> FILE:2:8
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'b' as one
+exit 1
+---
+11
+exit 0
+---
+error: 'r' is both a variable and a function in this file
+  --> FILE:2:1
+  = help: a file is one strong environment and a name designates one thing in it (the other is at line 1) — they do not collide today only because they are looked up in different tables
+exit 1
+---
+5
+exit 0
+---
+1
+exit 0
+---
+Runtime error: lambda expects 1 arguments, got 2
+  --> FILE:3
+exit 1
+---
+212
+exit 0
+---
+212
+exit 0
+---
+[1, 1][1][1, 1]
+exit 0
+---
+717
+exit 0
+---
+3
+exit 0
+---
+<funct/1>
+exit 0
+---
+<funct/0>
+exit 0
+---
+<funct/1>
+<funct/1>
+(##(), 1, <funct/1>)
+warning: unused variable 'v'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+<funct/0>
+Runtime error: expression is not callable
+  --> FILE:4
+exit 1
+---
+<funct/1>(##(), 1, <funct/1>)
+exit 0
+---
+<funct/1>(##(), 1, <funct/1>)
+exit 0
+---
+4<funct/1>
+exit 0
+---
+error: undefined variable 's'
+  --> FILE:1:42
+  = help: variables must be defined before use
+exit 1
+---
+<funct/1>
+warning: unused variable 's'
+  --> FILE:1:18
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+<funct/1>
+exit 0
+---
+<funct/1>
+exit 0
+---
+<funct/1>
+1
+exit 0
+---
+[1, 2]
+exit 0
+---
+[[2], [4]]
+exit 0
+---
+[2]
+exit 0
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+3#131
+exit 0
+---
+Runtime error: 'f' is not a function
+  --> FILE:2
+exit 1
+---
+3
+warning: type mismatch: 'f' was (Any) -> Any but assigned Int
+  --> FILE:4:1
+Runtime error: 'f' is not a function
+  --> FILE:2
+exit 1
+---
+error: 'f' is read from outside this function
+  --> FILE:2:19
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'f' as one
+exit 1
+---
+error: 'f' is read from outside this function
+  --> FILE:2:18
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'f' as one
+exit 1
+---
+error: 'f' is read from outside this function
+  --> FILE:2:18
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'f' as one
+exit 1
+---
+3
+##Type('f' is not a function)
+warning: type mismatch: 'f' was (Any) -> Any but assigned Int
+  --> FILE:4:1
+exit 0
+---
+##Type('f' is not a function)
+exit 0

@@ -236,6 +236,45 @@ needs = ["zymbol", "python3", "zyddt"]
 gate = true
 
 [[suite]]
+id = "grammar"
+cmd = ["./grammar/mutate.py"]
+desc = "12,000 programs with one token taken out, put in or changed: the Rust parser and the browser's take the same ones"
+needs = ["zymbol", "python3", "node", "web"]
+# `corpus/` asks about right programs and `reject/` about the wrong ones somebody
+# thought of. A form ONE parser takes was in neither: `x = 3 $ 4` ran in the
+# browser. See `grammar/README.md`.
+gate = true
+
+[[suite]]
+id = "marks"
+cmd = ["./grammar/mutate.py", "--marks"]
+desc = "every one and two punctuation marks in a row, in six kinds of place: taken or refused alike"
+needs = ["zymbol", "python3", "node", "web"]
+gate = true
+
+[[suite]]
+id = "answers"
+cmd = ["./grammar/answers.py"]
+desc = "the mutated programs that are still programs, run by the four engines: one answer"
+needs = ["zymbol", "python3", "node", "web"]
+gate = true
+
+[[suite]]
+id = "operands"
+cmd = ["./grammar/operands.py"]
+desc = "every operation over every type of value, in the four engines: 25,000 answers, or the same refusal in the same words"
+needs = ["zymbol", "python3", "node", "web"]
+gate = true
+
+[[suite]]
+id = "probes"
+cmd = ["./grammar/probes.py"]
+desc = "a thousand small programs, each with its output, its exit code and every diagnostic, in the four engines"
+needs = ["zymbol", "python3", "node", "web"]
+# What the four above find is written here, so it is asked every time.
+gate = true
+
+[[suite]]
 id = "complexity"
 cmd = ["./cost/sweep.py", "--counted"]
 desc = "every way to grow, edit and read a value × every place it can live: nothing copies it whole on every turn"

@@ -1,0 +1,5 @@
+// @reject: `[a, , b]` — a comma separates two items, and there is none between
+// @reject: these. Both Rust engines read it as `[a, b]`, and the browser too in
+// @reject: some places and not in others (GLB-193). `_` discards a position.
+[a, , b] = [1, 2]
+>> a b ¶

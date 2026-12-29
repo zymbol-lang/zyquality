@@ -1,0 +1,721 @@
+(##->, 1, <lambd/1>)
+exit 0
+---
+(##->, 1, <lambd/1>)
+exit 0
+---
+Runtime error: lambda expects 2 arguments, got 1
+  --> FILE:2
+exit 1
+---
+-3
+exit 0
+---
+0
+exit 0
+---
+2
+exit 0
+---
+Runtime error: lambda expects 1 arguments, got 0
+  --> FILE:2
+exit 1
+---
+warning: pipe expression has no placeholder '_'
+  --> FILE:2:5
+  = help: use '_' to indicate where the piped value should go
+Runtime error: lambda expects 1 arguments, got 0
+  --> FILE:2
+exit 1
+---
+12
+exit 0
+---
+warning: pipe expression has no placeholder '_'
+  --> FILE:2:5
+  = help: use '_' to indicate where the piped value should go
+Runtime error: lambda expects 2 arguments, got 1
+  --> FILE:2
+exit 1
+---
+8
+exit 0
+---
+5
+exit 0
+---
+5
+exit 0
+---
+error: undefined variable 'nope'
+  --> FILE:1:10
+  = help: variables must be defined before use
+exit 1
+---
+error: undefined variable 'nope'
+  --> FILE:1:10
+  = help: variables must be defined before use
+exit 1
+---
+32
+exit 0
+---
+5
+exit 0
+---
+error: expected ')' to close grouped expression
+  --> FILE:2:13
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+error: expected ')' to close grouped expression
+  --> FILE:2:13
+  = help: grouped expressions must be enclosed in parentheses: (expr)
+exit 1
+---
+5
+exit 0
+---
+error: pipe callable must be a function, got Int
+  --> FILE:2:10
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:2:10
+exit 1
+---
+error: expected ')' after pipe arguments
+  --> FILE:3:16
+  = help: pipe syntax: value |> func(_)
+exit 1
+---
+error: undefined variable 'nope'
+  --> FILE:2:15
+  = help: variables must be defined before use
+exit 1
+---
+error: expected ')' after function arguments
+  --> FILE:3:10
+  = help: function call syntax: name(arg1, arg2, ...)
+exit 1
+---
+error: expected ']' to close array literal
+  --> FILE:2:10
+  = help: array literals must be enclosed in brackets
+exit 1
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+#(c: a1)
+exit 0
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+[a, a]
+warning: this statement does nothing: 'v' is read and discarded
+  --> FILE:3:9
+  = help: remove it, or use it — `>> name ¶` to print it
+exit 0
+---
+Runtime error: expression is not callable
+  --> FILE:3
+exit 1
+---
+[a, a]1
+warning: type mismatch: 'd' was [String] but assigned String
+  --> FILE:3:1
+exit 0
+---
+Runtime error: expression is not callable
+  --> FILE:2
+exit 1
+---
+za1
+exit 0
+---
+error: unexpected '(' after '$#'
+  --> FILE:2:9
+  = help: '$#' takes nothing; to use its result, put the operation in parentheses: (c$#)
+exit 1
+---
+1[1]
+exit 0
+---
+3[1]
+exit 0
+---
+2[1]
+exit 0
+---
+2
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got Int
+  --> FILE:3:10
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got Int
+  --> FILE:3:10
+exit 1
+---
+error: unexpected token: '$#'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+2
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+2
+exit 0
+---
+-2
+exit 0
+---
+2
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: sort requires an array, got Function
+  --> FILE:3
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: sort requires an array, got Function
+  --> FILE:3
+exit 1
+---
+error: unexpected token: '$^+'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+[1, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unary - on non-numeric type: [Int]
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Array
+  --> FILE:3
+exit 1
+---
+[2, 4]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2, 1]
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot append to Function - only arrays, tuples, and strings support $+
+  --> FILE:3
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot append to Function - only arrays, tuples, and strings support $+
+  --> FILE:3
+exit 1
+---
+error: unexpected token: '$+'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+[1, 2, 1]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2, 1]
+exit 0
+---
+warning: unary - on non-numeric type: [Int]
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Array
+  --> FILE:3
+exit 1
+---
+[4, 2, 1]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot slice Function - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:3
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: cannot slice Function - only arrays, tuples, named tuples, and strings support slice
+  --> FILE:3
+exit 1
+---
+error: unexpected token: '$['
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+[1, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unary - on non-numeric type: [Int]
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Array
+  --> FILE:3
+exit 1
+---
+[4, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+error: unexpected '[' at statement level
+  --> FILE:4:1
+  = help: use '[a, b] = expr' for array destructuring
+exit 1
+---
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is Function
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is Function
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+error: unexpected token: '.'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+Runtime error: the dot reaches a dictionary key, and this is [Int]
+help: use d.k on a #(…) — for a position, use x[1]
+  --> FILE:3
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+error: unexpected '(' at statement level
+  --> FILE:4:1
+  = help: use '(a, b) = expr' for tuple destructuring
+exit 1
+---
+(##], 2, [1, 2])
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got (String, Int, Any)
+  --> FILE:3:10
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got (String, Int, Any)
+  --> FILE:3:10
+exit 1
+---
+error: unexpected token: '#?'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+(##], 2, [1, 2])
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+(##], 2, [1, 2])
+exit 0
+---
+warning: unary - on non-numeric type: (String, Int, Any)
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Tuple
+  --> FILE:3
+exit 1
+---
+(##], 2, [4, 2])
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+#0
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got Bool
+  --> FILE:3:10
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got Bool
+  --> FILE:3:10
+exit 1
+---
+error: unexpected token: '$!'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+#0
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+#0
+exit 0
+---
+warning: unary - on non-numeric type: Bool
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Bool
+  --> FILE:3
+exit 1
+---
+#0
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+[4, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[4]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: unexpected token: '$!!'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+[1, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unary - on non-numeric type: [Int]
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Array
+  --> FILE:3
+exit 1
+---
+[4, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got [Any]
+  --> FILE:3:10
+exit 1
+---
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+error: pipe callable must be a function, got [Any]
+  --> FILE:3:10
+exit 1
+---
+error: unexpected token: '$>'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+[1, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+[1, 2]
+exit 0
+---
+warning: unary - on non-numeric type: [Any]
+  --> FILE:3:6
+Runtime error: negation requires numeric operand, got Array
+  --> FILE:3
+exit 1
+---
+[4, 2]
+warning: unused variable 'a'
+  --> FILE:1:1
+  = help: consider removing this variable or prefixing with '_' if intentionally unused
+exit 0
+---
+error: expected '(' for module function call
+  --> FILE:5:1
+  = help: module function call syntax: module::function(args)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected '(' for module function call
+  --> FILE:5:1
+  = help: module function call syntax: module::function(args)
+exit 1
+---
+error: unexpected token: '::'
+  --> FILE:4:1
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+error: expected expression, found '{'
+  --> FILE:4:3
+exit 1
+---
+Runtime error: sort requires an array, got Function
+  --> FILE:2
+exit 1
+---
+error: pipe callable must be a function, got Int
+  --> FILE:2:10
+exit 1
+---
+error: unexpected token: '$^+'
+  --> FILE:2:14
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+error: unexpected token: '$#'
+  --> FILE:2:14
+  = help: expected statement (>>, <<, ?, ??, @, @!, @>, !?, <~, ¶, \\, or identifier)
+exit 1
+---
+Runtime error: sort requires an array, got Function
+  --> FILE:1
+exit 1

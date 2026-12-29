@@ -176,9 +176,7 @@ HEAVY = [
     (r"(text|é) set wider .*", "a character of another width moves the rest of the text, which is UTF-8"),
 ]
 # The same, for `--walks` and `--clock`, which see more than copies. The engine is part of the name.
-WALKING = [
-    (r"dict forget at .* zyjs", "ZYJS-087, open: the keys are a list, and the shorter side of it moves"),
-]
+WALKING = []
 # Cheap alone and dear together, and why.
 KNOWN = []
 

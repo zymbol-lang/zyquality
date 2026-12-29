@@ -1,0 +1,23 @@
+// The module of `function_values_and_their_file.zy`.
+# function_values_and_their_file_m {
+    #> { hand_step, hand_less, hand_lambda, steps, apply, over }
+
+    STEP := 2
+    taken = 0
+
+    less(x) { <~ x - STEP }
+    step(x) {
+        taken = taken + 1
+        <~ less(x)
+    }
+    // The file that imports this one has a `double` too.
+    double(x) { <~ 1000 + x }
+
+    hand_step()   { <~ step }
+    hand_less()   { <~ less }
+    hand_lambda() { <~ (x -> less(x) + double(0)) }
+    steps() { <~ taken }
+
+    apply(f, x) { <~ f(x) }
+    over(f)     { <~ [1, 2, 3]$> f }
+}

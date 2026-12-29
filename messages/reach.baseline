@@ -22,7 +22,6 @@ ejecución	(year, month, day) or (year, month, day, hour, minute, second), each 
 ejecución	IntToChar is retired: a code becomes its character with |n|
 ejecución	Module '{}' not loaded
 ejecución	ZyStr requires a 32-bit or 64-bit platform
-ejecución	a navigation step is a position or a key, got {}
 ejecución	a number with up to {} digits and {} decimals
 ejecución	a single character
 ejecución	an integer of up to {} digits
