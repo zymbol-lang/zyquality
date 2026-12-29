@@ -259,11 +259,10 @@ n_by_engine = { zyjsvm = 100000 }
 factor    = 4
 max_ratio = 6.0
 what      = "removing the keys of a dictionary, oldest first, is linear in how many there are"
-# 2026-12-29, 64 000 keys: zyvm 10.9 s, zyjsvm 0.23 s, Python 0.013 s. The Rust
-# engines close the gap a key leaves by moving every key after it.
+# 2026-12-29, 64 000 keys: zyvm took 10.9 s, zyjsvm 0.23 s and Python 0.013 s. The
+# Rust engines closed the gap a key leaves by moving every key after it (GLB-183).
 why       = "a service that forgets its oldest session pays for all the others, each time"
 engines   = ["zytw", "zyvm", "zyjsvm"]
-open_finding = { zytw = "GLB-183", zyvm = "GLB-183" }
 
 [[case]]
 id        = "growth/byte-write-in-place"

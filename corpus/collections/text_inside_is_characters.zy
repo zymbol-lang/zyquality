@@ -1,0 +1,17 @@
+// A text inside a collection is addressed by character, as one in a name is:
+// `m[1>i]` gave a text of one, which equals no character (ZYTW-021).
+m = ["abc", "ñandú"]
+? m[1>2] == 'b' { >> "a character" ¶ } _ { >> "a text" ¶ }
+? m[2>1] == 'ñ' { >> "a character" ¶ } _ { >> "a text" ¶ }
+m[1>2]$~ 'X'
+m[2>1]$~ "nh"
+m[2>-1]$~ 'u'
+>> m ¶
+d = #(name: "Ana", tags: ["uno", "dos"])
+d["name">1]$~ 'E'
+d["tags">2>1]$~ 'D'
+>> d ¶
+!? { m[1>0]$~ 'z' } :! { >> _err ¶ }
+!? { m[1>9]$~ 'z' } :! { >> _err ¶ }
+!? { m[1>1]$~ 7 } :! { >> _err ¶ }
+>> m ¶

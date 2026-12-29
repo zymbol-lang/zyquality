@@ -116,10 +116,26 @@ The clock proves itself first: if a loop inside a loop does not read as quadrati
 the answer is `NO VERDICT`. The first version said that the browser's engines had
 nothing, and it was measuring how Node starts.
 
+## `mix.py` — nor the ones between two of them
+
+`sweep.py` is a list too. It had `x[1>i]$~ v` with a list inside `x`, and with a text it copied the text. So here only the
+parts are written: the operations (`ATOMS`), where in a value the collection lives (`HOMES`) and where in a program
+(`PLACES`). What is right needs no table: an operation alone does work that grows with the turns, and so do any two.
+
+    ./cost/mix.py               the suite `mixes`: 47,000 cells, a minute and a half, exact counts
+    ./cost/mix.py --walks       the suite `walks`: processor instructions, 1,000 elements against 64,000 (valgrind)
+    ./cost/mix.py --all         every home in every place: 110,000 cells, some minutes
+    ./cost/mix.py --random 3000 sequences of 3 to 5; it prints its seed
+    ./cost/mix.py --answers     the four engines have to say the same
+    ./cost/mix.py --clock       zyjs and zyjsvm, which count nothing: each operation alone, timed
+
+**A new operator is a line in `ATOMS`**, and nothing else: its pairs with all the others are asked without writing them.
+`HEAVY` is what costs the whole collection by nature, with the reason. An operation that nobody wrote there is not asked.
+
 ## What is open
 
-`GLB-183` (`growth/forget-the-oldest-key`), since 2026-12-29, in the two Rust engines: removing a key of a
-dictionary moves every key after it.
+`ZYJS-087`, since 2026-12-29, in `zyjs` only: removing a key of a dictionary moves the ones after it. `GLB-183` was the
+same in the Rust engines, declared and fixed that day.
 
 Before it, `ZYVM-022` (`autofree/call-result`, 1.8 under the VM: what a call returned and the caller used once
 stayed in its temporary register), declared on 2026-10-12 and fixed on 2026-10-19. And before that,

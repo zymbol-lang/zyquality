@@ -1,0 +1,8 @@
+a character
+a character
+[aXc, nhandu]
+#(name: Ena, tags: [uno, Dos])
+##Index(index 0 is invalid — Zymbol uses 1-based indexing (use 1 for the first element, -1 for the last))
+##Index(string index out of bounds: index 9 for string of length 3)
+##Type($~ on string requires char or string value, got Int)
+[aXc, nhandu]

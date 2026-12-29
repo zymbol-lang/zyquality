@@ -318,8 +318,9 @@ KNOWN = [
      "an array is contiguous: its front is a memmove, 1.4 ms at 1,000,000 elements. Python's `list.pop(0)`"),
     (r"mixed/(text x\[1\], x\$\+c|d\.t\[1\], d\.t\$\+\+s) .*", ("zyjs", "zyjsvm"),
      "V8 keeps a text that grows in pieces, and joins it whole when one character is read"),
+    (r"dict/x\$-k @.*", ("zyjs",),
+     "ZYJS-087, open: the keys are an array too, and taking one out closes the gap. 64,000 oldest first, 4.6 s"),
     (r"array/x#\? .*", ALL, "`#?` says whether the elements are of one type, so it looks at them"),
-    (r"dict/x\$-k @.*", ALL, "GLB-183, open: removing a key moves every one after it. The last key is linear"),
 ]
 
 

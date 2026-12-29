@@ -331,7 +331,6 @@ rust	shared	function expects § argument(s), got §
 rust	shared	function expects § arguments, got §
 rust	shared	functions must be defined before use, or imported with a module alias (e.g. `math::cos`)
 rust	shared	index 0 is invalid — zymbol uses 1-based indexing
-rust	shared	index out of bounds: index § for named tuple of length §
 rust	shared	indexed assignment does not exist: '§[…] =' is not a form of zymbol
 rust	shared	input read error: §
 rust	shared	input: failed to disable raw mode: §

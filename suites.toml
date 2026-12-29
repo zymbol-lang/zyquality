@@ -248,6 +248,26 @@ needs = ["zymbol", "python3"]
 gate = true
 
 [[suite]]
+id = "mixes"
+cmd = ["./cost/mix.py"]
+desc = "any two operations that are cheap alone are cheap together, wherever the collection lives"
+needs = ["zymbol", "python3"]
+# `complexity` above is a list of cells, and a defect was found beside it the
+# day it was finished. Here only the parts are written: the operations, the
+# homes of a collection and the places in a program. 47,000 cells, a minute and a half.
+# Out of the gate, by hand: `--all`, `--random M`, `--answers`.
+gate = true
+
+[[suite]]
+id = "walks"
+cmd = ["./cost/mix.py", "--walks"]
+desc = "an operation costs the same processor instructions over 1,000 elements and over 64,000"
+needs = ["zymbol", "python3", "valgrind"]
+# What the counters of `--count` do not see: reading a whole collection without
+# copying any of it. Skipped where there is no valgrind.
+gate = true
+
+[[suite]]
 id = "cost"
 cmd = ["./cost/run.py"]
 desc = "the cost gate: auto-free measured against a control, and complexity measured against itself"

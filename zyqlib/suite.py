@@ -72,7 +72,7 @@ def missing(root: str, need: str):
     if need == "zymbol":
         b = _env_or("ZYMBOL_BIN", "zymbol")
         return None if _on_path(b) or os.path.exists(b) else f"zymbol ({b})"
-    if need in ("python3", "node"):
+    if need in ("python3", "node", "valgrind"):
         return None if _on_path(need) else need
     if need == "zymbol-lsp":
         # The language server is a separate binary from the CLI and is

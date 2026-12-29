@@ -1,0 +1,18 @@
+// An edit that is refused leaves its collection as it was, and the next one
+// finds it whole, wherever it is kept (ZYVM-039, ZYVM-040).
+x = [[1, 2], [3, 4]]
+!? { x[1]$~ (x[1]$+ 5$+ (1 /! 0)) } :! { >> _err ¶ }
+>> x ¶
+x[1]$~ (x[1]$+ 5$+ 6)
+y = x
+x[1]$~ (x[1]$+ 7$+ 8)
+>> x " " y ¶
+d = #(t: "ab", n: [1])
+!? { d.t$~ (d.t$+ 'c'$+ 7) } :! { >> _err ¶ }
+>> d ¶
+d.t$~ (d.t$+ 'c'$+ "de")
+d.n$~ (d.n$+ 2$+ 3$+ d.n[1])
+>> d ¶
+!? { @ v:x { >> v[1] " " v[9] ¶ } } :! ##Index { >> "caught" ¶ }
+x[2]$+ 9
+>> x " " y ¶

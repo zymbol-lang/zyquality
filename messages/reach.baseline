@@ -39,11 +39,10 @@ ejecución	failed to run `{}`: {}
 ejecución	function expects {} argument(s), got {}
 ejecución	function expects {} arguments, got {}
 ejecución	index 0 is invalid — Zymbol uses 1-based indexing
-ejecución	index out of bounds: index {} for named tuple of length {}
 ejecución	input read error: {}
 ejecución	input: failed to disable raw mode: {}
 ejecución	input: failed to restore raw mode: {}
-ejecución	internal: string cursor {} outside the text
+ejecución	internal: a loop walked past the end of its collection
 ejecución	internal: use of '{}' after auto-destruction (string interpolation) — this is a bug in the last-use analyzer, please report it
 ejecución	internal: use of '{}' after auto-destruction — this is a bug in the last-use analyzer, please report it (workaround: add a later `>> {}` mention or a `\\ {}` at the intended end of life)
 ejecución	invalid savepoint name '{}'

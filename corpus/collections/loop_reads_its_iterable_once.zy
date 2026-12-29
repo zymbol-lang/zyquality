@@ -1,0 +1,6 @@
+// What a loop walks is evaluated once, in both spellings: the tree-walker ran
+// `pairs()` twice for `@ (a, b):pairs()` (ZYTW-022).
+pairs() { >> "asked" ¶
+    <~ [(1, 2), (3, 4)] }
+@ (a, b):pairs() { >> a + b ¶ }
+@ p:pairs() { >> p[1] ¶ }

@@ -1,0 +1,14 @@
+// The result of an operation is a collection, and is indexed as one, wherever
+// it is written (GLB-184). It was accepted by `>>` and refused by `=`.
+v = [10, 20, 30]
+kind = v#?[1]
+first = v$[2..3][1]
+rest = v$-[1][1]
+long = v$+ 40
+last = long[-1]
+>> kind " " first " " rest " " last ¶
+meta = v#?
+>> meta[1] " " meta[2] ¶
+m = [[1, 2], [3, 4]]
+row = m$[2..2][1]
+>> row[2] ¶

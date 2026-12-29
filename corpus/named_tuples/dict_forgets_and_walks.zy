@@ -1,0 +1,32 @@
+// Taking keys out leaves the others in their order, and a key added again goes
+// to the end (GLB-183). A loop walks what the dictionary was when it began.
+d = #()
+@ i:1..30 { d["k{i}"]$~ i }
+!? { >> d["zz"] ¶ } :! ##Key { >> _err ¶ }
+@ i:1..24 { d$-["k{i}"] }
+d["k2"]$~ 200
+>> d ¶
+!? { >> d["zz"] ¶ } :! ##Key { >> _err ¶ }
+
+// The oldest key, taken each turn.
+out = ""
+@ i:1..5 {
+    oldest = ""
+    @ k:d { oldest = k
+        @! }
+    out = out oldest " "
+    d$-[oldest]
+    d["n{i}"]$~ i
+}
+>> out ¶
+>> d " " d$# ¶
+>> (d == #(k2: 200, k30: 30, n1: 1, n2: 2, n3: 3, n4: 4, n5: 5)) " " d.n3 ¶
+
+// The loop edits what it walks.
+@ k:d { d$-[k] }
+>> d " " d$# ¶
+@ (k, v):#(a: 1, b: 2) { d[k]$~ v * 10
+    d["{k}{k}"]$~ v }
+>> d ¶
+@ (k, v):d { ? v > 5 { d$-[k] } }
+>> d ¶
