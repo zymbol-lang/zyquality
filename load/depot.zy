@@ -1,0 +1,165 @@
+// A file depot, for `load.py` to put under load: files come up in pieces, in any
+// order and more than once, and go down in ranges, while sensors send readings.
+//
+//   zymbol run depot.zy [port] [address] [folder]
+//
+//   POST /files            {"size", "pieces"}  → 201 {"id"}
+//   PUT  /files/ID/N       the bytes of a piece → 204
+//   POST /files/ID/end     → 200 {"size"}, or 409 with what is missing
+//   GET  /files/ID         Range: bytes=A-B    → 206
+//   POST /readings         {"sensor", "value"} → 204
+//   GET  /readings/SENSOR  → 200 {"count", "sum"}
+
+<# std/web => w
+<# std/io => io
+<# std/json => json
+
+refuse(r, status, text) {
+    w::reply_json("depot", r, status, json::encode(#(error: text)))
+}
+
+// A whole number written in `text`, or -1.
+number(text) {
+    n = #|text|
+    kind = n#?
+    ? kind[1] == "###" { <~ n }
+    <~ -1
+}
+
+// The body, when it is a dictionary with these keys; if not, an empty one.
+fields(r, keys) {
+    ? r.body$! { <~ #() }
+    d = json::decode(r.body)
+    ? d$! { <~ #() }
+    kind = d#?
+    ? kind[1] <> "##(" { <~ #() }
+    @ k:keys { ? !(d$? k) { <~ #() } }
+    <~ d
+}
+
+// Join the pieces of a file into it, and say whether it is done. `std/io` writes
+// a file whole, so it is whole in memory for a moment.
+join(r, path, size, pieces) {
+    missing = []
+    n = 0
+    @ pieces {
+        n++
+        ? !io::exists("{path}.{n}") { missing = missing$+ n }
+    }
+    ? missing$# > 0 {
+        w::reply_json("depot", r, 409, json::encode(#(missing: missing)))
+        <~ #0
+    }
+    all = ""
+    n = 0
+    @ pieces {
+        n++
+        all = all io::read_bytes("{path}.{n}")
+    }
+    ? all$# <> size {
+        refuse(r, 409, ("its pieces add up to " all$# " bytes"))
+        <~ #0
+    }
+    done = io::write_bytes(path, all)
+    ? done$! {
+        refuse(r, 507, "it could not be written")
+        <~ #0
+    }
+    @ pieces {
+        io::delete("{path}.{n}")
+        n--
+    }
+    w::reply_json("depot", r, 200, json::encode(#(size: size)))
+    <~ #1
+}
+
+// The bytes `Range` asks for, 1 MiB at most: the client asks for the rest.
+send(r, path, size) {
+    from = 0
+    to = size - 1
+    ? r.headers$? "range" {
+        ends = r.headers["range"]$~~["bytes=":""]$/ '-'
+        ? ends$# <> 2 { <~ refuse(r, 416, "one range, bytes=A-B") }
+        from = number(ends[1])
+        ? ends[2] <> "" { to = number(ends[2]) }
+    }
+    ? from < 0 || to < from || to >= size { <~ refuse(r, 416, "the file has {size} bytes") }
+    ? to - from >= 1048576 { to = from + 1048575 }
+    (bytes, _next) = io::read_bytes_at(path, from, to - from + 1)
+    w::reply_bytes("depot", r, 206, bytes, [("Content-Range", "bytes {from}-{to}/{size}")])
+}
+
+>< args
+port = 0
+address = "127.0.0.1"
+folder = "depot"
+? args$# > 0 { port = number(args[1]) }
+? args$# > 1 { address = args[2] }
+? args$# > 2 { folder = args[3] }
+
+io::mkdir(folder)
+files = #()        // by id: its size, its pieces and whether it is whole
+readings = #()     // by sensor: how many and their sum
+last = 0
+
+port = w::listen("depot", address, port)
+>> port ¶
+? port$! { port$!! }
+
+@ {
+    r = w::next("depot", 60000)
+    ? r == ##_ { @> }
+    at = r.path$/ '/'          // "/files/3/12" is ["", "files", "3", "12"]
+    n = at$#
+    ? n == 2 && at[2] == "readings" && r.method == "POST" {
+        d = fields(r, ["sensor", "value"])
+        ? d$# == 0 {
+            refuse(r, 400, "a reading is a sensor and a value")
+            @>
+        }
+        k = "" d.sensor
+        so_far = #(count: 0, sum: 0)
+        ? readings$? k { so_far = readings[k] }
+        readings[k]$~ #(count: so_far.count + 1, sum: so_far.sum + d.value)
+        io::append("{folder}/readings.csv", (k "," d.value "\n"))
+        w::reply("depot", r, 204, "")
+    } _? n == 3 && at[2] == "readings" && r.method == "GET" {
+        k = at[3]
+        ? readings$? k { w::reply_json("depot", r, 200, json::encode(readings[k])) }
+        _ { refuse(r, 404, "no such sensor") }
+    } _? n == 2 && at[2] == "files" && r.method == "POST" {
+        d = fields(r, ["size", "pieces"])
+        ? d$# == 0 {
+            refuse(r, 400, "a file is a size and its pieces")
+            @>
+        }
+        ? d.size < 1 || d.pieces < 1 || d.pieces > d.size {
+            refuse(r, 400, "a piece has a byte or more")
+            @>
+        }
+        last++
+        files["{last}"]$~ #(size: d.size, pieces: d.pieces, whole: #0)
+        w::reply_json("depot", r, 201, json::encode(#(id: last)))
+    } _? n >= 3 && at[2] == "files" && files$? at[3] {
+        id = at[3]
+        f = files[id]
+        path = "{folder}/{id}"
+        ? n == 4 && r.method == "PUT" {
+            piece = number(at[4])
+            ? piece < 1 || piece > f.pieces || f.whole {
+                refuse(r, 409, "that piece does not go there")
+                @>
+            }
+            done = io::write_bytes("{path}.{piece}", w::body_bytes("depot", r))
+            ? done$! { refuse(r, 507, "it could not be written") }
+            _ { w::reply("depot", r, 204, "") }
+        } _? n == 4 && at[4] == "end" && r.method == "POST" {
+            // Asked twice, the answer is the same: the first may have been lost.
+            ? f.whole { w::reply_json("depot", r, 200, json::encode(#(size: f.size))) }
+            _? join(r, path, f.size, f.pieces) {
+                files[id]$~ #(size: f.size, pieces: f.pieces, whole: #1)
+            }
+        } _? n == 3 && r.method == "GET" && f.whole { send(r, path, f.size) }
+        _ { refuse(r, 404, "nothing there") }
+    } _ { refuse(r, 404, "nothing there") }
+}
