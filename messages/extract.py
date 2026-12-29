@@ -295,7 +295,8 @@ def main():
               'zymbol-interpreter', 'zymbol-common', 'zymbol-ast',
               'zymbol-error', 'zymbol-span'}
     # A module of `std/` the browser refuses to import has no message there.
-    NOT_IN_A_BROWSER = ('zymbol-common/src/proc.rs', 'zymbol-common/src/web.rs')
+    NOT_IN_A_BROWSER = ('zymbol-common/src/proc.rs', 'zymbol-common/src/web.rs',
+                        'zymbol-common/src/web/server.rs')
     def crate_of(path):
         if path.endswith(NOT_IN_A_BROWSER):
             return path
