@@ -1121,3 +1121,91 @@ exit 1
 ---
 [2]#(k: [1, 2, 3])
 exit 0
+---
+3[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[1, 3, 1][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[b;a, b][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[b;a, b, a][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[a, b;a, b, z][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[a, b;a][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+(##], 3, [a, b;a, b])[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+#1[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+a[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[a, b;a, b][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+ab;ab[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+Runtime error: $/ requires a string on the left, got [String]
+  --> FILE:3
+exit 1
+---
+2[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[2, 6][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+[2, 5][5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+(##], 2, [2, 5])[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+0[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+(##?, 1, #1)[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+Runtime error: cannot search Bool - only arrays, tuples, and strings support contains
+  --> FILE:3
+exit 1
+---
+#0[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+#0[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+#1[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+4[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+bab[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+abababab[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+abababababab[5, 1, 2, 3, 1, 2]a,b;a,b
+exit 0
+---
+Runtime error: $* repetition count must be an integer, got [Int]
+  --> FILE:3
+exit 1
+---
+Runtime error: $* requires a string or char, got [Int]
+  --> FILE:3
+exit 1

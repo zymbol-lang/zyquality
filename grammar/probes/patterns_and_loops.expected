@@ -285,6 +285,9 @@ exit 1
 error: undefined variable 'v'
   --> FILE:2:4
   = help: variables must be defined before use
+error: cannot append Int to [String]: type mismatch
+  --> FILE:2:8
+  = help: expected element of type String
 exit 1
 ---
 error: expected expression, found '$/'
