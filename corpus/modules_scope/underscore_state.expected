@@ -1,0 +1,4 @@
+Runtime error: failed to parse module: 3 semantic error(s) in 'modules_scope/underscore_state_m.zy'
+  modules_scope/underscore_state_m.zy:9:14: cannot access underscore variable '_x' from inner scope
+  modules_scope/underscore_state_m.zy:9:9: cannot access underscore variable '_x' from inner scope
+  modules_scope/underscore_state_m.zy:13:12: cannot access underscore variable '_x' from inner scope

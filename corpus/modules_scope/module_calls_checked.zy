@@ -1,0 +1,7 @@
+// What a module says of its own functions is checked before anything runs, as in
+// a script: how many arguments a call has, and that `\` ends no function. The
+// browser found out when the line ran (ZYJS-105).
+<# ./module_calls_checked_m => m
+
+>> "before" ¶
+>> m::few() m::gone() ¶

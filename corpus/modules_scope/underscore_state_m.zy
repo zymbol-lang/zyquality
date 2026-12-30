@@ -1,0 +1,15 @@
+// Module for underscore_state.zy: a `_name` in its state, which none of the
+// module's functions sees.
+# underscore_state_m {
+    #> { bump, get }
+
+    _x = 1
+
+    bump() {
+        _x = _x + 1
+    }
+
+    get() {
+        <~ _x
+    }
+}

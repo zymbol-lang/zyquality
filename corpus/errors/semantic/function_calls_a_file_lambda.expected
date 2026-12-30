@@ -1,0 +1,27 @@
+error: 'dbl' is read from outside this function
+  --> errors/semantic/function_calls_a_file_lambda.zy:7:16
+   7 |
+   7 | direct(v) { <~ dbl(v) }
+     |                ^^^
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'dbl' as one
+
+error: 'dbl' is read from outside this function
+  --> errors/semantic/function_calls_a_file_lambda.zy:8:22
+   8 |
+   8 | mapped(xs) { <~ xs$> dbl }
+     |                      ^^^
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'dbl' as one
+
+error: 'dbl' is read from outside this function
+  --> errors/semantic/function_calls_a_file_lambda.zy:9:20
+   9 |
+   9 | piped(v) { <~ v |> dbl }
+     |                    ^^^
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'dbl' as one
+
+error: 'dbl' is read from outside this function
+  --> errors/semantic/function_calls_a_file_lambda.zy:11:15
+  11 |
+  11 |     g = (n -> dbl(n) + 1)
+     |               ^^^
+  = help: a function is a self-contained space: a value crosses into it as a parameter, never by being in view — pass 'dbl' as one

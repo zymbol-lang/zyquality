@@ -1225,3 +1225,136 @@ exit 0
 ---
 566566
 exit 0
+---
+4 1
+exit 0
+---
+4 1
+exit 0
+---
+4
+exit 0
+---
+error: cannot access underscore variable '_K' from inner scope
+  --> FILE:3:8
+  = '_K' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_K' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_K' from inner scope
+  --> FILE:3:5
+  = '_K' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_K' was declared in an outer scope and cannot be accessed from nested blocks
+error: cannot access underscore variable '_K' from inner scope
+  --> FILE:4:8
+  = '_K' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_K' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+2 1
+exit 0
+---
+5
+7 1
+exit 0
+---
+5
+0 1
+exit 0
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:5:12
+  = '_x' was declared at 3:5
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:5:9
+  = '_x' was declared at 3:5
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:3:10
+  = '_x' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:3:5
+  = '_x' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+1
+2
+0 9
+exit 0
+---
+3 9
+exit 0
+---
+0 9
+exit 0
+---
+2
+0 9
+exit 0
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:3:5
+  = '_x' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+3 1
+exit 0
+---
+error: undefined variable '_x'
+  --> FILE:2:8
+  = help: variables must be defined before use
+exit 1
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:4:19
+  = '_x' was declared at 3:5
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+6 1
+exit 0
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:3:5
+  = '_x' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:4:12
+  = '_x' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+3 1
+exit 0
+---
+error: cannot access underscore variable '_x' from inner scope
+  --> FILE:3:8
+  = '_x' was declared at 1:1
+  = help: underscore variables are strictly local to their declaration block: '_x' was declared in an outer scope and cannot be accessed from nested blocks
+exit 1
+---
+3t1
+exit 0
+---
+0 1 2 3 1
+exit 0
+---
+2
+exit 0
+---
+11 1
+exit 0
+---
+4
+0 1
+exit 0

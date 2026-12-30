@@ -1,0 +1,22 @@
+// Module for output_param_reaches_captured_file_var.zy: a lambda in its state.
+# output_param_module_lambda_m {
+    #> { init, use, change }
+
+    f = ##_
+
+    init() {
+        f = (x -> x + 1)
+    }
+
+    swap(g<~) {
+        g = (x -> x * 100)
+    }
+
+    change() {
+        swap(f<~)
+    }
+
+    use(v) {
+        <~ f(v)
+    }
+}

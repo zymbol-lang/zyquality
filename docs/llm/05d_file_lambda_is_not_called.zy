@@ -1,0 +1,6 @@
+// claim: That includes calling a lambda the file holds.
+// verdict: error
+// says: is read from outside this function
+double = (n -> n * 2)
+f(a) { <~ double(a) }
+>> f(3) ¶

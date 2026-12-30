@@ -45,3 +45,5 @@ corpus/i18n/test_modulos_sistema.zy	WORDING
 corpus/errors/runtime/module_not_found.zy	WORDING
 corpus/errors/semantic/E002_mod_not_found.zy	WORDING
 corpus/errors/semantic/E003_bad_path.zy	WORDING
+corpus/modules_scope/module_calls_checked.zy	WORDING
+corpus/modules_scope/underscore_state.zy	WORDING

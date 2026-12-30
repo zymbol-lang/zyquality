@@ -1,0 +1,16 @@
+// A named function that calls a lambda held in a variable of the file is refused
+// before anything runs: the call reads the variable (MEM-2, GLB-209). `xs$> dbl`
+// and `v |> dbl` always were; `dbl(v)` ran until v0.0.13.
+
+dbl = (n -> n * 2)
+
+direct(v) { <~ dbl(v) }
+mapped(xs) { <~ xs$> dbl }
+piped(v) { <~ v |> dbl }
+inside(v) {
+    g = (n -> dbl(n) + 1)
+    <~ g(v)
+}
+given(f, v) { <~ f(v) }     // the way in
+
+>> direct(3) mapped([3]) piped(3) inside(3) given(dbl, 3) ¶

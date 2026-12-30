@@ -1,0 +1,17 @@
+// Module for module_calls_checked.zy: two mistakes about its own functions.
+# module_calls_checked_m {
+    #> { few, gone }
+
+    _add(a, b) {
+        <~ a + b
+    }
+
+    few() {
+        <~ _add(1)
+    }
+
+    gone() {
+        \ _add
+        <~ _add(1, 2)
+    }
+}

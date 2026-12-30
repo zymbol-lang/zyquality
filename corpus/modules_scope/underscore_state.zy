@@ -1,0 +1,7 @@
+// A module's `_x` is out of reach of its functions, for reading and for writing
+// (GUIDE § 4). The browser let them read it and lost what they wrote: this
+// printed 1 there, after a `bump()` that did nothing (ZYJS-104).
+<# ./underscore_state_m => m
+
+m::bump()
+>> m::get() ¶
